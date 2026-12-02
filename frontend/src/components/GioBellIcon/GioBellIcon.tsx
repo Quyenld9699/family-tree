@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { EventNotification } from 'src/services/eventService';
 
 interface GioBellIconProps {
@@ -122,7 +123,7 @@ export default function GioBellIcon({ notifications }: GioBellIconProps) {
                                                 {n.occurrenceSolar && (
                                                     <p className="text-[11px] mt-0.5" style={{ color: '#9a9a9a' }}>
                                                         {n.weekdayOfOccurrence ? `${n.weekdayOfOccurrence}, ` : ''}
-                                                        {new Date(n.occurrenceSolar).toLocaleDateString('vi-VN')} dương lịch
+                                                        {formatDateDdMmYyyy(n.occurrenceSolar)} dương lịch
                                                     </p>
                                                 )}
                                             </div>

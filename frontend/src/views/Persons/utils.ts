@@ -2,11 +2,10 @@ import { Person } from 'src/services/personService';
 import { SpouseWithDetails } from 'src/services/spouseService';
 import { ParentChildWithDetails } from 'src/services/parentChildService';
 import { extractId } from './types';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 
-export const getBirthYear = (person: Person): string => {
-    if (!person.birth) return '';
-    const y = new Date(person.birth).getFullYear();
-    return isNaN(y) ? '' : String(y);
+export const getBirthDate = (person: Person): string => {
+    return formatDateDdMmYyyy(person.birth);
 };
 
 /** Build set of person IDs that have at least one relationship */

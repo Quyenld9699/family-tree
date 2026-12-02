@@ -3,6 +3,7 @@ import { Handle, Node, NodeProps, Position } from '@xyflow/react';
 import React, { memo } from 'react';
 import { Gender, RelationshipNodeSize } from 'src/constants';
 import { SpouseInfo } from 'src/schema/Spouse';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 
 export type TRelationshipNode = Omit<Node, 'data' | 'type'> & {
     data: SpouseInfo;
@@ -16,7 +17,7 @@ export type RelationshipNodeProps = Omit<NodeProps, 'data'> & {
 const RelationshipNode = memo(function RelationshipNode(props: RelationshipNodeProps) {
     // Format marriage date
     const marriageDate = props.data.marriageDate ? (typeof props.data.marriageDate === 'string' ? new Date(props.data.marriageDate) : props.data.marriageDate) : null;
-    const marriageDateStr = marriageDate ? marriageDate.toLocaleDateString() : '';
+    const marriageDateStr = marriageDate ? formatDateDdMmYyyy(marriageDate) : '';
 
     // Định nghĩa kích thước hình thoi - 4 ĐỈNH CHẠM CẠNH CONTAINER
     const CONTAINER_SIZE = 128; // Khớp với PERSON_WIDTH

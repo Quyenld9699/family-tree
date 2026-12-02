@@ -5,6 +5,7 @@ import Modal from '../Modal/Modal';
 import parentChildService, { ParentChild } from 'src/services/parentChildService';
 import personService, { Person } from 'src/services/personService';
 import { getGenderText } from 'src/utils/genderUtils';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 
@@ -196,7 +197,7 @@ export default function AddChildModal({ isOpen, onClose, onSuccess, spouseId }: 
                                             </div>
                                             <div className="text-[11px]" style={{ color: '#6a6a6a' }}>
                                                 CCCD: {p.cccd || 'N/A'} · {getGenderText(p.gender)}
-                                                {p.birth ? ` · ${new Date(p.birth).getFullYear()}` : ''}
+                                                {p.birth ? ` · ${formatDateDdMmYyyy(p.birth)}` : ''}
                                             </div>
                                         </div>
                                     ))}

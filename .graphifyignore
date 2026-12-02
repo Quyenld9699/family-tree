@@ -1,0 +1,12 @@
+# Keep the workspace graph focused on application source.
+**/node_modules/
+**/.next/
+**/dist/
+**/coverage/
+**/.agents/skills/
+**/.codex/skills/
+**/.claude/skills/
+**/.turbo/
+**/.vercel/
+**/graphify-out/
+.github/skills/

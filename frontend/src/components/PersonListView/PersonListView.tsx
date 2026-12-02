@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Person } from 'src/services/personService';
 import { isMale } from 'src/utils/genderUtils';
 import { Avatar_Male, Avatar_Female } from 'src/constants/imagePaths';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 
 interface PersonListViewProps {
     persons: Person[];
@@ -44,10 +45,8 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
     const handlePrev = useCallback(() => setCurrentPage((p) => Math.max(1, p - 1)), []);
     const handleNext = useCallback(() => setCurrentPage((p) => Math.min(totalPages, p + 1)), [totalPages]);
 
-    const getBirthYear = (person: Person): string => {
-        if (!person.birth) return '—';
-        const year = new Date(person.birth).getFullYear();
-        return isNaN(year) ? '—' : String(year);
+    const getBirthDate = (person: Person): string => {
+        return formatDateDdMmYyyy(person.birth) || '—';
     };
 
     return (
@@ -103,7 +102,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                     <ul className="divide-y divide-gray-100">
                         {paginated.map((person, idx) => {
                             const avatarSrc = person.avatar && person.avatar.trim() !== '' ? person.avatar : isMale(person.gender) ? Avatar_Male : Avatar_Female;
-                            const birthYear = getBirthYear(person);
+                            const birthDate = getBirthDate(person);
                             const isDeceased = person.isDead === true;
                             const genderColor = isMale(person.gender) ? 'border-blue-400' : 'border-pink-400';
                             const rowNum = (currentPage - 1) * pageSize + idx + 1;
@@ -122,8 +121,8 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                                     <span className={`flex-1 font-medium text-sm ${isDeceased ? 'text-gray-500' : 'text-gray-800'}`}>{person.name}</span>
 
                                     {/* Birth year */}
-                                    <span className="text-sm text-gray-500 w-16 text-center flex-shrink-0">
-                                        {birthYear !== '—' ? (
+                                    <span className="text-sm text-gray-500 w-28 text-center flex-shrink-0">
+                                        {birthDate !== '—' ? (
                                             <span className="flex items-center gap-1 justify-center">
                                                 <svg className="w-3.5 h-3.5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                     <path
@@ -133,7 +132,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                                                         d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"
                                                     />
                                                 </svg>
-                                                {birthYear}
+                                                {birthDate}
                                             </span>
                                         ) : (
                                             '—'

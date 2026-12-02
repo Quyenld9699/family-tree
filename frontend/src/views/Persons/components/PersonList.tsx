@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { Person } from 'src/services/personService';
 import { isMale } from 'src/utils/genderUtils';
 import { Avatar_Male, Avatar_Female } from 'src/constants/imagePaths';
-import { getBirthYear } from '../utils';
+import { getBirthDate } from '../utils';
 import { SortDirection, SortField } from '../types';
 
 interface PersonListProps {
@@ -60,7 +60,7 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                             onClick={() => onSort('birth')}
                         >
                             <div className="flex items-center justify-center gap-1">
-                                Năm sinh
+                                Ngày sinh
                                 {sortField === 'birth' && <span className="text-blue-600">{sortDirection === 'asc' ? '↑' : '↓'}</span>}
                             </div>
                         </th>
@@ -89,7 +89,7 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                         const isIsolated = person._id ? !connectedIds.has(person._id) : false;
                         const isDeceased = person.isDead === true;
                         const avatarSrc = person.avatar?.trim() ? person.avatar : isMale(person.gender) ? Avatar_Male : Avatar_Female;
-                        const birthYear = getBirthYear(person);
+                        const birthDate = getBirthDate(person);
                         const rowNum = (currentPage - 1) * pageSize + idx + 1;
                         const borderColor = isMale(person.gender) ? 'border-blue-400' : 'border-pink-400';
 
@@ -118,7 +118,7 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                                         </div>
                                     </div>
                                 </td>
-                                <td className="px-4 py-2 whitespace-nowrap text-center text-sm text-gray-500">{birthYear || '—'}</td>
+                                <td className="px-4 py-2 whitespace-nowrap text-center text-sm text-gray-500">{birthDate || '—'}</td>
                                 <td className="px-4 py-2 whitespace-nowrap text-center">
                                     <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${isDeceased ? 'bg-gray-100 text-gray-500' : 'bg-green-100 text-green-800'}`}>
                                         {isDeceased ? 'Đã mất' : 'Còn sống'}

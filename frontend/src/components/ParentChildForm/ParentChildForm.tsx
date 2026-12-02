@@ -5,6 +5,7 @@ import Modal from '../Modal/Modal';
 import parentChildService, { ParentChild, ParentChildWithDetails } from 'src/services/parentChildService';
 import spouseService, { SpouseWithDetails } from 'src/services/spouseService';
 import personService, { Person } from 'src/services/personService';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 
 interface ParentChildFormProps {
     isOpen: boolean;
@@ -92,8 +93,8 @@ export default function ParentChildForm({ isOpen, onClose, onSuccess, parentChil
     const getSpouseLabel = (spouse: SpouseWithDetails) => {
         const husbandName = typeof spouse.husband === 'string' ? 'Unknown' : spouse.husband?.name || 'Unknown';
         const wifeName = typeof spouse.wife === 'string' ? 'Unknown' : spouse.wife?.name || 'Unknown';
-        const marriageYear = spouse.marriageDate ? new Date(spouse.marriageDate).getFullYear() : '';
-        return `${husbandName} ❤️ ${wifeName}${marriageYear ? ` (${marriageYear})` : ''}`;
+        const marriageDate = formatDateDdMmYyyy(spouse.marriageDate);
+        return `${husbandName} ❤️ ${wifeName}${marriageDate ? ` (${marriageDate})` : ''}`;
     };
 
     return (
@@ -136,7 +137,7 @@ export default function ParentChildForm({ isOpen, onClose, onSuccess, parentChil
                         <option value="">-- Chọn con --</option>
                         {persons.map((person) => (
                             <option key={person._id} value={person._id}>
-                                {person.name} {person.birth ? `(${new Date(person.birth).getFullYear()})` : ''}
+                                {person.name} {person.birth ? `(${formatDateDdMmYyyy(person.birth)})` : ''}
                             </option>
                         ))}
                     </select>

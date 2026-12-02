@@ -8,6 +8,7 @@ import { Avatar_Female, Avatar_Male } from 'src/constants/imagePaths';
 import { PersonInfo } from 'src/schema/PersonInfo';
 import { isMale } from 'src/utils/genderUtils';
 import { toVietnameseLunarDateShort } from 'src/utils/lunarDateUtils';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 
 export type TPersionNode = Omit<Node, 'data' | 'type'> & {
     data: PersonInfo;
@@ -31,7 +32,7 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
 
     // Format birth date
     const birthDate = props.data.birth ? (typeof props.data.birth === 'string' ? new Date(props.data.birth) : props.data.birth) : null;
-    const birthStr = birthDate ? birthDate.toLocaleDateString() : '';
+    const birthStr = birthDate ? formatDateDdMmYyyy(birthDate) : '';
 
     // Format death date + lunar conversion
     const deathDate = props.data.death ? (typeof props.data.death === 'string' ? new Date(props.data.death) : props.data.death) : null;

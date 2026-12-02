@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Modal from '../Modal/Modal';
+import DateInput from '../DateInput/DateInput';
 import personService, { Person } from 'src/services/personService';
 import { Gender } from 'src/constants';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -86,8 +87,6 @@ export default function PersonForm({ isOpen, onClose, onSuccess, person }: Perso
         if (type === 'checkbox') {
             const checked = (e.target as HTMLInputElement).checked;
             setFormData((prev) => ({ ...prev, [name]: checked }));
-        } else if (type === 'date') {
-            setFormData((prev) => ({ ...prev, [name]: value ? new Date(value) : undefined }));
         } else {
             setFormData((prev) => ({ ...prev, [name]: value }));
         }
@@ -127,15 +126,14 @@ export default function PersonForm({ isOpen, onClose, onSuccess, person }: Perso
                 <div className="grid grid-cols-2 gap-4">
                     <div>
                         <label className="clay-label">Ngày sinh</label>
-                        <input type="date" name="birth" value={formData.birth ? new Date(formData.birth).toISOString().split('T')[0] : ''} onChange={handleChange} className="clay-input" />
+                        <DateInput name="birth" value={formData.birth} onChange={(value) => setFormData((prev) => ({ ...prev, birth: value ? new Date(value) : undefined }))} className="clay-input" />
                     </div>
                     <div>
                         <label className="clay-label">Ngày mất</label>
-                        <input
-                            type="date"
+                        <DateInput
                             name="death"
-                            value={formData.death ? new Date(formData.death).toISOString().split('T')[0] : ''}
-                            onChange={handleChange}
+                            value={formData.death}
+                            onChange={(value) => setFormData((prev) => ({ ...prev, death: value ? new Date(value) : undefined }))}
                             disabled={!formData.isDead}
                             className="clay-input"
                         />

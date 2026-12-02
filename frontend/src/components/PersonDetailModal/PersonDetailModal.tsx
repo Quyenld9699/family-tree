@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Modal from '../Modal/Modal';
+import DateInput from '../DateInput/DateInput';
 import Gallery from '../Gallery/Gallery';
 import { Person } from 'src/services/personService';
 import personService from 'src/services/personService';
@@ -11,6 +12,7 @@ import parentChildService, { ParentChildWithDetails } from 'src/services/parentC
 import { getGenderText, Gender } from 'src/utils/genderUtils';
 import { Avatar_Male, Avatar_Female } from 'src/constants/imagePaths';
 import { toVietnameseLunarDate } from 'src/utils/lunarDateUtils';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { useAuth } from '../../context/AuthContext';
 import { useQuery, useQueries, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
@@ -414,19 +416,17 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     </div>
                                     <div>
                                         <label className="clay-label">Ngày sinh</label>
-                                        <input
-                                            type="date"
-                                            value={editForm.birth ? new Date(editForm.birth).toISOString().split('T')[0] : ''}
-                                            onChange={(e) => setEditForm({ ...editForm, birth: e.target.value ? new Date(e.target.value) : undefined })}
+                                        <DateInput
+                                            value={editForm.birth}
+                                            onChange={(value) => setEditForm({ ...editForm, birth: value ? new Date(value) : undefined })}
                                             className="clay-input"
                                         />
                                     </div>
                                     <div>
                                         <label className="clay-label">Ngày mất</label>
-                                        <input
-                                            type="date"
-                                            value={editForm.death ? new Date(editForm.death).toISOString().split('T')[0] : ''}
-                                            onChange={(e) => setEditForm({ ...editForm, death: e.target.value ? new Date(e.target.value) : undefined })}
+                                        <DateInput
+                                            value={editForm.death}
+                                            onChange={(value) => setEditForm({ ...editForm, death: value ? new Date(value) : undefined })}
                                             className="clay-input"
                                         />
                                     </div>
@@ -500,7 +500,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                         <div className="clay-card-inner">
                                             <p className="clay-label mb-1">Ngày sinh</p>
                                             <p className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
-                                                {person.birth ? new Date(person.birth).toLocaleDateString('vi-VN') : '—'}
+                                                {formatDateDdMmYyyy(person.birth) || '—'}
                                             </p>
                                         </div>
                                         <div className="clay-card-inner">
@@ -508,7 +508,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                             <div className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
                                                 {person.death ? (
                                                     <div className="space-y-0.5">
-                                                        <div>{new Date(person.death).toLocaleDateString('vi-VN')}</div>
+                                                        <div>{formatDateDdMmYyyy(person.death)}</div>
                                                         {deathLunarDate && (
                                                             <div className="text-[12px] font-normal" style={{ color: '#c0392b' }}>
                                                                 {deathLunarDate}
@@ -627,12 +627,12 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                             </p>
                                             {spouse.marriageDate && (
                                                 <p className="text-[11px] mt-0.5" style={{ color: '#6a6a6a' }}>
-                                                    Cưới: {new Date(spouse.marriageDate).toLocaleDateString('vi-VN')}
+                                                    Cưới: {formatDateDdMmYyyy(spouse.marriageDate)}
                                                 </p>
                                             )}
                                             {spouse.divorceDate && (
                                                 <p className="text-[11px]" style={{ color: '#ef4444' }}>
-                                                    Ly hôn: {new Date(spouse.divorceDate).toLocaleDateString('vi-VN')}
+                                                    Ly hôn: {formatDateDdMmYyyy(spouse.divorceDate)}
                                                 </p>
                                             )}
                                         </div>

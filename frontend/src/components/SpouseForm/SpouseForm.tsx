@@ -2,9 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import Modal from '../Modal/Modal';
+import DateInput from '../DateInput/DateInput';
 import spouseService, { Spouse, SpouseWithDetails } from 'src/services/spouseService';
 import personService, { Person } from 'src/services/personService';
 import { isMale, isFemale } from 'src/utils/genderUtils';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 
@@ -113,7 +115,7 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                         <option value="">-- Chọn chồng --</option>
                         {malePersons.map((person) => (
                             <option key={person._id} value={person._id}>
-                                {person.name} {person.birth ? `(${new Date(person.birth).getFullYear()})` : ''}
+                                {person.name} {person.birth ? `(${formatDateDdMmYyyy(person.birth)})` : ''}
                             </option>
                         ))}
                     </select>
@@ -133,7 +135,7 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                         <option value="">-- Chọn vợ --</option>
                         {femalePersons.map((person) => (
                             <option key={person._id} value={person._id}>
-                                {person.name} {person.birth ? `(${new Date(person.birth).getFullYear()})` : ''}
+                                {person.name} {person.birth ? `(${formatDateDdMmYyyy(person.birth)})` : ''}
                             </option>
                         ))}
                     </select>
@@ -170,22 +172,20 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                 <div className="grid grid-cols-2 gap-4">
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Ngày cưới</label>
-                        <input
-                            type="date"
+                        <DateInput
                             name="marriageDate"
-                            value={formData.marriageDate ? new Date(formData.marriageDate).toISOString().split('T')[0] : ''}
-                            onChange={handleChange}
+                            value={formData.marriageDate}
+                            onChange={(value) => setFormData((prev) => ({ ...prev, marriageDate: value ? new Date(value) : undefined }))}
                             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Ngày ly hôn</label>
-                        <input
-                            type="date"
+                        <DateInput
                             name="divorceDate"
-                            value={formData.divorceDate ? new Date(formData.divorceDate).toISOString().split('T')[0] : ''}
-                            onChange={handleChange}
+                            value={formData.divorceDate}
+                            onChange={(value) => setFormData((prev) => ({ ...prev, divorceDate: value ? new Date(value) : undefined }))}
                             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                     </div>

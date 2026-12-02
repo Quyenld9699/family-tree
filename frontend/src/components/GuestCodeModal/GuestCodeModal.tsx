@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import authService from '../../services/authService';
 import Modal from '../Modal/Modal';
+import { formatDateTimeDdMmYyyy } from 'src/utils/dateUtils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 
@@ -77,13 +78,7 @@ export default function GuestCodeModal({ isOpen, onClose }: GuestCodeModalProps)
     };
 
     const formatDate = (dateString: string) => {
-        return new Date(dateString).toLocaleDateString('vi-VN', {
-            year: 'numeric',
-            month: '2-digit',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
+        return formatDateTimeDdMmYyyy(dateString);
     };
 
     return (

@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import Modal from '../Modal/Modal';
+import DateInput from '../DateInput/DateInput';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import spouseService, { SpouseWithDetails, Spouse } from 'src/services/spouseService';
 import Gallery from '../Gallery/Gallery';
 import { Person } from 'src/services/personService';
@@ -152,11 +154,11 @@ export default function RelationshipDetailModal({ isOpen, onClose, spouse }: Rel
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label className="clay-label">Ngày cưới</label>
-                                    <input type="date" value={formData.marriageDate} onChange={(e) => setFormData({ ...formData, marriageDate: e.target.value })} className="clay-input" />
+                                    <DateInput value={formData.marriageDate} onChange={(value) => setFormData({ ...formData, marriageDate: value })} className="clay-input" />
                                 </div>
                                 <div>
                                     <label className="clay-label">Ngày ly hôn</label>
-                                    <input type="date" value={formData.divorceDate} onChange={(e) => setFormData({ ...formData, divorceDate: e.target.value })} className="clay-input" />
+                                    <DateInput value={formData.divorceDate} onChange={(value) => setFormData({ ...formData, divorceDate: value })} className="clay-input" />
                                 </div>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3" style={{ borderTop: '1px solid #e5e5e5' }}>
@@ -195,13 +197,13 @@ export default function RelationshipDetailModal({ isOpen, onClose, spouse }: Rel
                             <div className="clay-card-inner">
                                 <label className="clay-label mb-1">Ngày cưới</label>
                                 <div className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
-                                    {spouse.marriageDate ? new Date(spouse.marriageDate).toLocaleDateString('vi-VN') : '—'}
+                                    {formatDateDdMmYyyy(spouse.marriageDate) || '—'}
                                 </div>
                             </div>
                             <div className="clay-card-inner">
                                 <label className="clay-label mb-1">Ngày ly hôn</label>
                                 <div className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
-                                    {spouse.divorceDate ? new Date(spouse.divorceDate).toLocaleDateString('vi-VN') : '—'}
+                                    {formatDateDdMmYyyy(spouse.divorceDate) || '—'}
                                 </div>
                             </div>
                             <div className="clay-card-inner md:col-span-2">

@@ -5,6 +5,8 @@ import galleryService, { GalleryImage } from 'src/services/galleryService';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { useAuth } from '../../context/AuthContext';
+import DateInput from '../DateInput/DateInput';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 
 interface GalleryProps {
     personId?: string;
@@ -180,7 +182,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-1">Ngày sự kiện</label>
-                                    <input type="date" value={eventDate} onChange={(e) => setEventDate(e.target.value)} className="w-full border rounded px-3 py-2 text-sm" />
+                                    <DateInput value={eventDate} onChange={setEventDate} className="w-full border rounded px-3 py-2 text-sm" />
                                 </div>
                                 {personId && (
                                     <div className="flex items-center">
@@ -225,7 +227,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                         <img src={selectedImage.url} alt={selectedImage.description} className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl" />
                         <div className="mt-4 text-white text-center">
                             <p className="text-lg font-medium">{selectedImage.description}</p>
-                            <p className="text-sm text-gray-400">{selectedImage.eventDate ? new Date(selectedImage.eventDate).toLocaleDateString('vi-VN') : ''}</p>
+                            <p className="text-sm text-gray-400">{formatDateDdMmYyyy(selectedImage.eventDate)}</p>
                         </div>
                         <button className="absolute top-[-40px] right-0 text-white hover:text-gray-300" onClick={() => setSelectedImage(null)}>
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">

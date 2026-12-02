@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Modal from '../Modal/Modal';
+import DateInput from '../DateInput/DateInput';
+import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import spouseService, { Spouse, SpouseWithDetails } from 'src/services/spouseService';
 import personService, { Person } from 'src/services/personService';
 import { isMale, Gender } from 'src/utils/genderUtils';
@@ -223,7 +225,7 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                                             </div>
                                             <div className="text-[11px]" style={{ color: '#6a6a6a' }}>
                                                 CCCD: {p.cccd || 'N/A'}
-                                                {p.birth ? ` · Sinh: ${new Date(p.birth).getFullYear()}` : ''}
+                                                {p.birth ? ` · Sinh: ${formatDateDdMmYyyy(p.birth)}` : ''}
                                             </div>
                                         </div>
                                     ))}
@@ -273,11 +275,11 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                 <div className="grid grid-cols-2 gap-4">
                     <div>
                         <label className="clay-label">Ngày cưới</label>
-                        <input type="date" value={marriageDate} onChange={(e) => setMarriageDate(e.target.value)} className="clay-input" />
+                        <DateInput value={marriageDate} onChange={setMarriageDate} className="clay-input" />
                     </div>
                     <div>
                         <label className="clay-label">Ngày ly hôn</label>
-                        <input type="date" value={divorceDate} onChange={(e) => setDivorceDate(e.target.value)} className="clay-input" />
+                        <DateInput value={divorceDate} onChange={setDivorceDate} className="clay-input" />
                     </div>
                 </div>
 
