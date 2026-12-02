@@ -4,8 +4,8 @@
 
 ## Cấu trúc dự án
 
-- `frontend/` — Next.js 14 (App Router) + TypeScript + Tailwind CSS + `@xyflow/react`
-- `backend/` — NestJS + MongoDB (Mongoose). Khởi động bằng `docker-compose.yml`. Seed data trong `backend/src/seeds/`.
+- `frontend/` — Next.js 16.4.6 (App Router) + TypeScript + Tailwind CSS + `@xyflow/react`
+- `backend/` — NestJS 12.6.3 + MongoDB (Mongoose). Khởi động bằng `docker-compose.yml`. Seed data trong `backend/src/seeds/`.
 
 ---
 
@@ -309,36 +309,33 @@ Dự án tuân theo design system Clay-inspired được mô tả đầy đủ t
 
 ---
 
-## Skills cải thiện code (frontend/.agents/skills/)
+## Skills cải thiện code
 
-### `vercel-composition-patterns`
+Các skill được quản lý riêng theo từng project trong `.agents/skills/`; hãy đọc `SKILL.md` của skill phù hợp trước khi áp dụng.
 
-- Tránh boolean props (`isAdmin`, `isEditor` truyền sâu) — dùng compound components hoặc context.
-- Tách state vào provider, component chỉ consume interface.
-- Dùng explicit variant components thay vì `if (isAdmin)` render logic rải rác.
+### Frontend (`frontend/.agents/skills/`)
 
-### `vercel-react-best-practices`
+- `vercel-react-best-practices` — hiệu năng React/Next.js: waterfalls, bundle, fetch dữ liệu, render và re-render.
+- `vercel-composition-patterns` — thiết kế component composition, hạn chế boolean props và prop drilling.
+- `building-components` — xây dựng component UI có accessibility, API composable và theming.
+- `web-design-guidelines` — rà soát accessibility, UX và hiệu năng giao diện.
+- `vercel-react-view-transitions` — animation chuyển cảnh React/Next.js; chỉ dùng khi phù hợp với phiên bản framework hiện tại.
+- `vercel-optimize` — phân tích hiệu năng, độ tin cậy và chi phí của ứng dụng đã deploy trên Vercel.
+- `vercel-cli` — thao tác Vercel CLI khi cần quản lý project, deploy hoặc chẩn đoán production.
 
-- **Eliminating Waterfalls (CRITICAL)**: `useFamilyData` dùng `Promise.all` (đúng rồi). Đảm bảo không có sequential await ở API routes.
-- **Bundle size**: tránh barrel imports (`import x from 'src/services'`) — import trực tiếp từ file.
-- **Re-render**: `nodeTypes` trong `FamilyTreeFlow` đã được `useMemo` — giữ nguyên. Tránh tạo object inline làm prop.
-- **`rerender-memo`**: `calculateNodePositions` nặng, đã được bọc `useMemo` — đúng.
+### Backend (`backend/.agents/skills/`)
 
-### `vercel-react-view-transitions`
+- `nestjs-best-practices` — cấu trúc module, dependency injection, bảo mật và hiệu năng NestJS.
+- `vercel-cli` — thao tác deployment và tài nguyên Vercel cho backend serverless.
+- `vercel-optimize` — điều tra hiệu năng/chi phí của backend đã deploy trên Vercel.
 
-- Có thể thêm `<ViewTransition>` khi mở/đóng modal PersonDetail / RelationshipDetail.
-- Route change animation khi navigate `/persons` ↔ `/` (family tree).
+### Nguyên tắc dùng skill
 
-### `web-design-guidelines`
-
-- Dùng để audit UI accessibility (contrast ratio, focus states, ARIA labels trên PersonNode/RelationshipNode).
-
-### `vercel-optimize`
-
-- Dùng khi deploy lên Vercel để phân tích performance theo route thực tế.
+- Chỉ áp dụng skill liên quan tới project và tác vụ hiện tại; kiểm tra các giới hạn phiên bản trong `SKILL.md` trước khi làm theo hướng dẫn framework.
+- Frontend hiện dùng Next.js 16.4.6; áp dụng hướng dẫn tương thích Next.js 16 trở lên.
+- Trước thao tác làm thay đổi cấu hình hoặc deployment Vercel, xác nhận đúng project/team và phạm vi môi trường từ yêu cầu hiện tại.
 
 ---
-
 ## Deployment (Vercel)
 
 ### URLs
@@ -392,3 +389,6 @@ Khi sửa 1 trong các config sau ở 1 file, **phải sửa cả file còn lạ
 - `new ValidationPipe({...})`
 - `SwaggerModule.setup('docs', ...)`
 - `setGlobalPrefix('api/v1', ...)`
+
+
+

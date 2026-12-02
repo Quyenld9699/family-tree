@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { UploadApiResponse, UploadApiErrorResponse, v2 as cloudinary } from 'cloudinary';
+import type {} from 'multer';
 import toStream = require('streamifier');
 
 @Injectable()

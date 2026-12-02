@@ -6,6 +6,7 @@ import { RolesGuard } from '../../common/guards/roles.guard';
 import { Roles } from '../../common/decorators/roles.decorator';
 import { UserRoles } from '../../constants';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import type {} from 'multer';
 
 @ApiTags('Gallery')
 @ApiBearerAuth()

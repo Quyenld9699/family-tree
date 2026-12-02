@@ -4,6 +4,7 @@ import { Model } from 'mongoose';
 import { Gallery, GalleryDocument } from './schemas/gallery.schema';
 import { CloudinaryService } from '../cloudinary/cloudinary.service';
 import { Person, PersonDocument } from '../person/schemas/person.schema';
+import type {} from 'multer';
 
 @Injectable()
 export class GalleryService {

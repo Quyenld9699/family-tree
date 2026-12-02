@@ -28,7 +28,7 @@ export class PersonService {
         try {
             newPerson = await this.personModel.create(createPersonDto);
         } catch (error) {
-            if (error.code === 11000) {
+            if (typeof error === 'object' && error !== null && 'code' in error && error.code === 11000) {
                 throw new ConflictException(`CCCD ${createPersonDto.cccd} đã tồn tại trong hệ thống`);
             }
             throw error;
@@ -78,7 +78,7 @@ export class PersonService {
         try {
             updatedPerson = await this.personModel.findByIdAndUpdate(id, updatePersonDto, { new: true }).exec();
         } catch (error) {
-            if (error.code === 11000) {
+            if (typeof error === 'object' && error !== null && 'code' in error && error.code === 11000) {
                 throw new ConflictException(`CCCD ${updatePersonDto.cccd} đã tồn tại trong hệ thống`);
             }
             throw error;

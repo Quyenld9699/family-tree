@@ -1,12 +1,23 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-    eslint: {
-        ignoreDuringBuilds: true,
-    },
-    /* config options here */
     images: {
-        remotePatterns: [{ hostname: '*' }],
+        remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'res.cloudinary.com',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
+                hostname: 'encrypted-tbn0.gstatic.com',
+            },
+            {
+                protocol: 'https',
+                hostname: 'www.cartoonize.net',
+                pathname: '/wp-content/uploads/**',
+            },
+        ],
     },
 };
 
