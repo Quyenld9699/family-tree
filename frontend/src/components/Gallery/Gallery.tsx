@@ -7,6 +7,7 @@ import { toast } from 'react-toastify';
 import { useAuth } from '../../context/AuthContext';
 import DateInput from '../DateInput/DateInput';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
+import { Button } from 'src/components/ui/button';
 
 interface GalleryProps {
     personId?: string;
@@ -112,9 +113,9 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                     {(isAdmin || isEditor) && (
                         <div
                             onClick={() => setShowUploadModal(true)}
-                            className="aspect-square bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 flex flex-col items-center justify-center cursor-pointer hover:bg-gray-100 hover:border-blue-500 transition-colors group"
+                            className="group flex aspect-square cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted transition-colors hover:bg-accent hover:border-primary"
                         >
-                            <div className="w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center mb-2 group-hover:bg-blue-100 group-hover:text-blue-600 transition-colors">
+                            <div className="mb-2 flex size-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-500 group-hover:text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                                 </svg>
@@ -125,29 +126,32 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
 
                     {/* Images */}
                     {images.map((img) => (
-                        <div key={img._id} className="relative group aspect-square bg-gray-100 rounded-lg overflow-hidden border border-gray-200">
+                        <div key={img._id} className="group relative aspect-square overflow-hidden rounded-lg border border-border bg-muted">
                             <img
                                 src={img.url}
                                 alt={img.description || 'Gallery image'}
-                                className="w-full h-full object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105"
+                                className="h-full w-full cursor-pointer object-cover transition-transform duration-300 group-hover:scale-105"
                                 onClick={() => setSelectedImage(img)}
                             />
-                            <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-opacity pointer-events-none" />
+                            <div className="pointer-events-none absolute inset-0 bg-black/0 transition-opacity group-hover:bg-black/20" />
                             {(isAdmin || isEditor) && (
-                                <button
+                                <Button
                                     onClick={(e) => {
                                         e.stopPropagation();
                                         handleDelete(img._id);
                                     }}
-                                    className="absolute top-2 right-2 p-1 bg-red-500 text-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600"
+                                    variant="destructive"
+                                    size="icon-sm"
+                                    className="absolute right-2 top-2 opacity-0 group-hover:opacity-100"
                                     title="Xóa ảnh"
+                                    aria-label="Xóa ảnh"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                                     </svg>
-                                </button>
+                                </Button>
                             )}
-                            {img.description && <div className="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white text-xs p-2 truncate">{img.description}</div>}
+                            {img.description && <div className="absolute bottom-0 left-0 right-0 truncate bg-black/50 p-2 text-xs text-white">{img.description}</div>}
                         </div>
                     ))}
                 </div>
@@ -155,8 +159,8 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
 
             {/* Upload Modal */}
             {showUploadModal && (
-                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black bg-opacity-50 p-4">
-                    <div className="bg-white rounded-lg shadow-xl max-w-md w-full p-6">
+                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/50 p-4">
+                    <div className="w-full max-w-md rounded-lg border border-border bg-background p-6 text-foreground shadow-lg">
                         <h3 className="text-lg font-semibold mb-4">Tải ảnh lên</h3>
                         <form onSubmit={handleUploadSubmit}>
                             <div className="space-y-4">
@@ -194,13 +198,13 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                                 )}
                             </div>
                             <div className="mt-6 flex justify-end gap-3">
-                                <button type="button" onClick={() => setShowUploadModal(false)} className="px-4 py-2 bg-gray-100 text-gray-700 rounded hover:bg-gray-200 text-sm font-medium">
+                                <Button type="button" onClick={() => setShowUploadModal(false)} variant="outline">
                                     Hủy
-                                </button>
-                                <button
+                                </Button>
+                                <Button
                                     type="submit"
                                     disabled={uploadMutation.isPending}
-                                    className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm font-medium disabled:opacity-50 flex items-center gap-2"
+                                    className="gap-2"
                                 >
                                     {uploadMutation.isPending && (
                                         <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -213,7 +217,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                                         </svg>
                                     )}
                                     {uploadMutation.isPending ? 'Đang tải lên...' : 'Tải lên'}
-                                </button>
+                                </Button>
                             </div>
                         </form>
                     </div>
@@ -222,18 +226,18 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
 
             {/* Lightbox Modal */}
             {selectedImage && (
-                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black bg-opacity-90 p-4" onClick={() => setSelectedImage(null)}>
-                    <div className="relative max-w-4xl max-h-full w-full flex flex-col items-center" onClick={(e) => e.stopPropagation()}>
-                        <img src={selectedImage.url} alt={selectedImage.description} className="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl" />
+                <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4" onClick={() => setSelectedImage(null)}>
+                    <div className="relative flex max-h-full w-full max-w-4xl flex-col items-center" onClick={(e) => e.stopPropagation()}>
+                        <img src={selectedImage.url} alt={selectedImage.description} className="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl" />
                         <div className="mt-4 text-white text-center">
                             <p className="text-lg font-medium">{selectedImage.description}</p>
                             <p className="text-sm text-gray-400">{formatDateDdMmYyyy(selectedImage.eventDate)}</p>
                         </div>
-                        <button className="absolute top-[-40px] right-0 text-white hover:text-gray-300" onClick={() => setSelectedImage(null)}>
+                        <Button variant="secondary" size="icon-lg" className="absolute right-0 top-[-40px]" onClick={() => setSelectedImage(null)} aria-label="Đóng ảnh">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                             </svg>
-                        </button>
+                        </Button>
                     </div>
                 </div>
             )}

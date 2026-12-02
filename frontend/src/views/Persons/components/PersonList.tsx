@@ -1,9 +1,11 @@
 import Image from 'next/image';
+import { CalendarPlus, TriangleAlert } from 'lucide-react';
 import { Person } from 'src/services/personService';
 import { isMale } from 'src/utils/genderUtils';
 import { Avatar_Male, Avatar_Female } from 'src/constants/imagePaths';
 import { getBirthDate } from '../utils';
 import { SortDirection, SortField } from '../types';
+import { Button } from 'src/components/ui/button';
 
 interface PersonListProps {
     paginated: Person[];
@@ -21,8 +23,8 @@ interface PersonListProps {
 export default function PersonList({ paginated, connectedIds, currentPage, pageSize, sortField, sortDirection, onSort, onPersonClick, canEdit, onPushEvent }: PersonListProps) {
     if (paginated.length === 0) {
         return (
-            <div className="flex flex-col items-center justify-center py-16 text-gray-500">
-                <svg className="w-16 h-16 mb-4 text-gray-300" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
+                <svg className="mb-4 size-14 text-muted-foreground/40" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
@@ -31,60 +33,60 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                     />
                 </svg>
                 <p className="text-lg font-medium">Không tìm thấy thành viên nào</p>
-                <p className="text-sm text-gray-400">Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc</p>
+                <p className="text-sm text-muted-foreground">Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc</p>
             </div>
         );
     }
 
     return (
-        <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+        <div className="overflow-x-auto px-3 pt-1 sm:px-4">
+            <table className="min-w-[760px] w-full border-separate border-spacing-x-0 border-spacing-y-2">
+                <thead className="text-muted-foreground">
                     <tr>
-                        <th scope="col" className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-16">
+                        <th scope="col" className="w-16 px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider">
                             #
                         </th>
                         <th
                             scope="col"
-                            className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:text-blue-600 hover:bg-gray-100 transition-colors"
+                            className="cursor-pointer px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider transition-colors hover:text-primary"
                             onClick={() => onSort('name')}
                         >
                             <div className="flex items-center gap-1">
                                 Thành viên
-                                {sortField === 'name' && <span className="text-blue-600">{sortDirection === 'asc' ? '↑' : '↓'}</span>}
+                                {sortField === 'name' && <span className="text-primary">{sortDirection === 'asc' ? '↑' : '↓'}</span>}
                             </div>
                         </th>
                         <th
                             scope="col"
-                            className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider w-32 cursor-pointer hover:text-blue-600 hover:bg-gray-100 transition-colors"
+                            className="w-36 cursor-pointer px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider transition-colors hover:text-primary"
                             onClick={() => onSort('birth')}
                         >
                             <div className="flex items-center justify-center gap-1">
                                 Ngày sinh
-                                {sortField === 'birth' && <span className="text-blue-600">{sortDirection === 'asc' ? '↑' : '↓'}</span>}
+                                {sortField === 'birth' && <span className="text-primary">{sortDirection === 'asc' ? '↑' : '↓'}</span>}
                             </div>
                         </th>
                         <th
                             scope="col"
-                            className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider w-32 cursor-pointer hover:text-blue-600 hover:bg-gray-100 transition-colors"
+                            className="w-36 cursor-pointer px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider transition-colors hover:text-primary"
                             onClick={() => onSort('status')}
                         >
                             <div className="flex items-center justify-center gap-1">
                                 Trạng thái
-                                {sortField === 'status' && <span className="text-blue-600">{sortDirection === 'asc' ? '↑' : '↓'}</span>}
+                                {sortField === 'status' && <span className="text-primary">{sortDirection === 'asc' ? '↑' : '↓'}</span>}
                             </div>
                         </th>
-                        <th scope="col" className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider w-48">
+                        <th scope="col" className="w-48 px-4 py-2 text-left text-xs font-semibold uppercase tracking-wider">
                             CCCD
                         </th>
                         {canEdit && (
-                            <th scope="col" className="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase tracking-wider w-24">
+                            <th scope="col" className="w-24 px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider">
                                 Sự kiện
                             </th>
                         )}
                     </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody>
                     {paginated.map((person, idx) => {
                         const isIsolated = person._id ? !connectedIds.has(person._id) : false;
                         const isDeceased = person.isDead === true;
@@ -92,15 +94,16 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                         const birthDate = getBirthDate(person);
                         const rowNum = (currentPage - 1) * pageSize + idx + 1;
                         const borderColor = isMale(person.gender) ? 'border-blue-400' : 'border-pink-400';
+                        const cellBackground = isIsolated ? 'bg-secondary/60 group-hover:bg-secondary' : 'bg-card group-hover:bg-accent';
 
                         return (
                             <tr
                                 key={person._id ?? idx}
                                 onClick={() => onPersonClick(person)}
-                                className={`hover:bg-gray-50 cursor-pointer transition-colors ${isIsolated ? 'bg-amber-50 hover:bg-amber-100' : ''}`}
+                                className="group cursor-pointer"
                             >
-                                <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-500 text-center">{rowNum}</td>
-                                <td className="px-4 py-2 whitespace-nowrap">
+                                <td className={`whitespace-nowrap rounded-l-xl px-4 py-3 text-center text-sm text-muted-foreground ${cellBackground}`}>{rowNum}</td>
+                                <td className={`whitespace-nowrap px-4 py-3 ${cellBackground}`}>
                                     <div className="flex items-center">
                                         <div className={`flex-shrink-0 h-10 w-10 relative`}>
                                             <Image
@@ -112,34 +115,39 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                                             />
                                         </div>
                                         <div className="ml-4">
-                                            <div className={`text-sm font-medium ${isDeceased ? 'text-gray-500' : 'text-gray-900'}`}>{person.name}</div>
-                                            <div className="text-xs text-gray-500">{isMale(person.gender) ? 'Nam' : 'Nữ'}</div>
-                                            {isIsolated && <div className="text-[10px] text-amber-600 font-medium mt-0.5 max-w-[150px] truncate">⚠️ Chưa có liên hệ</div>}
+                                            <div className={`text-sm font-medium ${isDeceased ? 'text-muted-foreground' : 'text-foreground'}`}>{person.name}</div>
+                                            <div className="text-xs text-muted-foreground">{isMale(person.gender) ? 'Nam' : 'Nữ'}</div>
+                                            {isIsolated && (
+                                                <div className="mt-0.5 flex max-w-[180px] items-center gap-1 truncate text-[11px] font-medium text-amber-700">
+                                                    <TriangleAlert className="size-3 shrink-0" aria-hidden="true" />
+                                                    <span>Chưa có liên hệ</span>
+                                                </div>
+                                            )}
                                         </div>
                                     </div>
                                 </td>
-                                <td className="px-4 py-2 whitespace-nowrap text-center text-sm text-gray-500">{birthDate || '—'}</td>
-                                <td className="px-4 py-2 whitespace-nowrap text-center">
-                                    <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${isDeceased ? 'bg-gray-100 text-gray-500' : 'bg-green-100 text-green-800'}`}>
+                                <td className={`whitespace-nowrap px-4 py-3 text-center text-sm text-muted-foreground ${cellBackground}`}>{birthDate || '—'}</td>
+                                <td className={`whitespace-nowrap px-4 py-3 text-center ${cellBackground}`}>
+                                    <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold leading-4 ${isDeceased ? 'bg-muted text-muted-foreground' : 'bg-emerald-100 text-emerald-800'}`}>
                                         {isDeceased ? 'Đã mất' : 'Còn sống'}
                                     </span>
                                 </td>
-                                <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-500 font-mono">{person.cccd || '—'}</td>
+                                <td className={`whitespace-nowrap px-4 py-3 text-sm font-mono text-muted-foreground ${canEdit ? '' : 'rounded-r-xl'} ${cellBackground}`}>{person.cccd || '—'}</td>
                                 {canEdit && (
-                                    <td className="px-4 py-2 whitespace-nowrap text-center">
-                                        <button
+                                    <td className={`whitespace-nowrap rounded-r-xl px-4 py-3 text-center ${cellBackground}`}>
+                                        <Button
                                             onClick={(ev) => {
                                                 ev.stopPropagation();
                                                 onPushEvent(person);
                                             }}
                                             title="Tạo/cập nhật sự kiện giỗ & sinh nhật"
-                                            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-gray-500 hover:bg-blue-50 hover:text-blue-600 transition-colors"
+                                            variant="ghost"
+                                            size="icon-lg"
+                                            className="text-muted-foreground hover:text-primary"
+                                            aria-label={`Tạo hoặc cập nhật sự kiện cho ${person.name}`}
                                         >
-                                            <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth={1.8}>
-                                                <path d="M8 2v3M16 2v3M3.5 9h17M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Z" strokeLinecap="round" strokeLinejoin="round" />
-                                                <path d="M12 13v3M10.5 14.5h3" strokeLinecap="round" />
-                                            </svg>
-                                        </button>
+                                            <CalendarPlus className="size-4" aria-hidden="true" />
+                                        </Button>
                                     </td>
                                 )}
                             </tr>

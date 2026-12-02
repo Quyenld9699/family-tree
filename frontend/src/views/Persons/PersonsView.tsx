@@ -10,12 +10,10 @@ import PersonDetailModal from 'src/components/PersonDetailModal/PersonDetailModa
 import AddSpouseModal from 'src/components/AddSpouseModal/AddSpouseModal';
 import AddChildModal from 'src/components/AddChildModal/AddChildModal';
 import AddPersonModal from 'src/components/AddPersonModal/AddPersonModal';
-import GuestCodeModal from 'src/components/GuestCodeModal/GuestCodeModal';
 
 import { toast } from 'react-toastify';
 import eventService from 'src/services/eventService';
 
-import Header from './components/Header';
 import Toolbar from './components/Toolbar';
 import PersonList from './components/PersonList';
 import Pagination from './components/Pagination';
@@ -24,7 +22,7 @@ import { buildConnectedIds } from './utils';
 
 export default function PersonsView() {
     const router = useRouter();
-    const { isAdmin, isEditor, logout, user, loading: authLoading } = useAuth();
+    const { isAdmin, isEditor, user, loading: authLoading } = useAuth();
 
     // Redirect non-logged-in users
     useEffect(() => {
@@ -40,7 +38,6 @@ export default function PersonsView() {
     const [addSpouseModalOpen, setAddSpouseModalOpen] = useState(false);
     const [addChildModalOpen, setAddChildModalOpen] = useState(false);
     const [addPersonModalOpen, setAddPersonModalOpen] = useState(false);
-    const [guestCodeModalOpen, setGuestCodeModalOpen] = useState(false);
     const [selectedPerson, setSelectedPerson] = useState<Person | null>(null);
     const [selectedSpouseIdForChild, setSelectedSpouseIdForChild] = useState<string | null>(null);
 
@@ -203,8 +200,6 @@ export default function PersonsView() {
         setAddPersonModalOpen(false);
     }, [refetchAll]);
 
-    const handleOpenGuestCodeModal = useCallback(() => setGuestCodeModalOpen(true), []);
-    const handleCloseGuestCodeModal = useCallback(() => setGuestCodeModalOpen(false), []);
     const handleClosePersonDetailModal = useCallback(() => setPersonDetailModalOpen(false), []);
     const handleCloseAddSpouseModal = useCallback(() => setAddSpouseModalOpen(false), []);
     const handleCloseAddChildModal = useCallback(() => setAddChildModalOpen(false), []);
@@ -213,15 +208,23 @@ export default function PersonsView() {
     if (authLoading || !user) return null;
 
     return (
-        <div className="w-screen h-screen flex flex-col bg-gray-50">
-            <Header isolatedCount={isolatedCount} filterMode={filterMode} onFilterModeChange={handleFilterMode} onOpenGuestCodeModal={handleOpenGuestCodeModal} />
-
-            <Toolbar search={search} onSearchChange={handleSearch} pageSize={pageSize} onPageSizeChange={handlePageSizeChange} onAddPerson={() => setAddPersonModalOpen(true)} />
+        <div className="flex h-full min-h-full w-full flex-col bg-background">
+            <Toolbar
+                search={search}
+                onSearchChange={handleSearch}
+                pageSize={pageSize}
+                onPageSizeChange={handlePageSizeChange}
+                onAddPerson={() => setAddPersonModalOpen(true)}
+                isolatedCount={isolatedCount}
+                filterMode={filterMode}
+                onFilterModeChange={handleFilterMode}
+            />
 
             <LoadingOverlay isLoading={isLoading} />
 
-            <div className="flex-1 overflow-auto bg-gray-50 p-4">
-                <div className="max-w-[900px] mx-auto bg-white shadow-sm ring-1 ring-gray-900/5 rounded-xl overflow-hidden">
+            <main className="min-h-0 flex-1 bg-background px-3 py-3 sm:px-5 sm:py-4 lg:px-8 lg:py-5">
+                <section className="mx-auto flex h-full min-h-[280px] w-full max-w-screen-2xl flex-col overflow-hidden bg-transparent">
+                    <div className="min-h-0 flex-1 overflow-auto">
                     <PersonList
                         paginated={paginated}
                         connectedIds={connectedIds}
@@ -234,10 +237,10 @@ export default function PersonsView() {
                         canEdit={isAdmin || isEditor}
                         onPushEvent={handlePushEvent}
                     />
-                </div>
-            </div>
-
-            <Pagination currentPage={currentPage} totalPages={totalPages} pageSize={pageSize} totalItems={filtered.length} onPageChange={setCurrentPage} />
+                    </div>
+                    <Pagination currentPage={currentPage} totalPages={totalPages} pageSize={pageSize} totalItems={filtered.length} onPageChange={setCurrentPage} />
+                </section>
+            </main>
 
             {/* Modals */}
             <PersonDetailModal
@@ -251,7 +254,6 @@ export default function PersonsView() {
             <AddSpouseModal isOpen={addSpouseModalOpen} onClose={handleCloseAddSpouseModal} onSuccess={handleSpouseModalSuccess} person={selectedPerson} />
             <AddChildModal isOpen={addChildModalOpen} onClose={handleCloseAddChildModal} onSuccess={handleChildModalSuccess} spouseId={selectedSpouseIdForChild} />
             <AddPersonModal isOpen={addPersonModalOpen} onClose={handleCloseAddPersonModal} onSuccess={handlePersonModalSuccess} />
-            <GuestCodeModal isOpen={guestCodeModalOpen} onClose={handleCloseGuestCodeModal} />
         </div>
     );
 }

@@ -16,6 +16,7 @@ import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { useAuth } from '../../context/AuthContext';
 import { useQuery, useQueries, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
+import { Button } from 'src/components/ui/button';
 
 interface PersonDetailModalProps {
     isOpen: boolean;
@@ -290,17 +291,19 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
 
     const ageAtDeath = getAgeAtDeath();
     const deathLunarDate = person.death ? toVietnameseLunarDate(new Date(person.death)) : null;
+    const fallbackAvatar = person.gender === Gender.MALE ? Avatar_Male : Avatar_Female;
+    const avatarSrc = person.avatar?.trim() || fallbackAvatar;
 
     return (
         <Modal isOpen={isOpen} onClose={onClose} title={`Thông tin: ${person.name}`}>
-            <div className="space-y-4">
+            <div className="space-y-7">
                 {/* Personal Information */}
-                <div className="clay-card">
+                <section className="space-y-4">
                     <div className="flex justify-between items-start mb-4">
                         <h3 className="clay-section-title mb-0">Thông tin cá nhân</h3>
                         {!isEditing && (isAdmin || isEditor) && (
                             <div className="flex gap-2">
-                                <button onClick={handleEdit} className="clay-btn-ghost flex items-center gap-1">
+                                <Button onClick={handleEdit} variant="outline" size="sm">
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path
                                             strokeLinecap="round"
@@ -310,12 +313,12 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                         />
                                     </svg>
                                     Sửa
-                                </button>
-                                <button
+                                </Button>
+                                <Button
                                     onClick={handleDelete}
                                     disabled={loading}
-                                    className="clay-btn-danger flex items-center gap-1 disabled:opacity-50"
-                                    style={{ padding: '6px 12px', fontSize: '12px' }}
+                                    variant="destructive"
+                                    size="sm"
                                 >
                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path
@@ -326,7 +329,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                         />
                                     </svg>
                                     Xóa
-                                </button>
+                                </Button>
                             </div>
                         )}
                     </div>
@@ -336,11 +339,16 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                         <div className="flex-shrink-0 flex flex-row md:flex-col items-center gap-4 md:gap-3 md:space-y-3">
                             <div className="relative group">
                                 <img
-                                    src={person.avatar || (person.gender === Gender.MALE ? Avatar_Male : Avatar_Female)}
+                                    src={avatarSrc}
                                     alt={person.name}
                                     className={`w-20 h-20 md:w-36 md:h-36 rounded-full object-cover cursor-pointer group-hover:opacity-90 transition-all ${person.isDead ? 'grayscale opacity-80' : ''}`}
                                     style={{ border: `3px solid ${person.gender === Gender.MALE ? '#1a3a3a' : '#ff4d8b'}` }}
                                     onClick={handleAvatarClick}
+                                    onError={(event) => {
+                                        const image = event.currentTarget;
+                                        const fallbackUrl = new URL(fallbackAvatar, image.baseURI).href;
+                                        if (image.src !== fallbackUrl) image.src = fallbackUrl;
+                                    }}
                                 />
                                 {/* Halo if dead */}
                                 {person.isDead && (
@@ -351,7 +359,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     </div>
                                 )}
                                 {/* Upload overlay */}
-                                <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black bg-opacity-0 group-hover:bg-opacity-20 transition-all pointer-events-none">
+                                <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-full bg-black/0 transition-all group-hover:bg-black/20">
                                     <svg
                                         xmlns="http://www.w3.org/2000/svg"
                                         className="h-10 w-10 text-white opacity-0 group-hover:opacity-100 transition-opacity"
@@ -369,7 +377,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     </svg>
                                 </div>
                                 {uploadingAvatar && (
-                                    <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black bg-opacity-50">
+                                    <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50">
                                         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
                                     </div>
                                 )}
@@ -497,13 +505,13 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
 
                                     {/* Details Grid */}
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3" style={{ borderTop: '1px solid #e5e5e5' }}>
-                                        <div className="clay-card-inner">
+                                        <div className="space-y-2">
                                             <p className="clay-label mb-1">Ngày sinh</p>
                                             <p className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
                                                 {formatDateDdMmYyyy(person.birth) || '—'}
                                             </p>
                                         </div>
-                                        <div className="clay-card-inner">
+                                        <div className="space-y-2">
                                             <p className="clay-label mb-1">Ngày mất</p>
                                             <div className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
                                                 {person.death ? (
@@ -525,7 +533,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                                 )}
                                             </div>
                                         </div>
-                                        <div className="clay-card-inner sm:col-span-2">
+                                        <div className="space-y-2 border-t border-border pt-3 sm:col-span-2">
                                             <p className="clay-label mb-1">Địa chỉ</p>
                                             <p className="text-[13px]" style={{ color: '#0a0a0a' }}>
                                                 {person.address || '—'}
@@ -535,7 +543,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
 
                                     {/* Description */}
                                     {person.desc && (
-                                        <div className="clay-card-inner">
+                                        <div className="border-t border-border pt-3">
                                             <p className="clay-label mb-1">Tiểu sử / Mô tả</p>
                                             <p className="text-[13px] leading-relaxed" style={{ color: '#3a3a3a' }}>
                                                 {person.desc}
@@ -546,24 +554,24 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                             )}
                         </div>
                     </div>
-                </div>
+                </section>
 
                 {/* Parents Info */}
                 {loadingParents ? (
-                    <div className="clay-card flex items-center gap-2 py-3 text-[13px]" style={{ color: '#6a6a6a' }}>
+                    <div className="flex items-center gap-2 py-3 text-[13px] text-muted-foreground">
                         <div className="animate-spin rounded-full h-4 w-4 border-2 border-t-transparent" style={{ borderColor: '#1a3a3a', borderTopColor: 'transparent' }} />
                         Đang tải thông tin cha mẹ...
                     </div>
                 ) : parents.length > 0 ? (
-                    <div className="clay-card">
-                        <h4 className="clay-section-title">Cha mẹ</h4>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <section className="space-y-3 border-t border-border pt-5">
+                        <h4 className="text-sm font-semibold text-foreground">Cha mẹ</h4>
+                        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                             {parents.map((pc, index) => {
                                 const parentSpouse = pc.parent as SpouseWithDetails;
                                 const father = typeof parentSpouse.husband === 'object' ? (parentSpouse.husband as Person) : null;
                                 const mother = typeof parentSpouse.wife === 'object' ? (parentSpouse.wife as Person) : null;
                                 return (
-                                    <div key={index} className="clay-card-inner">
+                                    <div key={index} className="space-y-1 border-l-2 border-primary/30 pl-3">
                                         {father && (
                                             <div className="flex items-center gap-2 mb-1">
                                                 <span className="text-[11px] font-semibold uppercase tracking-wide w-8" style={{ color: '#1a3a3a' }}>
@@ -588,11 +596,11 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                 );
                             })}
                         </div>
-                    </div>
+                    </section>
                 ) : null}
 
                 {/* Spouse Relationships */}
-                <div className="clay-card">
+                <section className="space-y-4 border-t border-border pt-5">
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="clay-section-title mb-0">
                             Vợ / Chồng{' '}
@@ -601,9 +609,9 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                             </span>
                         </h3>
                         {(isAdmin || isEditor) && (
-                            <button onClick={() => onAddSpouse(person)} className="clay-btn-teal" style={{ padding: '6px 12px', fontSize: '12px' }}>
+                            <Button onClick={() => onAddSpouse(person)} size="sm">
                                 + Thêm vợ/chồng
-                            </button>
+                            </Button>
                         )}
                     </div>
 
@@ -619,7 +627,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                     ) : (
                         <div className="space-y-3">
                             {spouses.map((spouse, index) => (
-                                <div key={spouse._id} className="clay-card-inner">
+                                <div key={spouse._id} className="border-t border-border pt-3 first:border-0 first:pt-0">
                                     <div className="flex justify-between items-start mb-2">
                                         <div>
                                             <p className="text-[14px] font-semibold" style={{ color: '#0a0a0a' }}>
@@ -638,12 +646,12 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                         </div>
                                         {(isAdmin || isEditor) && (
                                             <div className="flex gap-1.5">
-                                                <button onClick={() => spouse._id && onAddChild(spouse._id)} className="clay-btn-ghost">
+                                                <Button onClick={() => spouse._id && onAddChild(spouse._id)} variant="secondary" size="sm">
                                                     + Thêm con
-                                                </button>
-                                                <button onClick={() => spouse._id && handleDeleteSpouse(spouse._id)} className="clay-btn-danger" style={{ padding: '4px 10px', fontSize: '11px' }}>
+                                                </Button>
+                                                <Button onClick={() => spouse._id && handleDeleteSpouse(spouse._id)} variant="destructive" size="sm">
                                                     Xóa
-                                                </button>
+                                                </Button>
                                             </div>
                                         )}
                                     </div>
@@ -657,7 +665,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                         spouse._id &&
                                         children[spouse._id] &&
                                         children[spouse._id].length > 0 && (
-                                            <div className="mt-2 pt-2" style={{ borderTop: '1px solid #e5e5e5' }}>
+                                            <div className="mt-2 border-t border-border pt-2">
                                                 <p className="text-[10px] font-semibold uppercase tracking-wider mb-1.5" style={{ color: '#6a6a6a' }}>
                                                     Con cái
                                                 </p>
@@ -667,7 +675,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                                             key={child._id}
                                                             className="text-[13px] flex justify-between items-center group rounded-[8px] px-2 py-1 -mx-1 transition-colors"
                                                             style={{ color: '#3a3a3a' }}
-                                                            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#f9f7f2')}
+                                                            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--muted)')}
                                                             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
                                                         >
                                                             <span>
@@ -679,16 +687,18 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                                                 )}
                                                             </span>
                                                             {(isAdmin || isEditor) && (
-                                                                <button
+                                                                <Button
                                                                     onClick={() => child._id && handleDeleteChild(child._id)}
-                                                                    className="opacity-0 group-hover:opacity-100 transition-opacity p-0.5 rounded"
-                                                                    style={{ color: '#ef4444' }}
+                                                                    variant="ghost"
+                                                                    size="icon-xs"
+                                                                    className="text-destructive opacity-0 transition-opacity group-hover:opacity-100"
                                                                     title="Xóa"
+                                                                    aria-label={`Xóa quan hệ con ${typeof child.child !== 'string' ? child.child?.name ?? '' : ''}`}
                                                                 >
                                                                     <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                                                                     </svg>
-                                                                </button>
+                                                                </Button>
                                                             )}
                                                         </div>
                                                     ))}
@@ -700,7 +710,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                             ))}
                         </div>
                     )}
-                </div>
+                </section>
 
                 {/* Gallery Section */}
                 {!isEditing && <Gallery personId={person._id} onAvatarUpdate={onUpdate} />}
@@ -709,17 +719,17 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                 <div className="flex justify-end gap-2 pt-1">
                     {isEditing ? (
                         <>
-                            <button onClick={handleCancelEdit} disabled={loading} className="clay-btn-secondary">
+                            <Button onClick={handleCancelEdit} disabled={loading} variant="outline">
                                 Hủy
-                            </button>
-                            <button onClick={handleSaveEdit} disabled={loading} className="clay-btn-primary">
+                            </Button>
+                            <Button onClick={handleSaveEdit} disabled={loading}>
                                 {loading ? 'Đang lưu...' : 'Lưu'}
-                            </button>
+                            </Button>
                         </>
                     ) : (
-                        <button onClick={onClose} className="clay-btn-secondary">
+                        <Button onClick={onClose} variant="outline">
                             Đóng
-                        </button>
+                        </Button>
                     )}
                 </div>
             </div>

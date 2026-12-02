@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Modal from '../Modal/Modal';
+import { Button } from 'src/components/ui/button';
 import DateInput from '../DateInput/DateInput';
 import personService, { Person } from 'src/services/personService';
 import { Gender } from 'src/utils/genderUtils';
@@ -170,12 +171,12 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                 </div>
 
                 <div className="flex justify-end space-x-3 pt-4">
-                    <button type="button" onClick={handleClose} className="px-4 py-2 border border-gray-300 rounded-md text-gray-700 hover:bg-gray-50" disabled={mutation.isPending}>
+                    <Button type="button" onClick={handleClose} variant="outline" disabled={mutation.isPending}>
                         Hủy
-                    </button>
-                    <button type="submit" className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 disabled:bg-gray-400" disabled={mutation.isPending}>
+                    </Button>
+                    <Button type="submit" disabled={mutation.isPending}>
                         {mutation.isPending ? 'Đang lưu...' : 'Thêm người'}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </Modal>

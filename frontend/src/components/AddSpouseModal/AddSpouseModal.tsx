@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Modal from '../Modal/Modal';
+import { Button } from 'src/components/ui/button';
 import DateInput from '../DateInput/DateInput';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import spouseService, { Spouse, SpouseWithDetails } from 'src/services/spouseService';
@@ -209,21 +210,21 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                             {showSuggestions && suggestions.length > 0 && (
                                 <div
                                     className="absolute top-full left-0 right-0 mt-1 rounded-[12px] border max-h-52 overflow-y-auto z-20"
-                                    style={{ backgroundColor: '#fefef9', borderColor: '#e5e5e5', boxShadow: '0 4px 16px rgba(10,10,10,0.08)' }}
+                                    style={{ backgroundColor: 'var(--popover)', borderColor: 'var(--border)', boxShadow: '0 4px 16px rgba(10,10,10,0.08)' }}
                                 >
                                     {suggestions.map((p) => (
                                         <div
                                             key={p._id}
                                             onClick={() => handleSelectPerson(p)}
                                             className="px-3 py-2.5 cursor-pointer transition-colors border-b last:border-b-0"
-                                            style={{ borderColor: '#e5e5e5' }}
-                                            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#f9f7f2')}
+                                            style={{ borderColor: 'var(--border)' }}
+                                            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--muted)')}
                                             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
                                         >
-                                            <div className="text-[13px] font-semibold" style={{ color: '#0a0a0a' }}>
+                                            <div className="text-[13px] font-semibold" style={{ color: 'var(--foreground)' }}>
                                                 {p.name}
                                             </div>
-                                            <div className="text-[11px]" style={{ color: '#6a6a6a' }}>
+                                            <div className="text-[11px]" style={{ color: 'var(--muted-foreground)' }}>
                                                 CCCD: {p.cccd || 'N/A'}
                                                 {p.birth ? ` · Sinh: ${formatDateDdMmYyyy(p.birth)}` : ''}
                                             </div>
@@ -234,7 +235,7 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                             {showSuggestions && suggestions.length === 0 && searchQuery.length >= 2 && (
                                 <div
                                     className="absolute top-full left-0 right-0 mt-1 rounded-[12px] border p-3 text-[13px]"
-                                    style={{ backgroundColor: '#fefef9', borderColor: '#e5e5e5', color: '#6a6a6a' }}
+                                    style={{ backgroundColor: 'var(--popover)', borderColor: 'var(--border)', color: 'var(--muted-foreground)' }}
                                 >
                                     Không tìm thấy kết quả
                                 </div>
@@ -248,7 +249,7 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" style={{ color: '#16a34a' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
-                        <span className="text-[13px]" style={{ color: '#0a0a0a' }}>
+                        <span className="text-[13px]" style={{ color: 'var(--foreground)' }}>
                             Đã chọn: <strong>{selectedSpouse.name}</strong>
                         </span>
                     </div>
@@ -261,7 +262,7 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                     </label>
                     <input type="number" value={order} onChange={(e) => setOrder(parseInt(e.target.value) || 1)} min="1" className="clay-input" required />
                     {existingSpouses.length > 0 && (
-                        <p className="mt-1 text-[11px]" style={{ color: '#6a6a6a' }}>
+                        <p className="mt-1 text-[11px]" style={{ color: 'var(--muted-foreground)' }}>
                             Đã sử dụng:{' '}
                             {existingSpouses
                                 .map((s) => (isPersonMale ? s.wifeOrder : s.husbandOrder))
@@ -285,12 +286,12 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
 
                 {/* Buttons */}
                 <div className="flex justify-end gap-2 pt-2">
-                    <button type="button" onClick={onClose} disabled={createSpouseMutation.isPending} className="clay-btn-secondary">
+                    <Button type="button" onClick={onClose} disabled={createSpouseMutation.isPending} variant="outline">
                         Hủy
-                    </button>
-                    <button type="submit" disabled={createSpouseMutation.isPending} className="clay-btn-primary">
+                    </Button>
+                    <Button type="submit" disabled={createSpouseMutation.isPending}>
                         {createSpouseMutation.isPending ? 'Đang xử lý...' : 'Thêm mới'}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </Modal>

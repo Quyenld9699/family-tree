@@ -43,7 +43,7 @@ const RelationshipNode = memo(function RelationshipNode(props: RelationshipNodeP
                     top: '50%',
                     left: '50%',
                     transform: 'translate(-50%, -50%) rotate(45deg)',
-                    backgroundColor: '#fefef9',
+                    backgroundColor: 'var(--card)',
                     border: '2px solid',
                     borderColor: props.data.top === Gender.MALE ? '#1a3a3a #ff4d8b #ff4d8b #1a3a3a' : '#ff4d8b #1a3a3a #1a3a3a #ff4d8b',
                     borderRadius: '4px',
@@ -52,10 +52,10 @@ const RelationshipNode = memo(function RelationshipNode(props: RelationshipNodeP
 
             {/* Text overlay */}
             <div className="absolute text-center z-10" style={{ top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '80%' }}>
-                <p className="text-[10px] leading-tight" style={{ color: '#6a6a6a' }}>
+                <p className="text-[10px] leading-tight text-muted-foreground">
                     {marriageDateStr}
                 </p>
-                <p className="text-[11px] font-semibold" style={{ color: '#0a0a0a' }}>
+                <p className="text-[11px] font-semibold text-card-foreground">
                     {props.data.top === Gender.MALE ? 'v' + props.data.wifeOrder : 'c' + props.data.husbandOrder}
                 </p>
             </div>

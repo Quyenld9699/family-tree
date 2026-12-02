@@ -5,6 +5,7 @@ import { Person } from 'src/services/personService';
 import { isMale } from 'src/utils/genderUtils';
 import { Avatar_Male, Avatar_Female } from 'src/constants/imagePaths';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
+import { Button } from 'src/components/ui/button';
 
 interface PersonListViewProps {
     persons: Person[];
@@ -50,9 +51,9 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
     };
 
     return (
-        <div className="w-full h-full flex flex-col bg-gray-50 overflow-hidden">
+        <div className="flex h-full w-full flex-col overflow-hidden bg-background">
             {/* Toolbar */}
-            <div className="flex items-center gap-3 px-4 py-3 bg-white border-b border-gray-200 flex-shrink-0">
+            <div className="flex flex-shrink-0 items-center gap-3 border-b border-border bg-background px-4 py-3">
                 {/* Search */}
                 <div className="relative flex-1 max-w-sm">
                     <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -140,7 +141,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                                     </span>
 
                                     {/* Status badge */}
-                                    <span className={`flex-shrink-0 text-xs font-medium px-2.5 py-1 rounded-full ${isDeceased ? 'bg-gray-100 text-gray-500' : 'bg-green-100 text-green-700'}`}>
+                                    <span className={`flex-shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ${isDeceased ? 'bg-muted text-muted-foreground' : 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200'}`}>
                                         {isDeceased ? 'Đã mất' : 'Còn sống'}
                                     </span>
                                 </li>
@@ -151,7 +152,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
             </div>
 
             {/* Pagination */}
-            <div className="flex items-center justify-between px-4 py-3 bg-white border-t border-gray-200 flex-shrink-0">
+            <div className="flex flex-shrink-0 items-center justify-between border-t border-border bg-background px-4 py-3">
                 <span className="text-sm text-gray-500">
                     Trang {currentPage} / {totalPages}
                     <span className="ml-2 text-gray-400">
@@ -159,26 +160,32 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                     </span>
                 </span>
                 <div className="flex items-center gap-1">
-                    <button
+                    <Button
                         onClick={() => setCurrentPage(1)}
                         disabled={currentPage === 1}
-                        className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        variant="ghost"
+                        size="icon-lg"
+                        className="text-muted-foreground"
                         title="Trang đầu"
+                        aria-label="Trang đầu"
                     >
                         <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7M19 19l-7-7 7-7" />
                         </svg>
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                         onClick={handlePrev}
                         disabled={currentPage === 1}
-                        className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        variant="ghost"
+                        size="icon-lg"
+                        className="text-muted-foreground"
                         title="Trang trước"
+                        aria-label="Trang trước"
                     >
                         <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                         </svg>
-                    </button>
+                    </Button>
 
                     {/* Page number buttons */}
                     {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
@@ -193,36 +200,42 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                             page = currentPage - 2 + i;
                         }
                         return (
-                            <button
+                            <Button
                                 key={page}
                                 onClick={() => setCurrentPage(page)}
-                                className={`w-8 h-8 text-sm rounded-md transition-colors ${page === currentPage ? 'bg-blue-600 text-white font-medium' : 'text-gray-600 hover:bg-gray-100'}`}
+                                variant={page === currentPage ? 'default' : 'ghost'}
+                                size="icon-lg"
+                                aria-current={page === currentPage ? 'page' : undefined}
                             >
                                 {page}
-                            </button>
+                            </Button>
                         );
                     })}
 
-                    <button
+                    <Button
                         onClick={handleNext}
                         disabled={currentPage === totalPages}
-                        className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        variant="ghost"
+                        size="icon-lg"
                         title="Trang sau"
+                        aria-label="Trang sau"
                     >
                         <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                         </svg>
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                         onClick={() => setCurrentPage(totalPages)}
                         disabled={currentPage === totalPages}
-                        className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        variant="ghost"
+                        size="icon-lg"
                         title="Trang cuối"
+                        aria-label="Trang cuối"
                     >
                         <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
                         </svg>
-                    </button>
+                    </Button>
                 </div>
             </div>
         </div>

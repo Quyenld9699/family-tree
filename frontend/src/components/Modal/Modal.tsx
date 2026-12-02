@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Button } from 'src/components/ui/button';
 
 interface ModalProps {
     isOpen: boolean;
@@ -18,33 +19,24 @@ export default function Modal({ isOpen, onClose, title, children }: ModalProps) 
             <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" onClick={onClose} />
 
             {/* Modal Content */}
-            <div
-                className="relative max-w-2xl w-full mx-3 md:mx-4 flex flex-col rounded-[20px] md:rounded-[24px] overflow-hidden"
-                style={{
-                    maxHeight: '90dvh',
-                    backgroundColor: '#fefef9',
-                    border: '1px solid #e5e5e5',
-                    boxShadow: '0 8px 48px rgba(10,10,10,0.12)',
-                }}
-            >
+            <div className="relative mx-3 flex w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-border bg-background text-foreground shadow-lg md:mx-4" style={{ maxHeight: '90dvh' }}>
                 {/* Header */}
-                <div className="flex items-center justify-between px-4 py-3 md:px-6 md:py-4 flex-shrink-0" style={{ borderBottom: '1px solid #e5e5e5' }}>
-                    <h2 className="text-[15px] md:text-[17px] font-semibold truncate pr-2" style={{ color: '#0a0a0a', letterSpacing: '-0.3px' }}>
+                <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-4 py-3 md:px-6 md:py-4">
+                    <h2 className="truncate pr-2 text-[15px] font-semibold text-foreground md:text-[17px]">
                         {title}
                     </h2>
-                    <button
+                    <Button
                         onClick={onClose}
-                        className="w-8 h-8 flex-shrink-0 rounded-[10px] flex items-center justify-center transition-colors text-[18px] leading-none"
-                        style={{ color: '#6a6a6a', backgroundColor: '#f9f7f2' }}
-                        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = '#f3f0e8')}
-                        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '#f9f7f2')}
+                        variant="ghost"
+                        size="icon-lg"
+                        aria-label="Đóng"
                     >
                         &times;
-                    </button>
+                    </Button>
                 </div>
 
                 {/* Body — scrollable */}
-                <div className="overflow-y-auto px-4 py-4 md:px-6 md:py-5 flex-1" style={{ WebkitOverflowScrolling: 'touch' } as React.CSSProperties}>
+                <div className="flex-1 overflow-y-auto bg-background px-4 py-4 text-foreground md:px-6 md:py-5" style={{ WebkitOverflowScrolling: 'touch' } as React.CSSProperties}>
                     {children}
                 </div>
             </div>

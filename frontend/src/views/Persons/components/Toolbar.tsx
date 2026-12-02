@@ -1,5 +1,7 @@
-import { PAGE_SIZE_OPTIONS, PageSize } from '../types';
+import { ChevronDown, ListFilter, Plus, Search, TriangleAlert } from 'lucide-react';
+import { FilterMode, PAGE_SIZE_OPTIONS, PageSize } from '../types';
 import { useAuth } from 'src/context/AuthContext';
+import { Button } from 'src/components/ui/button';
 
 interface ToolbarProps {
     search: string;
@@ -7,53 +9,71 @@ interface ToolbarProps {
     pageSize: PageSize;
     onPageSizeChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
     onAddPerson: () => void;
+    isolatedCount: number;
+    filterMode: FilterMode;
+    onFilterModeChange: (mode: FilterMode) => void;
 }
 
-export default function Toolbar({ search, onSearchChange, pageSize, onPageSizeChange, onAddPerson }: ToolbarProps) {
+export default function Toolbar({ search, onSearchChange, pageSize, onPageSizeChange, onAddPerson, isolatedCount, filterMode, onFilterModeChange }: ToolbarProps) {
     const { isAdmin, isEditor } = useAuth();
 
     return (
-        <div className="flex-shrink-0 bg-white border-b border-gray-200 z-10">
-            <div className="max-w-[900px] mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                {/* Search */}
-                <div className="relative w-full sm:max-w-xs">
-                    <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <svg className="h-4 w-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
-                        </svg>
-                    </div>
+        <div className="z-10 shrink-0 bg-background">
+            <div className="mx-auto flex w-full max-w-screen-2xl flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between md:px-6 lg:px-8">
+                <label className="relative block w-full sm:max-w-md">
+                    <span className="sr-only">Tìm thành viên theo tên hoặc CCCD</span>
+                    <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
                     <input
-                        type="text"
+                        type="search"
                         value={search}
                         onChange={onSearchChange}
-                        placeholder="Tìm kiếm thành viên..."
-                        className="block w-full pl-9 pr-3 py-2 text-sm border-gray-200 rounded-full bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all placeholder-gray-400"
+                        placeholder="Tìm theo tên hoặc CCCD..."
+                        className="h-11 w-full rounded-lg border border-input bg-card pl-9 pr-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
                     />
-                </div>
+                </label>
 
-                <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
-                    <select
-                        value={pageSize}
-                        onChange={onPageSizeChange}
-                        className="block pl-3 pr-8 py-1.5 text-sm border-gray-200 bg-gray-50 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 cursor-pointer hover:bg-white transition-colors"
-                    >
-                        {PAGE_SIZE_OPTIONS.map((s) => (
-                            <option key={s} value={s}>
-                                {s} / trang
-                            </option>
-                        ))}
-                    </select>
+                <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto sm:justify-end">
+                    {isolatedCount > 0 && (
+                        <Button
+                            type="button"
+                            onClick={() => onFilterModeChange(filterMode === 'isolated' ? 'all' : 'isolated')}
+                            aria-pressed={filterMode === 'isolated'}
+                            title="Lọc người chưa có mối liên hệ nào trong cây"
+                            variant={filterMode === 'isolated' ? 'secondary' : 'outline'}
+                            size="lg"
+                            className={filterMode === 'isolated' ? 'border-primary/30 text-primary' : 'text-muted-foreground'}
+                        >
+                            <TriangleAlert className="size-4" aria-hidden="true" />
+                            <span className="whitespace-nowrap">{isolatedCount} chưa liên kết</span>
+                        </Button>
+                    )}
+
+                    <label className="relative">
+                        <span className="sr-only">Số thành viên trên mỗi trang</span>
+                        <ListFilter className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                        <select
+                            value={pageSize}
+                            onChange={onPageSizeChange}
+                            className="h-11 min-w-32 appearance-none rounded-lg border border-input bg-card pl-9 pr-8 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                        >
+                            {PAGE_SIZE_OPTIONS.map((size) => (
+                                <option key={size} value={size}>
+                                    {size} / trang
+                                </option>
+                            ))}
+                        </select>
+                        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                    </label>
 
                     {(isAdmin || isEditor) && (
-                        <button
+                        <Button
+                            type="button"
                             onClick={onAddPerson}
-                            className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors shadow-sm"
+                            size="lg"
                         >
-                            <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                            </svg>
-                            <span className="hidden sm:inline">Thêm</span>
-                        </button>
+                            <Plus className="size-4" aria-hidden="true" />
+                            <span>Thêm thành viên</span>
+                        </Button>
                     )}
                 </div>
             </div>

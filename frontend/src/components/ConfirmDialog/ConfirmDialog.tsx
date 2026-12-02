@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { Button } from 'src/components/ui/button';
 
 interface ConfirmDialogProps {
     isOpen: boolean;
@@ -45,12 +46,7 @@ export default function ConfirmDialog({
             <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" onClick={() => !loading && onClose()} />
 
             {/* Dialog */}
-            <div
-                role="alertdialog"
-                aria-modal="true"
-                className="relative mx-3 mb-3 w-full max-w-sm rounded-[20px] p-5 sm:mb-0"
-                style={{ backgroundColor: '#fefef9', border: '1px solid #e5e5e5', boxShadow: '0 8px 48px rgba(10,10,10,0.14)' }}
-            >
+            <div role="alertdialog" aria-modal="true" className="relative mx-3 mb-3 w-full max-w-sm rounded-xl border border-border bg-background p-5 text-foreground shadow-lg sm:mb-0">
                 <div className="flex items-start gap-3">
                     <div
                         className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full"
@@ -62,11 +58,11 @@ export default function ConfirmDialog({
                         </svg>
                     </div>
                     <div className="min-w-0 flex-1">
-                        <h3 className="text-[16px] font-semibold" style={{ color: '#0a0a0a', letterSpacing: '-0.3px' }}>
+                        <h3 className="text-base font-semibold text-foreground">
                             {title}
                         </h3>
                         {message && (
-                            <p className="mt-1 text-[13px] leading-relaxed" style={{ color: '#6a6a6a' }}>
+                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
                                 {message}
                             </p>
                         )}
@@ -74,24 +70,22 @@ export default function ConfirmDialog({
                 </div>
 
                 <div className="mt-5 flex justify-end gap-2">
-                    <button
+                    <Button
                         type="button"
                         onClick={onClose}
                         disabled={loading}
-                        className="rounded-[12px] border px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[#f5f0e5] disabled:opacity-50"
-                        style={{ borderColor: '#e5e5e5', color: '#3a3a3a' }}
+                        variant="outline"
                     >
                         {cancelLabel}
-                    </button>
-                    <button
+                    </Button>
+                    <Button
                         type="button"
                         onClick={onConfirm}
                         disabled={loading}
-                        className="rounded-[12px] px-4 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] disabled:opacity-60"
-                        style={{ backgroundColor: isDanger ? '#ff4d8b' : '#0a0a0a' }}
+                        variant={isDanger ? 'destructive' : 'default'}
                     >
                         {loading ? 'Đang xử lý...' : confirmLabel}
-                    </button>
+                    </Button>
                 </div>
             </div>
         </div>

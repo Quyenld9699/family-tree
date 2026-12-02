@@ -1,38 +1,196 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@custom-variant dark (&:is(.dark *));
 
 :root {
-    --canvas: #fefef9;
-    --surface-card: #f9f7f2;
-    --surface-soft: #fbfaf6;
-    --surface-strong: #f3f0e8;
-    --hairline: #e8e8e8;
-    --ink: #0a0a0a;
-    --body: #3a3a3a;
-    --muted: #6a6a6a;
+    --background: oklch(0.98 0 0);
+    --foreground: oklch(0.24 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.24 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.24 0 0);
+    --primary: #cc501e;
+    --primary-foreground: oklch(1 0 0);
+    --secondary: oklch(0.92 0.07 74.37);
+    --secondary-foreground: oklch(0.35 0.07 40.83);
+    --muted: oklch(0.95 0 0);
+    --muted-foreground: oklch(0.5 0 0);
+    --accent: oklch(0.93 0 0);
+    --accent-foreground: oklch(0.24 0 0);
+    --destructive: oklch(0.63 0.19 33.34);
+    --border: oklch(0.88 0 0);
+    --input: oklch(0.88 0 0);
+    --ring: #cc501e;
+    --chart-1: oklch(0.43 0.04 41.99);
+    --chart-2: oklch(0.92 0.07 74.37);
+    --chart-3: oklch(0.93 0 0);
+    --chart-4: oklch(0.94 0.05 75.5);
+    --chart-5: oklch(0.43 0.04 41.67);
+    --sidebar: oklch(0.99 0 0);
+    --sidebar-foreground: oklch(0.26 0 0);
+    --sidebar-primary: #cc501e;
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.98 0 0);
+    --sidebar-accent-foreground: oklch(0.33 0 0);
+    --sidebar-border: oklch(0.94 0 0);
+    --sidebar-ring: oklch(0.77 0 0);
+    --shadow-2xs: 0 1px 3px 0 oklch(0 0 0 / 5%);
+    --shadow-xs: 0 1px 3px 0 oklch(0 0 0 / 5%);
+    --shadow-sm: 0 1px 3px 0 oklch(0 0 0 / 10%), 0 1px 2px -1px oklch(0 0 0 / 10%);
+    --shadow: 0 1px 3px 0 oklch(0 0 0 / 10%), 0 1px 2px -1px oklch(0 0 0 / 10%);
+    --shadow-md: 0 1px 3px 0 oklch(0 0 0 / 10%), 0 2px 4px -1px oklch(0 0 0 / 10%);
+    --shadow-lg: 0 1px 3px 0 oklch(0 0 0 / 10%), 0 4px 6px -1px oklch(0 0 0 / 10%);
+    --shadow-xl: 0 1px 3px 0 oklch(0 0 0 / 10%), 0 8px 10px -1px oklch(0 0 0 / 10%);
+    --shadow-2xl: 0 1px 3px 0 oklch(0 0 0 / 25%);
+
+    --canvas: var(--background);
+    --surface-card: var(--card);
+    --surface-soft: var(--background);
+    --surface-strong: var(--secondary);
+    --hairline: var(--border);
+    --ink: var(--foreground);
+    --body: var(--foreground);
     --brand-pink: #ff4d8b;
     --brand-teal: #1a3a3a;
     --brand-ochre: #e8b94a;
     --brand-lavender: #b8a4ed;
-    --background: var(--canvas);
-    --foreground: var(--ink);
+    --radius: 0.625rem;
+    --font-heading: "Commissioner", sans-serif;
+    --font-body: "Commissioner", sans-serif;
+    --font-code: "Commissioner", sans-serif;
 }
 
-body {
-    color: var(--ink);
-    background: var(--canvas);
-    font-family:
-        'Inter',
-        -apple-system,
-        BlinkMacSystemFont,
-        'Segoe UI',
-        Roboto,
-        sans-serif;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
+.dark {
+    --background: oklch(0.18 0 0);
+    --foreground: oklch(0.95 0 0);
+    --card: oklch(0.21 0 0);
+    --card-foreground: oklch(0.95 0 0);
+    --popover: oklch(0.21 0 0);
+    --popover-foreground: oklch(0.95 0 0);
+    --primary: #e66d3d;
+    --primary-foreground: oklch(0.2 0.02 200.2);
+    --secondary: oklch(0.32 0.02 63.7);
+    --secondary-foreground: oklch(0.92 0.05 66.17);
+    --muted: oklch(0.25 0 0);
+    --muted-foreground: oklch(0.77 0 0);
+    --accent: oklch(0.29 0 0);
+    --accent-foreground: oklch(0.95 0 0);
+    --destructive: oklch(0.63 0.19 33.34);
+    --border: oklch(0.24 0.01 91.75);
+    --input: oklch(0.4 0 0);
+    --ring: #e66d3d;
+    --chart-1: oklch(0.92 0.05 66.17);
+    --chart-2: oklch(0.32 0.02 63.7);
+    --chart-3: oklch(0.29 0 0);
+    --chart-4: oklch(0.35 0.02 67);
+    --chart-5: oklch(0.92 0.05 67.09);
+    --sidebar: oklch(0.21 0.01 285.89);
+    --sidebar-foreground: oklch(0.97 0 286.38);
+    --sidebar-primary: #e66d3d;
+    --sidebar-primary-foreground: #1a1a1a;
+    --sidebar-accent: oklch(0.27 0.01 286.03);
+    --sidebar-accent-foreground: oklch(0.97 0 286.38);
+    --sidebar-border: oklch(0.27 0.01 286.03);
+    --sidebar-ring: oklch(0.87 0.01 286.29);
+    --canvas: var(--background);
+    --surface-card: var(--card);
+    --surface-soft: var(--background);
+    --surface-strong: var(--secondary);
+    --hairline: var(--border);
+    --ink: var(--foreground);
+    --body: var(--foreground);
+}
+
+@theme inline {
+    --font-sans: "Commissioner", sans-serif;
+    --font-heading: "Commissioner", sans-serif;
+    --font-serif: "Commissioner", sans-serif;
+    --font-mono: "Commissioner", sans-serif;
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-canvas: var(--canvas);
+    --color-surface-card: var(--surface-card);
+    --color-surface-soft: var(--surface-soft);
+    --color-surface-strong: var(--surface-strong);
+    --color-hairline: var(--hairline);
+    --color-ink: var(--ink);
+    --color-brand-pink: var(--brand-pink);
+    --color-brand-teal: var(--brand-teal);
+    --color-brand-ochre: var(--brand-ochre);
+    --color-brand-lavender: var(--brand-lavender);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+    --shadow-2xs: var(--shadow-2xs);
+    --shadow-xs: var(--shadow-xs);
+    --shadow-sm: var(--shadow-sm);
+    --shadow: var(--shadow);
+    --shadow-md: var(--shadow-md);
+    --shadow-lg: var(--shadow-lg);
+    --shadow-xl: var(--shadow-xl);
+    --shadow-2xl: var(--shadow-2xl);
+}
+
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        @apply font-sans;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: var(--font-body);
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        font-family: var(--font-heading);
+    }
 }
 
 /* iOS smooth scroll in modal */
@@ -40,119 +198,120 @@ body {
     -webkit-tap-highlight-color: transparent;
 }
 
-/* Safe area padding for iOS notch/home indicator */
 .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom, 0);
 }
 
 @layer components {
-    /* ── Inputs & Selects ── */
     .clay-input {
-        @apply w-full px-4 py-2.5 text-[13px] rounded-[12px] border focus:outline-none transition-colors;
+        @apply w-full rounded-[12px] border px-4 py-2.5 text-[13px] transition-colors focus:outline-none;
         background-color: var(--canvas);
         border-color: var(--hairline);
         color: var(--ink);
     }
+
     .clay-input:focus {
         border-color: var(--brand-teal);
     }
+
     .clay-input:disabled {
         background-color: var(--surface-strong);
-        color: var(--muted);
+        color: var(--muted-foreground);
         cursor: not-allowed;
     }
 
     .clay-select {
-        @apply w-full px-4 py-2.5 text-[13px] rounded-[12px] border focus:outline-none transition-colors;
+        @apply w-full rounded-[12px] border px-4 py-2.5 text-[13px] transition-colors focus:outline-none;
         background-color: var(--canvas);
         border-color: var(--hairline);
         color: var(--ink);
     }
+
     .clay-textarea {
-        @apply w-full px-4 py-2.5 text-[13px] rounded-[12px] border focus:outline-none transition-colors resize-none;
+        @apply w-full resize-none rounded-[12px] border px-4 py-2.5 text-[13px] transition-colors focus:outline-none;
         background-color: var(--canvas);
         border-color: var(--hairline);
         color: var(--ink);
     }
 
-    /* ── Labels ── */
     .clay-label {
-        @apply block text-[11px] font-semibold uppercase tracking-wider mb-1.5;
-        color: var(--muted);
+        @apply mb-1.5 block text-[11px] font-semibold tracking-wider uppercase;
+        color: var(--muted-foreground);
     }
 
-    /* ── Buttons ── */
     .clay-btn-primary {
-        @apply px-4 py-2.5 text-[13px] font-semibold rounded-[12px] transition-colors;
-        background-color: var(--ink);
-        color: #ffffff;
+        @apply rounded-[12px] px-4 py-2.5 text-[13px] font-semibold transition-colors;
+        background-color: var(--primary);
+        color: var(--primary-foreground);
     }
+
     .clay-btn-primary:hover:not(:disabled) {
-        background-color: #1f1f1f;
+        opacity: 0.9;
     }
+
     .clay-btn-primary:disabled {
         background-color: var(--hairline);
-        color: var(--muted);
+        color: var(--muted-foreground);
         cursor: not-allowed;
     }
 
     .clay-btn-secondary {
-        @apply px-4 py-2.5 text-[13px] font-medium rounded-[12px] border transition-colors;
+        @apply rounded-[12px] border px-4 py-2.5 text-[13px] font-medium transition-colors;
         background-color: var(--surface-card);
         border-color: var(--hairline);
         color: var(--body);
     }
+
     .clay-btn-secondary:hover:not(:disabled) {
         background-color: var(--surface-strong);
     }
+
     .clay-btn-secondary:disabled {
         opacity: 0.5;
         cursor: not-allowed;
     }
 
     .clay-btn-danger {
-        @apply px-4 py-2.5 text-[13px] font-medium rounded-[12px] transition-colors;
-        background-color: #fee2e2;
-        color: #ef4444;
-    }
-    .clay-btn-danger:hover:not(:disabled) {
-        background-color: #fecaca;
+        @apply rounded-[12px] px-4 py-2.5 text-[13px] font-medium transition-colors;
+        background-color: color-mix(in oklch, var(--destructive) 12%, white);
+        color: var(--destructive);
     }
 
     .clay-btn-ghost {
-        @apply px-3 py-1.5 text-[12px] font-medium rounded-[10px] border transition-colors;
+        @apply rounded-[10px] border px-3 py-1.5 text-[12px] font-medium transition-colors;
         background-color: var(--surface-card);
         border-color: var(--hairline);
         color: var(--body);
     }
+
     .clay-btn-ghost:hover {
         background-color: var(--surface-strong);
     }
 
     .clay-btn-teal {
-        @apply px-4 py-2.5 text-[13px] font-semibold rounded-[12px] transition-colors;
+        @apply rounded-[12px] px-4 py-2.5 text-[13px] font-semibold transition-colors;
         background-color: var(--brand-teal);
-        color: #ffffff;
+        color: #fff;
     }
+
     .clay-btn-teal:hover:not(:disabled) {
         background-color: #0a2020;
     }
 
-    /* ── Cards ── */
     .clay-card {
         @apply rounded-[16px] p-5;
         background-color: var(--surface-card);
         border: 1px solid var(--hairline);
     }
+
     .clay-card-inner {
         @apply rounded-[12px] p-3;
         background-color: var(--canvas);
         border: 1px solid var(--hairline);
     }
 
-    /* ── Section title ── */
     .clay-section-title {
-        @apply text-[15px] font-semibold mb-4;
+        @apply mb-4 text-[15px] font-semibold;
         color: var(--ink);
         letter-spacing: -0.2px;
     }

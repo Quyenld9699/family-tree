@@ -143,7 +143,6 @@ function renderPerson(
         },
         sourcePosition: Position.Bottom,
         targetPosition: Position.Top,
-        parentId: `gen${genIndex}`,
         draggable: false,
         style: PERSON_NODE_STYLE,
     });
@@ -197,7 +196,6 @@ function renderSpouseRelationship(
             marriageDate: spouse.marriageDate,
             divorceDate: spouse.divorceDate,
         },
-        parentId: `gen${genIndex}`,
         draggable: false,
         style: RELATIONSHIP_NODE_STYLE,
     });
@@ -248,7 +246,6 @@ function renderSpouseRelationship(
                     },
                     sourcePosition: Position.Bottom,
                     targetPosition: Position.Top,
-                    parentId: `gen${genIndex}`,
                     draggable: false,
                     style: SPOUSE_NODE_STYLE,
                 });

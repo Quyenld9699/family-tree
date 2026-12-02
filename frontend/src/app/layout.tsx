@@ -1,22 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import '@xyflow/react/dist/style.css';
 import { AuthProvider } from '../context/AuthContext';
 import Providers from '../components/Providers';
+import WorkspaceShell from '../components/WorkspaceShell/WorkspaceShell';
 import { KEYWORD, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, THUMBNAIL } from 'src/constants/metadata';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-
-const geistSans = Geist({
-    variable: '--font-geist-sans',
-    subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-    variable: '--font-geist-mono',
-    subsets: ['latin'],
-});
 
 export const viewport: Viewport = {
     width: 'device-width',
@@ -84,11 +74,19 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en">
-            <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <html lang="vi">
+            <head>
+                <link rel="preconnect" href="https://fonts.googleapis.com" />
+                <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+                <link
+                    href="https://fonts.googleapis.com/css2?family=Commissioner:wght@100..900&display=swap"
+                    rel="stylesheet"
+                />
+            </head>
+            <body className="antialiased">
                 <Providers>
                     <AuthProvider>
-                        {children}
+                        <WorkspaceShell>{children}</WorkspaceShell>
                         <ToastContainer
                             position="top-right"
                             autoClose={3000}

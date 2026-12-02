@@ -10,7 +10,6 @@ interface ModalState {
     addSpouseOpen: boolean;
     addChildOpen: boolean;
     addPersonOpen: boolean;
-    guestCodeOpen: boolean;
     relationshipDetailOpen: boolean;
     selectedPerson: Person | null;
     selectedSpouse: SpouseWithDetails | null;
@@ -22,7 +21,6 @@ const initialState: ModalState = {
     addSpouseOpen: false,
     addChildOpen: false,
     addPersonOpen: false,
-    guestCodeOpen: false,
     relationshipDetailOpen: false,
     selectedPerson: null,
     selectedSpouse: null,
@@ -40,8 +38,6 @@ type Action =
     | { type: 'CLOSE_ADD_CHILD' }
     | { type: 'OPEN_ADD_PERSON' }
     | { type: 'CLOSE_ADD_PERSON' }
-    | { type: 'OPEN_GUEST_CODE' }
-    | { type: 'CLOSE_GUEST_CODE' }
     | { type: 'OPEN_RELATIONSHIP_DETAIL'; spouse: SpouseWithDetails }
     | { type: 'CLOSE_RELATIONSHIP_DETAIL' }
     | { type: 'SYNC_PERSON'; person: Person }
@@ -70,11 +66,6 @@ function reducer(state: ModalState, action: Action): ModalState {
             return { ...state, addPersonOpen: true };
         case 'CLOSE_ADD_PERSON':
             return { ...state, addPersonOpen: false };
-
-        case 'OPEN_GUEST_CODE':
-            return { ...state, guestCodeOpen: true };
-        case 'CLOSE_GUEST_CODE':
-            return { ...state, guestCodeOpen: false };
 
         case 'OPEN_RELATIONSHIP_DETAIL':
             return { ...state, relationshipDetailOpen: true, selectedSpouse: action.spouse };
@@ -139,9 +130,6 @@ export function useRootModals(personById: Map<string, Person>, spouseById: Map<s
     const openAddPerson = useCallback(() => dispatch({ type: 'OPEN_ADD_PERSON' }), []);
     const closeAddPerson = useCallback(() => dispatch({ type: 'CLOSE_ADD_PERSON' }), []);
 
-    const openGuestCode = useCallback(() => dispatch({ type: 'OPEN_GUEST_CODE' }), []);
-    const closeGuestCode = useCallback(() => dispatch({ type: 'CLOSE_GUEST_CODE' }), []);
-
     const openRelationshipDetail = useCallback((spouse: SpouseWithDetails) => {
         dispatch({ type: 'OPEN_RELATIONSHIP_DETAIL', spouse });
     }, []);
@@ -177,8 +165,6 @@ export function useRootModals(personById: Map<string, Person>, spouseById: Map<s
         closeAddChild,
         openAddPerson,
         closeAddPerson,
-        openGuestCode,
-        closeGuestCode,
         openRelationshipDetail,
         closeRelationshipDetail,
         onSpouseSuccess,

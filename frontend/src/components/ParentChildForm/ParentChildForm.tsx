@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Modal from '../Modal/Modal';
+import { Button } from 'src/components/ui/button';
 import parentChildService, { ParentChild, ParentChildWithDetails } from 'src/services/parentChildService';
 import spouseService, { SpouseWithDetails } from 'src/services/spouseService';
 import personService, { Person } from 'src/services/personService';
@@ -151,12 +152,12 @@ export default function ParentChildForm({ isOpen, onClose, onSuccess, parentChil
                 </div>
 
                 <div className="flex justify-end gap-3 pt-4">
-                    <button type="button" onClick={onClose} className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50" disabled={loading}>
+                    <Button type="button" onClick={onClose} variant="outline" disabled={loading}>
                         Hủy
-                    </button>
-                    <button type="submit" className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 disabled:opacity-50" disabled={loading}>
+                    </Button>
+                    <Button type="submit" disabled={loading}>
                         {loading ? 'Đang xử lý...' : parentChild ? 'Cập nhật' : 'Thêm mới'}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </Modal>

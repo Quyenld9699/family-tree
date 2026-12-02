@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Modal from '../Modal/Modal';
+import { Button } from 'src/components/ui/button';
 import DateInput from '../DateInput/DateInput';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import spouseService, { SpouseWithDetails, Spouse } from 'src/services/spouseService';
@@ -129,13 +130,13 @@ export default function RelationshipDetailModal({ isOpen, onClose, spouse }: Rel
 
     return (
         <Modal isOpen={isOpen} onClose={onClose} title={`Quan hệ: ${husbandName} — ${wifeName}`}>
-            <div className="space-y-4">
+                <div className="space-y-7">
                 {/* Basic Info */}
-                <div className="clay-card relative">
+                <section className="space-y-4">
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="clay-section-title mb-0">Thông tin hôn nhân</h3>
                         {(isAdmin || isEditor) && !isEditing && (
-                            <button onClick={() => setIsEditing(true)} className="clay-btn-ghost flex items-center gap-1">
+                            <Button onClick={() => setIsEditing(true)} variant="outline" size="sm">
                                 <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path
                                         strokeLinecap="round"
@@ -145,7 +146,7 @@ export default function RelationshipDetailModal({ isOpen, onClose, spouse }: Rel
                                     />
                                 </svg>
                                 Sửa
-                            </button>
+                            </Button>
                         )}
                     </div>
 
@@ -184,29 +185,29 @@ export default function RelationshipDetailModal({ isOpen, onClose, spouse }: Rel
                                 </div>
                             </div>
                             <div className="flex justify-end gap-2 pt-2">
-                                <button onClick={() => setIsEditing(false)} disabled={updateSpouseMutation.isPending} className="clay-btn-secondary">
+                                <Button onClick={() => setIsEditing(false)} disabled={updateSpouseMutation.isPending} variant="outline">
                                     Hủy
-                                </button>
-                                <button onClick={handleSave} disabled={updateSpouseMutation.isPending} className="clay-btn-primary">
+                                </Button>
+                                <Button onClick={handleSave} disabled={updateSpouseMutation.isPending}>
                                     {updateSpouseMutation.isPending ? 'Đang lưu...' : 'Lưu thay đổi'}
-                                </button>
+                                </Button>
                             </div>
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <div className="clay-card-inner">
+                            <div className="space-y-2">
                                 <label className="clay-label mb-1">Ngày cưới</label>
                                 <div className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
                                     {formatDateDdMmYyyy(spouse.marriageDate) || '—'}
                                 </div>
                             </div>
-                            <div className="clay-card-inner">
+                            <div className="space-y-2">
                                 <label className="clay-label mb-1">Ngày ly hôn</label>
                                 <div className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
                                     {formatDateDdMmYyyy(spouse.divorceDate) || '—'}
                                 </div>
                             </div>
-                            <div className="clay-card-inner md:col-span-2">
+                            <div className="space-y-2 border-t border-border pt-3 md:col-span-2">
                                 <p className="text-[13px]" style={{ color: '#3a3a3a' }}>
                                     <span className="font-semibold">{wifeName}</span> là vợ thứ{' '}
                                     <span className="font-bold" style={{ color: '#1a3a3a' }}>
@@ -224,7 +225,7 @@ export default function RelationshipDetailModal({ isOpen, onClose, spouse }: Rel
                             </div>
                         </div>
                     )}
-                </div>
+                </section>
 
                 {/* Gallery Section */}
                 <Gallery spouseId={spouse._id} />

@@ -1,13 +1,13 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import Link from 'next/link';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { useEvents } from 'src/hooks/useEvents';
 import eventService, { FamilyEvent, CreateEventInput } from 'src/services/eventService';
 import { useAuth } from 'src/context/AuthContext';
 import ConfirmDialog from 'src/components/ConfirmDialog/ConfirmDialog';
+import { Button } from 'src/components/ui/button';
 
 interface PendingConfirm {
     title: string;
@@ -175,35 +175,31 @@ export default function EventsView() {
     ];
 
     return (
-        <div className="min-h-screen" style={{ backgroundColor: '#fffaf0' }}>
-            <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 sm:py-8">
+        <div className="min-h-full bg-background">
+            <div className="mx-auto w-full max-w-screen-2xl px-4 py-5 sm:px-6 lg:px-8 lg:py-6">
                 {/* Header */}
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
-                        <Link href="/" prefetch className="inline-flex items-center gap-1.5 text-[13px] font-medium transition-colors" style={{ color: '#6a6a6a' }}>
-                            <span aria-hidden>←</span> Cây gia phả
-                        </Link>
-                        <h1 className="mt-1.5 text-[28px] font-semibold leading-tight" style={{ color: '#0a0a0a', letterSpacing: '-0.8px' }}>
+                        <h1 className="text-2xl font-semibold leading-tight tracking-tight text-foreground sm:text-[28px]">
                             Lịch sự kiện
                         </h1>
-                        <p className="mt-0.5 text-[13px]" style={{ color: '#6a6a6a' }}>
+                        <p className="mt-1 text-sm text-muted-foreground">
                             {counts.all} sự kiện · sắp xếp theo ngày gần nhất
                         </p>
                     </div>
 
                     {isAdmin && (
-                        <button
+                        <Button
                             onClick={requestSyncAll}
                             disabled={syncing}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-[12px] px-4 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.02] disabled:opacity-60 sm:w-auto sm:flex-shrink-0"
-                            style={{ backgroundColor: '#0a0a0a' }}
+                            className="w-full sm:w-auto"
                         >
                             <svg viewBox="0 0 24 24" fill="none" className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} stroke="currentColor" strokeWidth={2}>
                                 <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 12a8 8 0 0 1-13.7 5.7L4 16" strokeLinecap="round" strokeLinejoin="round" />
                                 <path d="M20 4v4h-4M4 20v-4h4" strokeLinecap="round" strokeLinejoin="round" />
                             </svg>
                             {syncing ? 'Đang tính...' : 'Tính lại giỗ & sinh nhật'}
-                        </button>
+                        </Button>
                     )}
                 </div>
 
@@ -212,24 +208,20 @@ export default function EventsView() {
                     {filterChips.map((chip) => {
                         const active = filter === chip.key;
                         return (
-                            <button
+                            <Button
                                 key={chip.key}
                                 onClick={() => setFilter(chip.key)}
-                                className="flex flex-shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors"
-                                style={{
-                                    borderColor: active ? '#0a0a0a' : '#e5e5e5',
-                                    backgroundColor: active ? '#0a0a0a' : '#fffaf0',
-                                    color: active ? '#ffffff' : '#3a3a3a',
-                                }}
+                                aria-pressed={active}
+                                variant={active ? 'default' : 'outline'}
+                                className="h-10 flex-shrink-0 gap-2 px-3.5"
                             >
                                 {chip.label}
                                 <span
-                                    className="rounded-full px-1.5 text-[11px] font-semibold"
-                                    style={{ backgroundColor: active ? 'rgba(255,255,255,0.22)' : '#f0ebe0', color: active ? '#ffffff' : '#6a6a6a' }}
+                                    className={`rounded-full px-2 py-0.5 text-xs font-semibold ${active ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-secondary text-muted-foreground'}`}
                                 >
                                     {chip.count}
                                 </span>
-                            </button>
+                            </Button>
                         );
                     })}
                 </div>
@@ -242,21 +234,21 @@ export default function EventsView() {
                 )}
 
                 {/* List */}
-                <div className="mt-4">
+                <div className="mt-5">
                     {isLoading ? (
                         <div className="space-y-2">
                             {[0, 1, 2].map((i) => (
-                                <div key={i} className="h-[78px] animate-pulse rounded-[16px] border" style={{ borderColor: '#eee6d6', backgroundColor: '#f7f2e6' }} />
+                                <div key={i} className="h-[78px] animate-pulse rounded-xl bg-card" />
                             ))}
                         </div>
                     ) : visible.length === 0 ? (
-                        <div className="rounded-[16px] border border-dashed px-4 py-12 text-center" style={{ borderColor: '#e0d8c4' }}>
-                            <p className="text-[14px]" style={{ color: '#9a9a9a' }}>
+                        <div className="rounded-xl bg-card px-4 py-12 text-center">
+                            <p className="text-sm text-muted-foreground">
                                 {filter === 'all' ? 'Chưa có sự kiện nào.' : 'Không có sự kiện thuộc loại này.'}
                             </p>
                         </div>
                     ) : (
-                        <ul className="space-y-2.5">
+                        <ul className="space-y-3">
                             {visible.map((e) => (
                                 <EventCard
                                     key={e._id}
@@ -309,8 +301,8 @@ function EventCard({
 
     return (
         <li
-            className="flex items-center gap-3 rounded-[16px] border p-3 transition-colors sm:gap-4 sm:p-4"
-            style={{ backgroundColor: '#fffefb', borderColor: '#e5e5e5', opacity: event.isActive ? 1 : 0.62 }}
+            className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:bg-accent sm:gap-4 sm:p-4"
+            style={{ opacity: event.isActive ? 1 : 0.62 }}
         >
             {/* Icon */}
             <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12" style={{ backgroundColor: style.bg, color: style.text }}>
@@ -353,48 +345,51 @@ function EventCard({
                         {dayLabel.text}
                     </span>
                 )}
-                {canEdit && (
-                    <div className="flex items-center gap-1">
+                <div className="flex items-center gap-1">
                         {event.sourceType !== 'manual' && (
-                            <button
+                            <Button
                                 onClick={onRefresh}
-                                disabled={busy}
-                                title="Cập nhật lại từ hồ sơ thành viên"
+                                disabled={busy || !canEdit}
+                                title={canEdit ? 'Cập nhật lại từ hồ sơ thành viên' : 'Chỉ admin/editor mới có thể cập nhật'}
                                 aria-label="Cập nhật lại từ hồ sơ"
-                                className="flex h-8 w-8 items-center justify-center rounded-[10px] transition-colors hover:bg-[#eef3f1] disabled:opacity-50"
-                                style={{ color: '#1a3a3a' }}
+                                variant="ghost"
+                                size="icon-lg"
+                                className={canEdit ? 'text-primary' : 'text-muted-foreground'}
                             >
                                 <svg viewBox="0 0 24 24" fill="none" className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`} stroke="currentColor" strokeWidth={1.8}>
                                     <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 12a8 8 0 0 1-13.7 5.7L4 16" strokeLinecap="round" strokeLinejoin="round" />
                                     <path d="M20 4v4h-4M4 20v-4h4" strokeLinecap="round" strokeLinejoin="round" />
                                 </svg>
-                            </button>
+                            </Button>
                         )}
-                        <button
+                        <Button
                             onClick={onToggle}
-                            disabled={busy}
-                            title={event.isActive ? 'Tắt thông báo' : 'Bật thông báo'}
+                            disabled={busy || !canEdit}
+                            title={canEdit ? (event.isActive ? 'Tắt thông báo' : 'Bật thông báo') : 'Chỉ admin/editor mới có thể đổi trạng thái'}
                             aria-label={event.isActive ? 'Tắt thông báo' : 'Bật thông báo'}
-                            className="relative h-5 w-9 flex-shrink-0 rounded-full transition-colors disabled:opacity-50"
-                            style={{ backgroundColor: event.isActive ? '#1a3a3a' : '#d8d2c4' }}
+                            role="switch"
+                            aria-checked={event.isActive}
+                            variant="ghost"
+                            size="sm"
+                            className={`relative h-5 w-9 min-w-9 flex-shrink-0 items-center justify-start rounded-full p-0 transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 hover:bg-transparent ${event.isActive ? (canEdit ? 'bg-primary hover:bg-primary/90' : 'bg-primary/50 hover:bg-primary/50') : 'bg-muted-foreground/40 hover:bg-muted-foreground/60'}`}
                         >
-                            <span className="absolute top-0.5 h-4 w-4 rounded-full bg-white transition-all" style={{ left: event.isActive ? '18px' : '2px' }} />
-                        </button>
-                        <button
+                            <span className="pointer-events-none absolute top-1/2 size-4 -translate-y-1/2 rounded-full bg-background transition-[left]" style={{ left: event.isActive ? '18px' : '2px' }} />
+                        </Button>
+                        <Button
                             onClick={onDelete}
-                            disabled={busy}
-                            title="Xóa"
+                            disabled={busy || !canEdit}
+                            title={canEdit ? 'Xóa sự kiện' : 'Chỉ admin/editor mới có thể xóa'}
                             aria-label="Xóa sự kiện"
-                            className="flex h-8 w-8 items-center justify-center rounded-[10px] transition-colors hover:bg-[#fdeef3] disabled:opacity-50"
-                            style={{ color: '#ff4d8b' }}
+                            variant={canEdit ? 'destructive' : 'ghost'}
+                            size="icon-lg"
+                            className={canEdit ? '' : 'text-muted-foreground'}
                         >
                             <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth={1.8}>
                                 <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7" strokeLinecap="round" strokeLinejoin="round" />
                                 <path d="M10 11v6M14 11v6" strokeLinecap="round" />
                             </svg>
-                        </button>
-                    </div>
-                )}
+                        </Button>
+                </div>
             </div>
         </li>
     );
@@ -426,24 +421,24 @@ function EventForm({ onSaved }: { onSaved: () => void }) {
 
     if (!open) {
         return (
-            <button
+            <Button
                 onClick={() => setOpen(true)}
-                className="inline-flex items-center gap-2 rounded-[12px] border border-dashed px-4 py-2.5 text-sm font-medium transition-colors hover:bg-[#f9f5ec]"
-                style={{ borderColor: '#d8cdb0', color: '#3a3a3a' }}
+                variant="outline"
+                size="lg"
             >
-                <span className="text-[16px] leading-none" style={{ color: '#e8b94a' }}>
+                <span className="text-lg leading-none text-primary">
                     +
                 </span>{' '}
                 Thêm sự kiện
-            </button>
+            </Button>
         );
     }
 
-    const fieldStyle = { backgroundColor: '#fffaf0', borderColor: '#e5e5e5' } as const;
+    const fieldStyle = { backgroundColor: 'var(--background)' } as const;
 
     return (
-        <form onSubmit={submit} className="rounded-[16px] border p-4 sm:p-5" style={{ borderColor: '#e5e5e5', backgroundColor: '#fefdf8' }}>
-            <p className="mb-3 text-[13px] font-semibold" style={{ color: '#0a0a0a' }}>
+        <form onSubmit={submit} className="rounded-xl border border-border bg-card p-4 sm:p-5">
+            <p className="mb-3 text-sm font-semibold text-foreground">
                 Thêm sự kiện mới
             </p>
             <input
@@ -451,24 +446,24 @@ function EventForm({ onSaved }: { onSaved: () => void }) {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Tên sự kiện (vd: Lễ gia tiên)"
-                className="w-full rounded-[12px] border px-4 py-3 text-sm outline-none focus:border-[#1a3a3a]"
+                className="w-full rounded-lg border border-input px-4 py-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
                 style={fieldStyle}
             />
             <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                 <label className="flex flex-col gap-1">
-                    <span className="text-[11px] font-medium" style={{ color: '#6a6a6a' }}>
+                    <span className="text-xs font-medium text-muted-foreground">
                         Loại lịch
                     </span>
-                    <select value={calendar} onChange={(e) => setCalendar(e.target.value as 'lunar' | 'solar')} className="rounded-[12px] border px-3 py-2.5 text-sm outline-none" style={fieldStyle}>
+                    <select value={calendar} onChange={(e) => setCalendar(e.target.value as 'lunar' | 'solar')} className="rounded-lg border border-input px-3 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30" style={fieldStyle}>
                         <option value="lunar">Âm lịch</option>
                         <option value="solar">Dương lịch</option>
                     </select>
                 </label>
                 <label className="flex flex-col gap-1">
-                    <span className="text-[11px] font-medium" style={{ color: '#6a6a6a' }}>
+                    <span className="text-xs font-medium text-muted-foreground">
                         Ngày
                     </span>
-                    <select value={day} onChange={(e) => setDay(Number(e.target.value))} className="rounded-[12px] border px-3 py-2.5 text-sm outline-none" style={fieldStyle}>
+                    <select value={day} onChange={(e) => setDay(Number(e.target.value))} className="rounded-lg border border-input px-3 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30" style={fieldStyle}>
                         {DAYS.map((d) => (
                             <option key={d} value={d}>
                                 {d}
@@ -477,10 +472,10 @@ function EventForm({ onSaved }: { onSaved: () => void }) {
                     </select>
                 </label>
                 <label className="flex flex-col gap-1">
-                    <span className="text-[11px] font-medium" style={{ color: '#6a6a6a' }}>
+                    <span className="text-xs font-medium text-muted-foreground">
                         Tháng
                     </span>
-                    <select value={month} onChange={(e) => setMonth(Number(e.target.value))} className="rounded-[12px] border px-3 py-2.5 text-sm outline-none" style={fieldStyle}>
+                    <select value={month} onChange={(e) => setMonth(Number(e.target.value))} className="rounded-lg border border-input px-3 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30" style={fieldStyle}>
                         {MONTHS.map((m) => (
                             <option key={m} value={m}>
                                 {m}
@@ -490,28 +485,27 @@ function EventForm({ onSaved }: { onSaved: () => void }) {
                 </label>
             </div>
             {calendar === 'lunar' && (
-                <label className="mt-3 flex items-center gap-2 text-sm" style={{ color: '#3a3a3a' }}>
-                    <input type="checkbox" checked={isLeapMonth} onChange={(e) => setIsLeapMonth(e.target.checked)} className="h-4 w-4 accent-[#1a3a3a]" />
+                <label className="mt-3 flex items-center gap-2 text-sm text-foreground">
+                    <input type="checkbox" checked={isLeapMonth} onChange={(e) => setIsLeapMonth(e.target.checked)} className="size-4 accent-primary" />
                     Tháng nhuận
                 </label>
             )}
             <div className="mt-4 flex gap-2">
-                <button
+                <Button
                     type="submit"
                     disabled={saving || !title.trim()}
-                    className="rounded-[12px] px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-[1.02] disabled:opacity-50"
-                    style={{ backgroundColor: '#0a0a0a' }}
+                    size="lg"
                 >
                     {saving ? 'Đang lưu...' : 'Lưu sự kiện'}
-                </button>
-                <button
+                </Button>
+                <Button
                     type="button"
                     onClick={() => setOpen(false)}
-                    className="rounded-[12px] border px-4 py-2.5 text-sm transition-colors hover:bg-[#f5f0e5]"
-                    style={{ borderColor: '#e5e5e5', color: '#3a3a3a' }}
+                    variant="outline"
+                    size="lg"
                 >
                     Hủy
-                </button>
+                </Button>
             </div>
         </form>
     );

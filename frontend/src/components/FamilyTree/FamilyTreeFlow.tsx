@@ -9,6 +9,7 @@ import { ParentChildWithDetails } from 'src/services/parentChildService';
 import { buildGenerations, buildChildrenByParentMap } from 'src/views/utils/generationBuilder';
 import { calculateNodePositions } from 'src/views/utils/positionCalculator';
 import { renderFamilyTree } from 'src/views/utils/nodeRenderer';
+import { useAuth } from 'src/context/AuthContext';
 
 interface FamilyTreeFlowProps {
     persons: Person[];
@@ -20,15 +21,30 @@ interface FamilyTreeFlowProps {
     onRelationshipNodeClick: (spouseData: any) => void;
 }
 
-const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, parentChilds, searchRootPersonId, searchGenerations, onPersonNodeClick, onRelationshipNodeClick }) => {
-    const nodeTypes = useMemo(
-        () => ({
-            relationship: (props: any) => <RelationshipNode {...props} onClick={onRelationshipNodeClick} />,
-            person: (props: any) => <PersonNode {...props} onClick={onPersonNodeClick} />,
-        }),
-        [onPersonNodeClick, onRelationshipNodeClick],
-    );
+interface NodeClickHandlers {
+    onPersonNodeClick: (personData: any) => void;
+    onRelationshipNodeClick: (spouseData: any) => void;
+}
 
+const NodeClickContext = React.createContext<NodeClickHandlers | null>(null);
+
+function PersonNodeRenderer(props: any) {
+    const handlers = React.useContext(NodeClickContext);
+    return <PersonNode {...props} onClick={handlers?.onPersonNodeClick} />;
+}
+
+function RelationshipNodeRenderer(props: any) {
+    const handlers = React.useContext(NodeClickContext);
+    return <RelationshipNode {...props} onClick={handlers?.onRelationshipNodeClick} />;
+}
+
+const nodeTypes = {
+    relationship: RelationshipNodeRenderer,
+    person: PersonNodeRenderer,
+};
+
+const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, parentChilds, searchRootPersonId, searchGenerations, onPersonNodeClick, onRelationshipNodeClick }) => {
+    const { user } = useAuth();
     const { nodes, edges } = useMemo(() => {
         if (persons.length === 0) {
             return { nodes: [], edges: [] };
@@ -77,11 +93,21 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
         const { nodeXPositions, relationshipXPositions, spouseNodeXPositions } = calculateNodePositions(generations, spouseMap, childrenMap, personGeneration, childrenByParent, personMap);
 
         // Render tree
-        return renderFamilyTree(generations, spouseMap, childrenMap, personGeneration, nodeXPositions, relationshipXPositions, spouseNodeXPositions);
-    }, [persons, spouses, parentChilds, searchRootPersonId, searchGenerations]);
+        const tree = renderFamilyTree(generations, spouseMap, childrenMap, personGeneration, nodeXPositions, relationshipXPositions, spouseNodeXPositions);
+
+        // Public tree uses React Flow's curved Bezier edges for a softer overview.
+        // Keep the established orthogonal connectors in authenticated workspaces.
+        if (!user) {
+            return { ...tree, edges: tree.edges.map((edge) => ({ ...edge, type: 'default' as const })) };
+        }
+
+        return tree;
+    }, [persons, spouses, parentChilds, searchRootPersonId, searchGenerations, user]);
+
+    const nodeClickHandlers = useMemo(() => ({ onPersonNodeClick, onRelationshipNodeClick }), [onPersonNodeClick, onRelationshipNodeClick]);
 
     return (
-        <>
+        <NodeClickContext.Provider value={nodeClickHandlers}>
             <style>{`
                 .react-flow__node[data-id^="gen_"] .react-flow__handle {
                     display: none !important;
@@ -101,7 +127,7 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
                 <Controls showInteractive={false} />
                 <Background variant={BackgroundVariant.Lines} gap={12} size={1} />
             </ReactFlow>
-        </>
+        </NodeClickContext.Provider>
     );
 };
 

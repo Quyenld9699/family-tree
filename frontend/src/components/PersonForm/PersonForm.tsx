@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Modal from '../Modal/Modal';
+import { Button } from 'src/components/ui/button';
 import DateInput from '../DateInput/DateInput';
 import personService, { Person } from 'src/services/personService';
 import { Gender } from 'src/constants';
@@ -158,12 +159,12 @@ export default function PersonForm({ isOpen, onClose, onSuccess, person }: Perso
                 </div>
 
                 <div className="flex justify-end gap-3 pt-2">
-                    <button type="button" onClick={onClose} disabled={mutation.isPending} className="clay-btn-secondary">
+                    <Button type="button" onClick={onClose} disabled={mutation.isPending} variant="outline">
                         Hủy
-                    </button>
-                    <button type="submit" disabled={mutation.isPending} className="clay-btn-primary">
+                    </Button>
+                    <Button type="submit" disabled={mutation.isPending}>
                         {mutation.isPending ? 'Đang xử lý...' : person ? 'Cập nhật' : 'Thêm mới'}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </Modal>

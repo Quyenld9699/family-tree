@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Modal from '../Modal/Modal';
+import { Button } from 'src/components/ui/button';
 import DateInput from '../DateInput/DateInput';
 import spouseService, { Spouse, SpouseWithDetails } from 'src/services/spouseService';
 import personService, { Person } from 'src/services/personService';
@@ -192,12 +193,12 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                 </div>
 
                 <div className="flex justify-end gap-3 pt-4">
-                    <button type="button" onClick={onClose} className="px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-50" disabled={mutation.isPending}>
+                    <Button type="button" onClick={onClose} variant="outline" disabled={mutation.isPending}>
                         Hủy
-                    </button>
-                    <button type="submit" className="px-4 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 disabled:opacity-50" disabled={mutation.isPending}>
+                    </Button>
+                    <Button type="submit" disabled={mutation.isPending}>
                         {mutation.isPending ? 'Đang xử lý...' : spouse ? 'Cập nhật' : 'Thêm mới'}
-                    </button>
+                    </Button>
                 </div>
             </form>
         </Modal>

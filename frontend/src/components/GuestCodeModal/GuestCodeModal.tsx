@@ -6,6 +6,7 @@ import Modal from '../Modal/Modal';
 import { formatDateTimeDdMmYyyy } from 'src/utils/dateUtils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
+import { Button } from 'src/components/ui/button';
 
 interface GuestCode {
     _id: string;
@@ -105,9 +106,9 @@ export default function GuestCodeModal({ isOpen, onClose }: GuestCodeModalProps)
                                 <input type="number" min="1" max="365" value={duration} onChange={(e) => setDuration(parseInt(e.target.value))} className="clay-input" />
                             </div>
                             <div className="flex items-end">
-                                <button type="submit" disabled={generateMutation.isPending} className="clay-btn-teal whitespace-nowrap">
+                                <Button type="submit" disabled={generateMutation.isPending} className="whitespace-nowrap">
                                     {generateMutation.isPending ? 'Đang tạo...' : 'Tạo mã'}
-                                </button>
+                                </Button>
                             </div>
                         </div>
                     </form>
@@ -124,7 +125,7 @@ export default function GuestCodeModal({ isOpen, onClose }: GuestCodeModalProps)
                     ) : (
                         <div className="overflow-x-auto rounded-[12px] border" style={{ borderColor: '#e5e5e5' }}>
                             <table className="min-w-full">
-                                <thead style={{ backgroundColor: '#f9f7f2' }}>
+                                <thead className="bg-muted">
                                     <tr>
                                         {['Mã Code', 'Ghi chú', 'Quyền', 'Hết hạn', 'Trạng thái', ''].map((h) => (
                                             <th key={h} className="px-4 py-2.5 text-left text-[10px] font-semibold uppercase tracking-wider" style={{ color: '#6a6a6a' }}>
@@ -133,7 +134,7 @@ export default function GuestCodeModal({ isOpen, onClose }: GuestCodeModalProps)
                                         ))}
                                     </tr>
                                 </thead>
-                                <tbody style={{ backgroundColor: '#fefef9' }}>
+                                <tbody className="bg-card">
                                     {codes.map((code: GuestCode, i: number) => (
                                         <tr key={code._id} style={{ opacity: code.isActive ? 1 : 0.5, borderTop: i > 0 ? '1px solid #e5e5e5' : undefined }}>
                                             <td className="px-4 py-3 whitespace-nowrap font-mono text-[13px] font-bold" style={{ color: '#1a3a3a' }}>
@@ -163,14 +164,14 @@ export default function GuestCodeModal({ isOpen, onClose }: GuestCodeModalProps)
                                             </td>
                                             <td className="px-4 py-3 whitespace-nowrap text-right">
                                                 {code.isActive && (
-                                                    <button
+                                                    <Button
                                                         onClick={() => handleRevoke(code._id)}
                                                         disabled={revokeMutation.isPending}
-                                                        className="clay-btn-danger"
-                                                        style={{ padding: '4px 10px', fontSize: '11px' }}
+                                                        variant="destructive"
+                                                        size="sm"
                                                     >
                                                         {revokeMutation.isPending ? '...' : 'Hủy'}
-                                                    </button>
+                                                    </Button>
                                                 )}
                                             </td>
                                         </tr>

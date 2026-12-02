@@ -6,14 +6,14 @@ export const GEN_VERTICAL_SPACE = 550;
 export const GEN_GAP = 20;
 
 // Vertical offsets trong generation
-export const OFFSET_PERSON = 0;
+export const OFFSET_PERSON = -10;
 export const OFFSET_RELATIONSHIP = 170;
-export const OFFSET_SPOUSE = 350;
+export const OFFSET_SPOUSE = 340;
 
 // Generation box styling — Clay theme: ochre dashed border, cream-tinted bg
 export const GROUP_PADDING = 100;
 export const GENERATION_BOX_STYLE = {
-    backgroundColor: 'rgba(249, 247, 242, 0.4)',
+    backgroundColor: 'color-mix(in oklch, var(--card) 45%, transparent)',
     border: '1.5px dashed rgba(232, 185, 74, 0.65)',
     borderRadius: '16px',
 };

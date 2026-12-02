@@ -6,7 +6,6 @@ import AddSpouseModal from 'src/components/AddSpouseModal/AddSpouseModal';
 import AddChildModal from 'src/components/AddChildModal/AddChildModal';
 import AddPersonModal from 'src/components/AddPersonModal/AddPersonModal';
 import RelationshipDetailModal from 'src/components/RelationshipDetailModal/RelationshipDetailModal';
-import GuestCodeModal from 'src/components/GuestCodeModal/GuestCodeModal';
 
 interface RootModalsProps {
     personDetailModalOpen: boolean;
@@ -24,8 +23,6 @@ interface RootModalsProps {
     relationshipDetailModalOpen: boolean;
     setRelationshipDetailModalOpen: (open: boolean) => void;
 
-    guestCodeModalOpen: boolean;
-    setGuestCodeModalOpen: (open: boolean) => void;
 
     selectedPerson: Person | null;
     selectedSpouse: SpouseWithDetails | null;
@@ -51,8 +48,6 @@ export default function RootModals({
     setAddPersonModalOpen,
     relationshipDetailModalOpen,
     setRelationshipDetailModalOpen,
-    guestCodeModalOpen,
-    setGuestCodeModalOpen,
     selectedPerson,
     selectedSpouse,
     selectedSpouseIdForChild,
@@ -77,7 +72,6 @@ export default function RootModals({
             <AddChildModal isOpen={addChildModalOpen} onClose={() => setAddChildModalOpen(false)} onSuccess={onChildSuccess} spouseId={selectedSpouseIdForChild} />
             <AddPersonModal isOpen={addPersonModalOpen} onClose={() => setAddPersonModalOpen(false)} onSuccess={onPersonSuccess} />
             <RelationshipDetailModal isOpen={relationshipDetailModalOpen} onClose={() => setRelationshipDetailModalOpen(false)} spouse={selectedSpouse} />
-            <GuestCodeModal isOpen={guestCodeModalOpen} onClose={() => setGuestCodeModalOpen(false)} />
         </>
     );
 }

@@ -257,7 +257,7 @@ src/
 - Root person mặc định là người có `cccd === '0x00001'`.
 - SpouseNode được đặt id dạng `spouse_<personId>_of_<mainPersonId>_<idx>` để tránh conflict khi 1 người làm vợ/chồng nhiều lần.
 - Edges con luôn nối từ **SpouseNode (hàng 3)** chứ không phải từ RelationshipNode (hàng 2).
-- `parentId` của mỗi node trong ReactFlow là id generation box (`gen${genIndex}`) nhưng generation box không dùng `type: 'group'` — chúng là node riêng không có nested layout của ReactFlow.
+- Generation box chỉ là node nền trực quan, không phải parent node của person/relationship. Các node cây giữ tọa độ tuyệt đối; không gán `parentId` vì React Flow sẽ diễn giải tọa độ con tương đối theo parent.
 - Backend chạy qua Docker: `docker-compose up` trong thư mục `backend/`.
 - `PersonNodeHeight = 130` (tăng từ 112 để chứa dòng âm lịch và hưởng thọ trong PersonNode).
 - Ngày mất trong PersonNode hiển thị âm lịch ngắn (màu đỏ) + "Hưởng thọ: N tuổi" (dòng riêng).
@@ -266,49 +266,16 @@ src/
 
 ---
 
-## Design System — Theme (`.github/DESIGN.md`)
+## Design System — shadcn/ui Theme (`.github/DESIGN.md`)
 
-Dự án tuân theo design system Clay-inspired được mô tả đầy đủ trong `.github/DESIGN.md`. Mọi thay đổi UI phải nhất quán với hệ thống này.
+Frontend dùng Tailwind CSS v4 và shadcn/ui. Theme nguồn nằm trong `frontend/src/app/globals.css`; `.github/DESIGN.md` mô tả cách sử dụng. Dùng token semantic (`bg-background`, `text-foreground`, `border-border`, `bg-primary`) và component trong `frontend/src/components/ui/` trước khi tự viết primitive mới.
 
-### Bảng màu chính
-
-| Token            | Hex       | Dùng ở đâu                            |
-| ---------------- | --------- | ------------------------------------- |
-| `canvas`         | `#fffaf0` | Background trang, nền node, nền input |
-| `primary`        | `#0a0a0a` | CTA button, headline text             |
-| `ink`            | `#0a0a0a` | Heading text                          |
-| `body`           | `#3a3a3a` | Body text                             |
-| `muted`          | `#6a6a6a` | Sub-text, placeholder                 |
-| `hairline`       | `#e5e5e5` | 1px border card, input                |
-| `brand-pink`     | `#ff4d8b` | Female accent, PersonNode nữ          |
-| `brand-teal`     | `#1a3a3a` | Male accent, PersonNode nam           |
-| `brand-lavender` | `#b8a4ed` | Accent phụ                            |
-| `brand-ochre`    | `#e8b94a` | Generation box border, accent         |
-| `surface-card`   | `#f5f0e0` | Card thứ cấp, generation box bg       |
-
-### Typography
-
-- **Display**: Inter 600, letter-spacing âm (-0.5px đến -1px) → heading trong modal, tên người
-- **Body**: Inter 400, 14-16px, line-height 1.55
-- **Caption**: Inter 500, 12-13px → ngày sinh, ghi chú nhỏ trong node
-
-### Component design tokens
-
-- **Buttons**: `bg-[#0a0a0a] text-white rounded-[12px] px-5 py-3 text-sm font-semibold`
-- **Inputs**: `bg-[#fffaf0] border border-[#e5e5e5] rounded-[12px] px-4 py-3 text-sm`
-- **Cards**: `bg-[#fffaf0] border border-[#e5e5e5] rounded-[16px]`
-- **Feature cards**: `rounded-[24px]` với saturated brand color
-- **PersonNode (nam)**: border-left hoặc top-border `#1a3a3a` (brand-teal), bg `#fffaf0`
-- **PersonNode (nữ)**: border `#ff4d8b` (brand-pink), bg `#fffaf0`
-- **RelationshipNode**: diamond bg `#fffaf0`, border split màu nam/nữ
-- **Generation box**: bg `rgba(245,240,224,0.35)` (surface-card tinted), border dashed `#e8b94a` (ochre)
-
-### Nguyên tắc
-
-- Nền ấm cream (`#fffaf0`) — KHÔNG dùng cool gray hay pure white.
-- Không dùng shadow nặng. Depth từ border và màu contrast.
-- Hover state: `scale(1.02)` hoặc `border-opacity tăng` — không thêm box-shadow phức tạp.
-- Font chính: Inter (Google Fonts). Fallback: `-apple-system, BlinkMacSystemFont, sans-serif`.
+- Nền, chữ, card, primary, secondary, muted, accent, destructive, border, ring và sidebar lấy từ CSS variables OKLCH trong theme.
+- Font toàn ứng dụng: Commissioner (Google Fonts), dùng cho heading, nội dung và monospace.
+- Dùng Sidebar chung cho `/`, `/persons`, `/events`; các trang đăng nhập giữ bố cục tập trung riêng.
+- Sidebar tự chuyển sang off-canvas trên mobile. Giữ nội dung trang có thể cuộn và không tạo thanh cuộn ngang.
+- Giữ điểm nhấn giới tính trên PersonNode (teal cho nam, pink cho nữ) và màu ochre cho generation box; đây là màu dữ liệu, không thay token semantic của shadcn.
+- Mọi component mới phải responsive, có trạng thái focus/disabled rõ ràng và dùng primitive shadcn phù hợp.
 
 ---
 

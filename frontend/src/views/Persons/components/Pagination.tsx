@@ -1,3 +1,6 @@
+import { ChevronFirst, ChevronLast, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from 'src/components/ui/button';
+
 interface PaginationProps {
     currentPage: number;
     totalPages: number;
@@ -10,67 +13,72 @@ export default function Pagination({ currentPage, totalPages, pageSize, totalIte
     if (totalItems === 0) return null;
 
     return (
-        <div className="flex-shrink-0 bg-white border-t border-gray-200">
-            <div className="max-w-[900px] mx-auto flex items-center justify-between px-4 py-3">
-                <span className="text-sm text-gray-500">
-                    Trang {currentPage} / {totalPages}
-                    <span className="ml-2 text-gray-400">
-                        ({(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, totalItems)} / {totalItems})
-                    </span>
-                </span>
-                <div className="flex items-center gap-1">
-                    <button onClick={() => onPageChange(1)} disabled={currentPage === 1} className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed">
-                        <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7M19 19l-7-7 7-7" />
-                        </svg>
-                    </button>
-                    <button
-                        onClick={() => onPageChange(Math.max(1, currentPage - 1))}
-                        disabled={currentPage === 1}
-                        className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed"
-                    >
-                        <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                        </svg>
-                    </button>
+        <footer className="flex shrink-0 flex-wrap items-center justify-between gap-3 bg-transparent px-4 py-3 sm:px-5">
+            <p className="text-sm text-muted-foreground" aria-live="polite">
+                <span className="font-medium text-foreground">{(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, totalItems)}</span>
+                <span> trên {totalItems} thành viên</span>
+                <span className="ml-2 hidden sm:inline">· Trang {currentPage} / {totalPages}</span>
+            </p>
 
-                    {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                        let page: number;
-                        if (totalPages <= 5) page = i + 1;
-                        else if (currentPage <= 3) page = i + 1;
-                        else if (currentPage >= totalPages - 2) page = totalPages - 4 + i;
-                        else page = currentPage - 2 + i;
-                        return (
-                            <button
-                                key={page}
-                                onClick={() => onPageChange(page)}
-                                className={`w-8 h-8 text-sm rounded-md transition-colors ${page === currentPage ? 'bg-blue-600 text-white font-medium' : 'text-gray-600 hover:bg-gray-100'}`}
-                            >
-                                {page}
-                            </button>
-                        );
-                    })}
+            <nav className="flex items-center gap-1" aria-label="Phân trang danh sách thành viên">
+                {[
+                    { label: 'Trang đầu', page: 1, Icon: ChevronFirst, disabled: currentPage === 1 },
+                    { label: 'Trang trước', page: Math.max(1, currentPage - 1), Icon: ChevronLeft, disabled: currentPage === 1 },
+                ].map(({ label, page, Icon, disabled }) => (
+                    <Button
+                        key={label}
+                        type="button"
+                        onClick={() => onPageChange(page)}
+                        disabled={disabled}
+                        aria-label={label}
+                        variant="ghost"
+                        size="icon-lg"
+                        className="text-muted-foreground"
+                    >
+                        <Icon className="size-4" aria-hidden="true" />
+                    </Button>
+                ))}
 
-                    <button
-                        onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
-                        disabled={currentPage === totalPages}
-                        className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed"
+                {Array.from({ length: Math.min(5, totalPages) }, (_, index) => {
+                    let page: number;
+                    if (totalPages <= 5) page = index + 1;
+                    else if (currentPage <= 3) page = index + 1;
+                    else if (currentPage >= totalPages - 2) page = totalPages - 4 + index;
+                    else page = currentPage - 2 + index;
+
+                    return (
+                        <Button
+                            key={page}
+                            type="button"
+                            onClick={() => onPageChange(page)}
+                            aria-current={page === currentPage ? 'page' : undefined}
+                            aria-label={`Trang ${page}`}
+                            variant={page === currentPage ? 'default' : 'ghost'}
+                            size="icon-lg"
+                        >
+                            {page}
+                        </Button>
+                    );
+                })}
+
+                {[
+                    { label: 'Trang sau', page: Math.min(totalPages, currentPage + 1), Icon: ChevronRight, disabled: currentPage === totalPages },
+                    { label: 'Trang cuối', page: totalPages, Icon: ChevronLast, disabled: currentPage === totalPages },
+                ].map(({ label, page, Icon, disabled }) => (
+                    <Button
+                        key={label}
+                        type="button"
+                        onClick={() => onPageChange(page)}
+                        disabled={disabled}
+                        aria-label={label}
+                        variant="ghost"
+                        size="icon-lg"
+                        className="text-muted-foreground"
                     >
-                        <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
-                    <button
-                        onClick={() => onPageChange(totalPages)}
-                        disabled={currentPage === totalPages}
-                        className="p-1.5 rounded-md text-gray-500 hover:bg-gray-100 disabled:opacity-30 disabled:cursor-not-allowed"
-                    >
-                        <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                        </svg>
-                    </button>
-                </div>
-            </div>
-        </div>
+                        <Icon className="size-4" aria-hidden="true" />
+                    </Button>
+                ))}
+            </nav>
+        </footer>
     );
 }

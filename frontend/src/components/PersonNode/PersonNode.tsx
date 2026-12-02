@@ -58,7 +58,7 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
                 minWidth: PersonNodeWidth,
                 maxWidth: PersonNodeWidth,
                 height: PersonNodeHeight,
-                backgroundColor: '#fefef9',
+                backgroundColor: 'var(--card)',
                 borderColor: isMale(props.data.gender) ? '#1a3a3a' : '#ff4d8b',
                 boxShadow: isMale(props.data.gender) ? '0 0 0 1px rgba(26,58,58,0.08)' : '0 0 0 1px rgba(255,77,139,0.08)',
             }}
@@ -82,19 +82,19 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
                     </svg>
                 </div>
             )}
-            <p className="text-[13px] font-semibold leading-tight mt-1" style={{ color: '#0a0a0a', letterSpacing: '-0.2px' }}>
+            <p className="mt-1 text-[13px] font-semibold leading-tight text-card-foreground">
                 {props.data.name}
             </p>
-            <p className="text-[11px] mt-0.5" style={{ color: '#6a6a6a' }}>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">
                 {birthStr}
             </p>
             {deathLunarStr && (
-                <p className="text-[10px] mt-0.5 font-medium" style={{ color: '#c0392b' }}>
+                    <p className="mt-0.5 text-[10px] font-medium text-destructive">
                     {deathLunarStr}
                 </p>
             )}
             {ageStr && (
-                <p className="text-[10px]" style={{ color: '#6a6a6a' }}>
+                <p className="text-[10px] text-muted-foreground">
                     {ageStr}
                 </p>
             )}

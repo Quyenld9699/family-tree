@@ -1,5 +1,5 @@
 'use client';
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import { Person } from 'src/services/personService';
 import { SpouseWithDetails } from 'src/services/spouseService';
 import { useAuth } from 'src/context/AuthContext';
@@ -9,9 +9,12 @@ import TopBar from './components/TopBar';
 import FloatingControls from './components/FloatingControls';
 import RootModals from './components/RootModals';
 import { useRootModals } from './hooks/useRootModals';
+import AddPersonButton from 'src/components/AddPersonButton/AddPersonButton';
+import { useWorkspaceHeaderSlots } from 'src/components/WorkspaceShell/WorkspaceHeaderContext';
 
 export default function Root() {
-    const { isAdmin, isEditor, logout, user } = useAuth();
+    const { isAdmin, isEditor } = useAuth();
+    const setHeaderSlots = useWorkspaceHeaderSlots();
     const { persons, spouses, parentChilds, isLoading, refetchAll } = useFamilyData();
 
     // Search state
@@ -70,23 +73,24 @@ export default function Root() {
 
     const isSearchActive = searchRootPersonId !== null || searchGenerations !== null;
 
-    return (
-        <div style={{ width: '100vw', height: '100vh' }}>
-            <TopBar
-                user={user}
-                isAdmin={isAdmin}
-                onLogout={logout}
-                onOpenGuestCodeModal={modals.openGuestCode}
-                onOpenSearch={() => setSearchOpen(true)}
-                isSearchActive={isSearchActive}
-            />
+    useEffect(() => {
+        setHeaderSlots({
+            leading: <AddPersonButton onClick={modals.openAddPerson} disabled={!isAdmin && !isEditor} />,
+            trailing: (
+                <TopBar
+                    onOpenSearch={() => setSearchOpen(true)}
+                    isSearchActive={isSearchActive}
+                />
+            ),
+        });
+        return () => setHeaderSlots(null);
+    }, [isAdmin, isEditor, modals.openAddPerson, isSearchActive, setHeaderSlots]);
 
+    return (
+        <div className="relative h-full w-full">
             <FloatingControls
-                isAdmin={isAdmin}
-                isEditor={isEditor}
                 isLoading={isLoading}
                 onSearch={handleSearch}
-                onAddPerson={modals.openAddPerson}
                 isSearchActive={isSearchActive}
                 onResetSearch={handleResetSearch}
                 searchOpen={searchOpen}
@@ -114,8 +118,6 @@ export default function Root() {
                 setAddPersonModalOpen={(open) => (open ? undefined : modals.closeAddPerson())}
                 relationshipDetailModalOpen={modals.state.relationshipDetailOpen}
                 setRelationshipDetailModalOpen={(open) => (open ? undefined : modals.closeRelationshipDetail())}
-                guestCodeModalOpen={modals.state.guestCodeOpen}
-                setGuestCodeModalOpen={(open) => (open ? undefined : modals.closeGuestCode())}
                 selectedPerson={modals.state.selectedPerson}
                 selectedSpouse={modals.state.selectedSpouse}
                 selectedSpouseIdForChild={modals.state.selectedSpouseIdForChild}
