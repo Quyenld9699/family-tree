@@ -1,10 +1,10 @@
 import { Injectable, NotFoundException, Inject, forwardRef, ConflictException } from '@nestjs/common';
-import { CreateSpouseDto } from './dto/create-spouse.dto';
-import { UpdateSpouseDto } from './dto/update-spouse.dto';
+import { CreateSpouseDto } from './dto/create-spouse.dto.js';
+import { UpdateSpouseDto } from './dto/update-spouse.dto.js';
 import { InjectModel } from '@nestjs/mongoose';
-import { Spouse } from './schemas/spouse.schema';
+import { Spouse } from './schemas/spouse.schema.js';
 import { Model, Types } from 'mongoose';
-import { ParentChildService } from '../parent-child/parent-child.service';
+import { ParentChildService } from '../parent-child/parent-child.service.js';
 
 @Injectable()
 export class SpouseService {

@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { Gallery, GalleryDocument } from './schemas/gallery.schema';
-import { CloudinaryService } from '../cloudinary/cloudinary.service';
-import { Person, PersonDocument } from '../person/schemas/person.schema';
+import { Gallery, GalleryDocument } from './schemas/gallery.schema.js';
+import { CloudinaryService } from '../cloudinary/cloudinary.service.js';
+import { Person, PersonDocument } from '../person/schemas/person.schema.js';
 import type {} from 'multer';
 
 @Injectable()

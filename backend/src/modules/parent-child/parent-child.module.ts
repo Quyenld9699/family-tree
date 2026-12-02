@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { ParentChildService } from './parent-child.service';
-import { ParentChildController } from './parent-child.controller';
+import { ParentChildService } from './parent-child.service.js';
+import { ParentChildController } from './parent-child.controller.js';
 import { MongooseModule } from '@nestjs/mongoose';
-import { ParentChild, ParentChildSchema } from './schemas/parent-child.schema';
+import { ParentChild, ParentChildSchema } from './schemas/parent-child.schema.js';
 
 @Module({
     imports: [MongooseModule.forFeature([{ name: ParentChild.name, schema: ParentChildSchema }])],

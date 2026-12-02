@@ -1,13 +1,13 @@
 import { Module } from '@nestjs/common';
-import { AuthService } from './auth.service';
-import { AuthController } from './auth.controller';
-import { UserModule } from '../user/user.module';
+import { AuthService } from './auth.service.js';
+import { AuthController } from './auth.controller.js';
+import { UserModule } from '../user/user.module.js';
 import { PassportModule } from '@nestjs/passport';
 import { JwtModule } from '@nestjs/jwt';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { JwtStrategy } from './jwt.strategy';
+import { JwtStrategy } from './jwt.strategy.js';
 import { MongooseModule } from '@nestjs/mongoose';
-import { GuestCode, GuestCodeSchema } from './schemas/guest-code.schema';
+import { GuestCode, GuestCodeSchema } from './schemas/guest-code.schema.js';
 
 @Module({
     imports: [

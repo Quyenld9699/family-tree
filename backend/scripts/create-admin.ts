@@ -1,7 +1,7 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from '../src/app.module';
-import { UserService } from '../src/modules/user/user.service';
-import { UserRoles } from '../src/constants';
+import { AppModule } from '../src/app.module.js';
+import { UserService } from '../src/modules/user/user.service.js';
+import { UserRoles } from '../src/constants/index.js';
 
 async function createAdmin() {
     const app = await NestFactory.createApplicationContext(AppModule);

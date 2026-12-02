@@ -1,12 +1,12 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { UserService } from '../user/user.service';
+import { UserService } from '../user/user.service.js';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
-import { GuestCode, GuestCodeDocument } from './schemas/guest-code.schema';
+import { GuestCode, GuestCodeDocument } from './schemas/guest-code.schema.js';
 import * as bcrypt from 'bcrypt';
-import { LoginDto } from './dto/login.dto';
-import { UserRoles } from '../../constants';
+import { LoginDto } from './dto/login.dto.js';
+import { UserRoles } from '../../constants/index.js';
 import { ConfigService } from '@nestjs/config';
 
 @Injectable()

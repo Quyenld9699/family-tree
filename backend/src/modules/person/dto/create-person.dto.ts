@@ -1,7 +1,7 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty, IsOptional, IsBoolean, IsString, IsDate, IsEnum } from 'class-validator';
 import { Type, Transform } from 'class-transformer';
-import { Gender } from '../../../constants';
+import { Gender } from '../../../constants/index.js';
 
 export class CreatePersonDto {
     @ApiProperty({ required: true, description: 'Citizen id (unique)' })

@@ -1,13 +1,13 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, HttpStatus, UseGuards } from '@nestjs/common';
-import { ParentChildService } from './parent-child.service';
-import { CreateParentChildDto } from './dto/create-parent-child.dto';
-import { UpdateParentChildDto } from './dto/update-parent-child.dto';
+import { ParentChildService } from './parent-child.service.js';
+import { CreateParentChildDto } from './dto/create-parent-child.dto.js';
+import { UpdateParentChildDto } from './dto/update-parent-child.dto.js';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags, ApiBearerAuth } from '@nestjs/swagger';
-import { ParentChild } from './schemas/parent-child.schema';
+import { ParentChild } from './schemas/parent-child.schema.js';
 import { AuthGuard } from '@nestjs/passport';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { UserRoles } from '../../constants';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { UserRoles } from '../../constants/index.js';
 
 @ApiTags('Parent-Child Relationships')
 @ApiBearerAuth()

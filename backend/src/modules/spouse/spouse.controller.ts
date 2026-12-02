@@ -1,13 +1,13 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, HttpStatus, UseGuards } from '@nestjs/common';
-import { SpouseService } from './spouse.service';
-import { CreateSpouseDto } from './dto/create-spouse.dto';
-import { UpdateSpouseDto } from './dto/update-spouse.dto';
+import { SpouseService } from './spouse.service.js';
+import { CreateSpouseDto } from './dto/create-spouse.dto.js';
+import { UpdateSpouseDto } from './dto/update-spouse.dto.js';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags, ApiBearerAuth } from '@nestjs/swagger';
-import { Spouse } from './schemas/spouse.schema';
+import { Spouse } from './schemas/spouse.schema.js';
 import { AuthGuard } from '@nestjs/passport';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { UserRoles } from '../../constants';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { UserRoles } from '../../constants/index.js';
 
 @ApiTags('Spouse Relationships')
 @ApiBearerAuth()

@@ -1,14 +1,14 @@
 import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model, Types } from 'mongoose';
-import { Event } from './schemas/event.schema';
-import { Person } from '../person/schemas/person.schema';
-import { CreateEventDto } from './dto/create-event.dto';
-import { UpdateEventDto } from './dto/update-event.dto';
-import { EventSourceType, EventCalendar, EventTrigger } from './constants';
-import { TelegramService } from './telegram.service';
-import { solarToLunarParts } from './utils/lunarParts';
-import { nextOccurrence, getActiveTriggers, daysUntil, getWeekdayLabel } from './utils/eventOccurrence';
+import { Event } from './schemas/event.schema.js';
+import { Person } from '../person/schemas/person.schema.js';
+import { CreateEventDto } from './dto/create-event.dto.js';
+import { UpdateEventDto } from './dto/update-event.dto.js';
+import { EventSourceType, EventCalendar, EventTrigger } from './constants.js';
+import { TelegramService } from './telegram.service.js';
+import { solarToLunarParts } from './utils/lunarParts.js';
+import { nextOccurrence, getActiveTriggers, daysUntil, getWeekdayLabel } from './utils/eventOccurrence.js';
 
 @Injectable()
 export class EventService {

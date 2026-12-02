@@ -1,13 +1,13 @@
 import { Controller, Get, Post, Body, Patch, Param, Delete, HttpStatus, Query, UseGuards } from '@nestjs/common';
-import { PersonService } from './person.service';
-import { CreatePersonDto } from './dto/create-person.dto';
-import { UpdatePersonDto } from './dto/update-person.dto';
+import { PersonService } from './person.service.js';
+import { CreatePersonDto } from './dto/create-person.dto.js';
+import { UpdatePersonDto } from './dto/update-person.dto.js';
 import { ApiOperation, ApiParam, ApiResponse, ApiTags, ApiQuery, ApiBearerAuth } from '@nestjs/swagger';
-import { Person } from './schemas/person.schema';
+import { Person } from './schemas/person.schema.js';
 import { AuthGuard } from '@nestjs/passport';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { UserRoles } from '../../constants';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { UserRoles } from '../../constants/index.js';
 
 @ApiTags('Person')
 @ApiBearerAuth()

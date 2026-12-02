@@ -1,18 +1,5 @@
 {
     "version": 2,
-    "builds": [
-        {
-            "src": "src/vercel.ts",
-            "use": "@vercel/node"
-        }
-    ],
-    "routes": [
-        {
-            "src": "/(.*)",
-            "dest": "src/vercel.ts",
-            "methods": ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"]
-        }
-    ],
     "crons": [
         {
             "path": "/api/v1/event/cron/daily-notify",

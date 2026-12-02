@@ -1,6 +1,9 @@
 import mongoose from 'mongoose';
 import * as fs from 'fs';
 import * as path from 'path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const MONGODB_URI = 'mongodb://root:123456@localhost:27017/familytree?authSource=admin';
 

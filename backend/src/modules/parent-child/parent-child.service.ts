@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
-import { CreateParentChildDto } from './dto/create-parent-child.dto';
-import { UpdateParentChildDto } from './dto/update-parent-child.dto';
+import { CreateParentChildDto } from './dto/create-parent-child.dto.js';
+import { UpdateParentChildDto } from './dto/update-parent-child.dto.js';
 import { InjectModel } from '@nestjs/mongoose';
-import { ParentChild } from './schemas/parent-child.schema';
+import { ParentChild } from './schemas/parent-child.schema.js';
 import { Model, Types } from 'mongoose';
 
 @Injectable()

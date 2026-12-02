@@ -1,6 +1,9 @@
-const mongoose = require('mongoose');
-const fs = require('fs');
-const path = require('path');
+import mongoose from 'mongoose';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const MONGODB_URI = 'mongodb://root:123456@127.0.0.1:27017/familytree?authSource=admin';
 

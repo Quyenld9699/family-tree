@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import mongoose, { HydratedDocument, Types } from 'mongoose';
-import { Person } from '../../person/schemas/person.schema';
-import { Spouse } from '../../spouse/schemas/spouse.schema';
+import { Person } from '../../person/schemas/person.schema.js';
+import { Spouse } from '../../spouse/schemas/spouse.schema.js';
 
 export type ParentChildDocument = HydratedDocument<ParentChild>;
 

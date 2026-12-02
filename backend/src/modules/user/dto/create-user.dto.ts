@@ -1,5 +1,5 @@
 import { IsEmail, IsNotEmpty, IsString, IsOptional, IsEnum } from 'class-validator';
-import { UserRoles, AccountType } from '../../../constants';
+import { UserRoles, AccountType } from '../../../constants/index.js';
 
 export class CreateUserDto {
     @IsString()

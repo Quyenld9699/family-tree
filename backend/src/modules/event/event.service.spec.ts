@@ -1,10 +1,10 @@
 import { Test } from '@nestjs/testing';
 import { getModelToken } from '@nestjs/mongoose';
-import { EventService } from './event.service';
-import { Event } from './schemas/event.schema';
-import { Person } from '../person/schemas/person.schema';
-import { EventSourceType } from './constants';
-import { TelegramService } from './telegram.service';
+import { EventService } from './event.service.js';
+import { Event } from './schemas/event.schema.js';
+import { Person } from '../person/schemas/person.schema.js';
+import { EventSourceType } from './constants.js';
+import { TelegramService } from './telegram.service.js';
 
 describe('EventService.syncPersonEvents', () => {
     let service: EventService;

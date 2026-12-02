@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument, Types } from 'mongoose';
-import { EventSourceType, EventCalendar } from '../constants';
+import { EventSourceType, EventCalendar } from '../constants.js';
 
 export type EventDocument = HydratedDocument<Event>;
 

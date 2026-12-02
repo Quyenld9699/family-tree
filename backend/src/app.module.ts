@@ -1,15 +1,15 @@
 import { Module } from '@nestjs/common';
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
+import { AppController } from './app.controller.js';
+import { AppService } from './app.service.js';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { MongooseModule } from '@nestjs/mongoose';
-import { UserModule } from './modules/user/user.module';
-import { PersonModule } from './modules/person/person.module';
-import { SpouseModule } from './modules/spouse/spouse.module';
-import { ParentChildModule } from './modules/parent-child/parent-child.module';
-import { GalleryModule } from './modules/gallery/gallery.module';
-import { AuthModule } from './modules/auth/auth.module';
-import { EventModule } from './modules/event/event.module';
+import { UserModule } from './modules/user/user.module.js';
+import { PersonModule } from './modules/person/person.module.js';
+import { SpouseModule } from './modules/spouse/spouse.module.js';
+import { ParentChildModule } from './modules/parent-child/parent-child.module.js';
+import { GalleryModule } from './modules/gallery/gallery.module.js';
+import { AuthModule } from './modules/auth/auth.module.js';
+import { EventModule } from './modules/event/event.module.js';
 
 @Module({
     imports: [

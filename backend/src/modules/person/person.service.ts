@@ -1,12 +1,12 @@
 import { Injectable, NotFoundException, ConflictException } from '@nestjs/common';
-import { CreatePersonDto } from './dto/create-person.dto';
-import { UpdatePersonDto } from './dto/update-person.dto';
+import { CreatePersonDto } from './dto/create-person.dto.js';
+import { UpdatePersonDto } from './dto/update-person.dto.js';
 import { InjectModel } from '@nestjs/mongoose';
-import { Person } from './schemas/person.schema';
+import { Person } from './schemas/person.schema.js';
 import { HydratedDocument, Model, Types } from 'mongoose';
-import { SpouseService } from '../spouse/spouse.service';
-import { ParentChildService } from '../parent-child/parent-child.service';
-import { EventService } from '../event/event.service';
+import { SpouseService } from '../spouse/spouse.service.js';
+import { ParentChildService } from '../parent-child/parent-child.service.js';
+import { EventService } from '../event/event.service.js';
 
 @Injectable()
 export class PersonService {

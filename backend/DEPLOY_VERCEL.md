@@ -1,60 +1,39 @@
 # Deploy NestJS Backend to Vercel
 
-This guide explains how to deploy the NestJS backend to Vercel using the serverless configuration.
+## Vercel project configuration
 
-## Prerequisites
+- Set the Vercel project root directory to `backend/`.
+- The NestJS serverless entrypoint is `src/server.ts`; `src/main.ts` is for local development.
+- Vercel detects the NestJS entrypoint automatically. `vercel.json` keeps the daily cron schedule; do not add custom `builds` or catch-all `routes` here.
+- Nest 12 runs as ESM. `package.json` declares `type: module`, and `tsconfig.json` uses `NodeNext`. Keep `.js` extensions on relative imports so the emitted code resolves under Node ESM.
+- The Node range in `package.json` permits Node 24.15+ and Node 26. Vercel selects a supported major from this range.
 
-1.  **Vercel Account**: Create an account at [vercel.com](https://vercel.com).
-2.  **Vercel CLI** (Optional): Install globally via `npm i -g vercel` for local testing.
+## Environment variables
 
-## Configuration Files Created
+Set these in the Vercel project's Environment Variables settings:
 
-We have added the following files to enable Vercel deployment:
+- `JWT_SECRET_KEY`
+- `MONGODB_URI`
+- `CLOUDINARY_CLOUD_NAME`
+- `CLOUDINARY_API_KEY`
+- `CLOUDINARY_API_SECRET`
+- `ADMIN_PASSWORD`
+- `CRON_SECRET`
+- `TELEGRAM_BOT_TOKEN`
+- `TELEGRAM_CHAT_ID`
 
-1.  `backend/src/vercel.ts`: This is the entry point for the Vercel serverless function. It wraps the NestJS application in an Express adapter.
-2.  `backend/vercel.json`: This configuration file tells Vercel how to build and route requests to the application.
+## Routes and scheduled job
 
-## Deployment Steps
+- API base path: `/api/v1`
+- Swagger: `/api/v1/docs`
+- Daily cron: `GET /api/v1/event/cron/daily-notify`, scheduled at `0 0 * * *` and protected by `CRON_SECRET`.
+- CORS is configured in both `src/main.ts` and `src/server.ts`; keep their allowed origins in sync.
 
-### Option 1: Deploy via Git Integration (Recommended)
+## Local verification
 
-1.  Push your code to a Git repository (GitHub, GitLab, Bitbucket).
-2.  Go to the Vercel Dashboard and click **"Add New..."** -> **"Project"**.
-3.  Import your repository.
-4.  **Configure Project**:
-    - **Root Directory**: Select `backend` (since your NestJS app is in the `backend` folder).
-    - **Framework Preset**: Vercel should automatically detect it or select "Other".
-    - **Build Command**: `nest build` (or leave default if it detects package.json scripts).
-    - **Output Directory**: `dist` (standard for NestJS).
-    - **Install Command**: `npm install` (or `yarn`).
-5.  **Environment Variables**:
-    - Copy all variables from your `backend/.env` file to the Vercel Environment Variables section.
-    - Examples: `MONGO_URI`, `JWT_SECRET`, `CLOUDINARY_CLOUD_NAME`, etc.
-6.  Click **Deploy**.
+```bash
+yarn install --frozen-lockfile
+yarn build
+```
 
-### Option 2: Deploy via CLI
-
-1.  Navigate to the `backend` directory in your terminal:
-    ```bash
-    cd backend
-    ```
-2.  Run the deploy command:
-    ```bash
-    vercel
-    ```
-3.  Follow the prompts to link the project.
-4.  Set up environment variables in the Vercel dashboard or via CLI:
-    ```bash
-    vercel env add MONGO_URI
-    # ... repeat for other variables
-    ```
-5.  Deploy to production:
-    ```bash
-    vercel --prod
-    ```
-
-## Important Notes
-
-- **Cold Starts**: Serverless functions may have a slight delay (cold start) if they haven't been used recently.
-- **Database Connections**: Ensure your MongoDB provider (e.g., MongoDB Atlas) allows connections from anywhere (0.0.0.0/0) or whitelist Vercel's IP ranges (which is harder as they change).
-- **CORS**: The `vercel.ts` file enables CORS for all origins (`*`). Adjust this in production if needed.
+Vercel's dashboard/runtime logs should be checked after deployment. A successful TypeScript build does not verify that the serverless function can load and start.

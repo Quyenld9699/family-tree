@@ -1,9 +1,9 @@
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from './app.module';
-import { PersonService } from './modules/person/person.service';
-import { SpouseService } from './modules/spouse/spouse.service';
-import { ParentChildService } from './modules/parent-child/parent-child.service';
-import { Gender } from './constants';
+import { AppModule } from './app.module.js';
+import { PersonService } from './modules/person/person.service.js';
+import { SpouseService } from './modules/spouse/spouse.service.js';
+import { ParentChildService } from './modules/parent-child/parent-child.service.js';
+import { Gender } from './constants/index.js';
 
 async function seed() {
     const app = await NestFactory.createApplicationContext(AppModule);

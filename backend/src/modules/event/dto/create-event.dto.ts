@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty, IsOptional, IsString, IsBoolean, IsEnum, IsInt, Min, Max } from 'class-validator';
-import { EventCalendar } from '../constants';
+import { EventCalendar } from '../constants.js';
 
 export class CreateEventDto {
     @ApiProperty({ description: 'Tên sự kiện' })

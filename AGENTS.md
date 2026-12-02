@@ -352,9 +352,10 @@ Các skill được quản lý riêng theo từng project trong `.agents/skills/
 
 ### Backend
 
-- **Entry point**: `backend/src/vercel.ts` (Vercel serverless, ExpressAdapter) | `backend/src/main.ts` (local dev)
-- **Route config**: `backend/vercel.json` routes all methods to `src/vercel.ts`
-- **CORS**: configured in both `main.ts` and `vercel.ts` — **must keep in sync**. Allowed origins: `dong-ho-le-dinh.vercel.app` + `localhost:3000`
+- **Entry point**: `backend/src/server.ts` (Vercel serverless, ExpressAdapter) | `backend/src/main.ts` (local dev)
+- **Route config**: Vercel auto-detects the NestJS handler; `backend/vercel.json` contains the scheduled cron only.
+- **Module format**: Nest 12 is ESM. Backend uses `type: module` and TypeScript `NodeNext`; relative imports must include `.js` extensions.
+- **CORS**: configured in both `main.ts` and `server.ts` — **must keep in sync**. Allowed origins: `dong-ho-le-dinh.vercel.app` + `localhost:3000`
 - **Swagger path**: `docs` → full URL: `<backend>/api/v1/docs`
 - **Cron**: `0 0 * * *` → `GET /api/v1/event/cron/daily-notify` (protected by `CRON_SECRET` header)
 
@@ -375,16 +376,16 @@ Các skill được quản lý riêng theo từng project trong `.agents/skills/
 #### Gotchas
 
 - **`JWT_SECRET_KEY`**: Nếu thiếu → app crash (đã bỏ fallback `'secretKey'` vì bảo mật).
-- **`main.ts` ↔ `vercel.ts`**: CORS, ValidationPipe, Swagger path phải sync giữa 2 file.
+- **`main.ts` ↔ `server.ts`**: CORS, ValidationPipe, Swagger path phải sync giữa 2 file.
 - **ValidationPipe**: `whitelist: true, forbidNonWhitelisted: true, transform: true`.
-- **CORS**: khi thêm domain frontend mới → update cả `main.ts` và `vercel.ts`.
+- **CORS**: khi thêm domain frontend mới → update cả `main.ts` và `server.ts`.
 
 ### Frontend
 
 - **API base URL**: `NEXT_PUBLIC_API_URL` env var. Trên Vercel cần set: `NEXT_PUBLIC_API_URL=https://family-tree-eight-opal.vercel.app/api/v1`
 - Fallback local: `http://localhost:9999/api/v1`
 
-### Sync giữa `main.ts` và `vercel.ts`
+### Sync giữa `main.ts` và `server.ts`
 
 Khi sửa 1 trong các config sau ở 1 file, **phải sửa cả file còn lại**:
 

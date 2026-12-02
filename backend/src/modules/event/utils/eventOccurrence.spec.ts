@@ -1,5 +1,5 @@
-import { EventCalendar, EventTrigger } from '../constants';
-import { nextOccurrence, getActiveTriggers, mondayOf, getWeekdayLabel, OccurrenceInput } from './eventOccurrence';
+import { EventCalendar, EventTrigger } from '../constants.js';
+import { nextOccurrence, getActiveTriggers, mondayOf, getWeekdayLabel, OccurrenceInput } from './eventOccurrence.js';
 
 const solarEvent: OccurrenceInput = { calendar: EventCalendar.SOLAR, day: 15, month: 6 };
 

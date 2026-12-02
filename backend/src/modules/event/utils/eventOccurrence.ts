@@ -1,5 +1,5 @@
 import { Solar, Lunar } from 'lunar-javascript';
-import { EventCalendar, EventTrigger } from '../constants';
+import { EventCalendar, EventTrigger } from '../constants.js';
 
 export interface OccurrenceInput {
     calendar: EventCalendar | string;

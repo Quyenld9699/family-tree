@@ -1,10 +1,10 @@
 import { Controller, Post, Get, Delete, Param, UseInterceptors, UploadedFile, Body, Query, UseGuards } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
-import { GalleryService } from './gallery.service';
+import { GalleryService } from './gallery.service.js';
 import { AuthGuard } from '@nestjs/passport';
-import { RolesGuard } from '../../common/guards/roles.guard';
-import { Roles } from '../../common/decorators/roles.decorator';
-import { UserRoles } from '../../constants';
+import { RolesGuard } from '../../common/guards/roles.guard.js';
+import { Roles } from '../../common/decorators/roles.decorator.js';
+import { UserRoles } from '../../constants/index.js';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import type {} from 'multer';
 

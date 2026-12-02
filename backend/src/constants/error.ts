@@ -1,5 +1,5 @@
 import { BadRequestException, UnauthorizedException } from '@nestjs/common';
-import { ReturnStatusCode } from '.';
+import { ReturnStatusCode } from './index.js';
 
 export class ErrorUnauthorized extends UnauthorizedException {
     constructor(message?: string) {

@@ -1,6 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
-import { Gender } from '../../../constants';
+import { Gender } from '../../../constants/index.js';
 
 export type PersonDocument = HydratedDocument<Person>;
 
