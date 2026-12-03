@@ -8,6 +8,8 @@ import { useAuth } from '../../context/AuthContext';
 import DateInput from '../DateInput/DateInput';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { Button } from 'src/components/ui/button';
+import { Input } from 'src/components/ui/input';
+import { Checkbox } from 'src/components/ui/checkbox';
 import { LoaderCircle, Plus, X } from 'lucide-react';
 
 interface GalleryProps {
@@ -173,7 +175,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                                 </div>
                                 <div>
                                     <label className="block text-sm font-medium text-gray-700 mb-1">Mô tả</label>
-                                    <input
+                                    <Input
                                         type="text"
                                         value={description}
                                         onChange={(e) => setDescription(e.target.value)}
@@ -187,7 +189,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                                 </div>
                                 {personId && (
                                     <div className="flex items-center">
-                                        <input type="checkbox" id="modalSetAsAvatar" checked={setAsAvatar} onChange={(e) => setSetAsAvatar(e.target.checked)} className="mr-2" />
+                                        <Checkbox id="modalSetAsAvatar" checked={setAsAvatar} onCheckedChange={setSetAsAvatar} className="mr-2" />
                                         <label htmlFor="modalSetAsAvatar" className="text-sm text-gray-700">
                                             Đặt làm ảnh đại diện
                                         </label>

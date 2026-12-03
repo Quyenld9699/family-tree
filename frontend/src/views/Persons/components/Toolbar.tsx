@@ -1,13 +1,15 @@
-import { ChevronDown, ListFilter, Plus, Search, TriangleAlert } from 'lucide-react';
+import { ListFilter, Plus, Search, TriangleAlert } from 'lucide-react';
 import { FilterMode, PAGE_SIZE_OPTIONS, PageSize } from '../types';
 import { useAuth } from 'src/context/AuthContext';
 import { Button } from 'src/components/ui/button';
+import { Input } from 'src/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 
 interface ToolbarProps {
     search: string;
     onSearchChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     pageSize: PageSize;
-    onPageSizeChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
+    onPageSizeChange: (value: string) => void;
     onAddPerson: () => void;
     isolatedCount: number;
     filterMode: FilterMode;
@@ -23,12 +25,12 @@ export default function Toolbar({ search, onSearchChange, pageSize, onPageSizeCh
                 <label className="relative block w-full sm:max-w-md">
                     <span className="sr-only">Tìm thành viên theo tên hoặc CCCD</span>
                     <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-                    <input
+                    <Input
                         type="search"
                         value={search}
                         onChange={onSearchChange}
                         placeholder="Tìm theo tên hoặc CCCD..."
-                        className="h-11 w-full rounded-lg border border-input bg-card pl-9 pr-3 text-sm text-foreground outline-none transition-colors placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
+                        className="h-11 pl-9"
                     />
                 </label>
 
@@ -48,22 +50,22 @@ export default function Toolbar({ search, onSearchChange, pageSize, onPageSizeCh
                         </Button>
                     )}
 
-                    <label className="relative">
+                    <div className="relative">
                         <span className="sr-only">Số thành viên trên mỗi trang</span>
                         <ListFilter className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-                        <select
-                            value={pageSize}
-                            onChange={onPageSizeChange}
-                            className="h-11 min-w-32 appearance-none rounded-lg border border-input bg-card pl-9 pr-8 text-sm text-foreground outline-none focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30"
-                        >
+                        <Select value={String(pageSize)} onValueChange={(value) => { if (value !== null) onPageSizeChange(value); }}>
+                            <SelectTrigger aria-label="Số thành viên trên mỗi trang" className="h-11 min-w-32 pl-9">
+                                <SelectValue />
+                            </SelectTrigger>
+                            <SelectContent>
                             {PAGE_SIZE_OPTIONS.map((size) => (
-                                <option key={size} value={size}>
+                                <SelectItem key={size} value={String(size)}>
                                     {size} / trang
-                                </option>
+                                </SelectItem>
                             ))}
-                        </select>
-                        <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-                    </label>
+                            </SelectContent>
+                        </Select>
+                    </div>
 
                     {(isAdmin || isEditor) && (
                         <Button

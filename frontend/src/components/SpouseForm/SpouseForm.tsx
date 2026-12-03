@@ -10,6 +10,8 @@ import { isMale, isFemale } from 'src/utils/genderUtils';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
+import { Input } from 'src/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 
 interface SpouseFormProps {
     isOpen: boolean;
@@ -106,65 +108,57 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                         Chồng <span className="text-red-500">*</span>
                     </label>
-                    <select
-                        name="husband"
-                        value={formData.husband}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                        <option value="">-- Chọn chồng --</option>
+                    <Select name="husband" required value={formData.husband || null} onValueChange={(value) => setFormData((prev) => ({ ...prev, husband: value ?? '' }))}>
+                        <SelectTrigger aria-label="Chồng" className="w-full"><SelectValue placeholder="-- Chọn chồng --" /></SelectTrigger>
+                        <SelectContent>
                         {malePersons.map((person) => (
-                            <option key={person._id} value={person._id}>
+                            <SelectItem key={person._id} value={person._id}>
                                 {person.name} {person.birth ? `(${formatDateDdMmYyyy(person.birth)})` : ''}
-                            </option>
+                            </SelectItem>
                         ))}
-                    </select>
+                        </SelectContent>
+                    </Select>
                 </div>
 
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                         Vợ <span className="text-red-500">*</span>
                     </label>
-                    <select
-                        name="wife"
-                        value={formData.wife}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                        <option value="">-- Chọn vợ --</option>
+                    <Select name="wife" required value={formData.wife || null} onValueChange={(value) => setFormData((prev) => ({ ...prev, wife: value ?? '' }))}>
+                        <SelectTrigger aria-label="Vợ" className="w-full"><SelectValue placeholder="-- Chọn vợ --" /></SelectTrigger>
+                        <SelectContent>
                         {femalePersons.map((person) => (
-                            <option key={person._id} value={person._id}>
+                            <SelectItem key={person._id} value={person._id}>
                                 {person.name} {person.birth ? `(${formatDateDdMmYyyy(person.birth)})` : ''}
-                            </option>
+                            </SelectItem>
                         ))}
-                    </select>
+                        </SelectContent>
+                    </Select>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Thứ tự vợ</label>
-                        <input
+                        <Input
                             type="number"
                             name="wifeOrder"
                             value={formData.wifeOrder}
                             onChange={handleChange}
                             min="1"
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full"
                         />
                         <p className="text-xs text-gray-500 mt-1">Vợ thứ mấy của chồng (1, 2, 3...)</p>
                     </div>
 
                     <div>
                         <label className="block text-sm font-medium text-gray-700 mb-1">Thứ tự chồng</label>
-                        <input
+                        <Input
                             type="number"
                             name="husbandOrder"
                             value={formData.husbandOrder}
                             onChange={handleChange}
                             min="1"
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full"
                         />
                         <p className="text-xs text-gray-500 mt-1">Chồng thứ mấy của vợ (1, 2, 3...)</p>
                     </div>
@@ -177,7 +171,7 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                             name="marriageDate"
                             value={formData.marriageDate}
                             onChange={(value) => setFormData((prev) => ({ ...prev, marriageDate: value ? new Date(value) : undefined }))}
-                            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="w-full"
                         />
                     </div>
 

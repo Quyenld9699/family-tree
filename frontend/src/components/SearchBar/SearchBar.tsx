@@ -6,6 +6,8 @@ import { getGenderText } from 'src/utils/genderUtils';
 import { toast } from 'react-toastify';
 import { Button } from 'src/components/ui/button';
 import { X } from 'lucide-react';
+import { Input } from 'src/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 
 interface SearchBarProps {
     onSearch: (personId: string, generations: number) => void;
@@ -103,19 +105,14 @@ export default function SearchBar({ onSearch, onClose }: SearchBarProps) {
             >
                 {/* Row 1: Search Type & Input */}
                 <div className="flex items-center gap-2 w-full md:w-auto">
-                    <select
-                        value={searchType}
-                        onChange={(e) => handleSearchTypeChange(e.target.value as 'name' | 'cccd')}
-                        className="px-2 py-1.5 md:px-3 md:py-2 text-[13px] rounded-[10px] border focus:outline-none focus:ring-2 w-1/3 md:w-auto"
-                        style={{ backgroundColor: 'var(--muted)', borderColor: 'var(--border)', color: 'var(--foreground)', focusRingColor: '#1a3a3a' } as React.CSSProperties}
-                    >
-                        <option value="name">Tên</option>
-                        <option value="cccd">CCCD</option>
-                    </select>
+                    <Select value={searchType} onValueChange={(value) => handleSearchTypeChange(value as 'name' | 'cccd')}>
+                        <SelectTrigger aria-label="Tìm theo" className="w-1/3 md:w-auto"><SelectValue /></SelectTrigger>
+                        <SelectContent><SelectItem value="name">Tên</SelectItem><SelectItem value="cccd">CCCD</SelectItem></SelectContent>
+                    </Select>
 
                     {/* Autocomplete Search Input */}
                     <div ref={wrapperRef} className="relative flex-1 md:flex-none">
-                        <input
+                        <Input
                             type="text"
                             value={searchQuery}
                             onChange={(e) => {
@@ -123,8 +120,7 @@ export default function SearchBar({ onSearch, onClose }: SearchBarProps) {
                                 setSelectedPerson(null);
                             }}
                             placeholder={searchType === 'name' ? 'Nhập tên người...' : 'Nhập số CCCD...'}
-                            className="w-full md:w-64 px-3 py-1.5 md:py-2 text-[13px] border rounded-[10px] focus:outline-none"
-                            style={{ backgroundColor: 'var(--popover)', borderColor: 'var(--border)', color: 'var(--foreground)' }}
+                            className="w-full md:w-64"
                         />
                         {loading && (
                             <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
@@ -175,14 +171,13 @@ export default function SearchBar({ onSearch, onClose }: SearchBarProps) {
                         <label className="text-[13px] whitespace-nowrap" style={{ color: 'var(--foreground)' }}>
                             Số thế hệ:
                         </label>
-                        <input
+                        <Input
                             type="number"
                             min="1"
                             max="10"
                             value={generations}
                             onChange={(e) => setGenerations(parseInt(e.target.value) || 1)}
-                            className="w-full md:w-16 px-2 py-1.5 text-[13px] border rounded-[10px] focus:outline-none"
-                            style={{ backgroundColor: 'var(--popover)', borderColor: 'var(--border)', color: 'var(--foreground)' }}
+                            className="w-full md:w-16"
                         />
                     </div>
 

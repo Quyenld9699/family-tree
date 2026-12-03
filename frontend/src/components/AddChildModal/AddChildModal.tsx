@@ -10,6 +10,9 @@ import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { Check } from 'lucide-react';
+import { Input } from 'src/components/ui/input';
+import { Checkbox } from 'src/components/ui/checkbox';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 
 interface AddChildModalProps {
     isOpen: boolean;
@@ -159,17 +162,17 @@ export default function AddChildModal({ isOpen, onClose, onSuccess, spouseId }: 
                 <div className="flex gap-3">
                     <div className="w-28 flex-shrink-0">
                         <label className="clay-label">Tìm theo</label>
-                        <select value={searchType} onChange={(e) => handleSearchTypeChange(e.target.value as 'name' | 'cccd')} className="clay-select">
-                            <option value="name">Tên</option>
-                            <option value="cccd">CCCD</option>
-                        </select>
+                        <Select value={searchType} onValueChange={(value) => handleSearchTypeChange(value as 'name' | 'cccd')}>
+                            <SelectTrigger aria-label="Tìm theo" className="w-full"><SelectValue /></SelectTrigger>
+                            <SelectContent><SelectItem value="name">Tên</SelectItem><SelectItem value="cccd">CCCD</SelectItem></SelectContent>
+                        </Select>
                     </div>
                     <div className="flex-1">
                         <label className="clay-label">
                             Chọn con <span style={{ color: '#ef4444' }}>*</span>
                         </label>
                         <div ref={wrapperRef} className="relative">
-                            <input
+                            <Input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => {
@@ -177,7 +180,7 @@ export default function AddChildModal({ isOpen, onClose, onSuccess, spouseId }: 
                                     setSelectedChild(null);
                                 }}
                                 placeholder={searchType === 'name' ? 'Nhập tên con...' : 'Nhập số CCCD...'}
-                                className="clay-input"
+                                className="w-full"
                                 required
                             />
                             {showSuggestions && suggestions.length > 0 && (
@@ -231,7 +234,7 @@ export default function AddChildModal({ isOpen, onClose, onSuccess, spouseId }: 
 
                 {/* Is Adopted */}
                 <div className="flex items-center gap-2">
-                    <input type="checkbox" id="isAdopted" checked={isAdopted} onChange={(e) => setIsAdopted(e.target.checked)} className="rounded" />
+                    <Checkbox id="isAdopted" checked={isAdopted} onCheckedChange={setIsAdopted} />
                     <label htmlFor="isAdopted" className="text-[13px]" style={{ color: 'var(--foreground)' }}>
                         Con nuôi
                     </label>

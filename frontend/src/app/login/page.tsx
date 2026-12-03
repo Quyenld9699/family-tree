@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import Link from 'next/link';
 import { Button } from 'src/components/ui/button';
+import { Input } from 'src/components/ui/input';
 import { ArrowLeft } from 'lucide-react';
 
 export default function LoginPage() {
@@ -57,7 +58,7 @@ export default function LoginPage() {
                         <label className="block text-[13px] font-medium mb-1.5" style={{ color: 'var(--foreground)' }}>
                             Tên đăng nhập
                         </label>
-                        <input
+                        <Input
                             type="text"
                             value={username}
                             onChange={(e) => setUsername(e.target.value)}
@@ -71,7 +72,7 @@ export default function LoginPage() {
                         <label className="block text-[13px] font-medium mb-1.5" style={{ color: 'var(--foreground)' }}>
                             Mật khẩu
                         </label>
-                        <input
+                        <Input
                             type="password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}

@@ -136,8 +136,8 @@ export default function PersonsView() {
         setCurrentPage(1);
     }, []);
 
-    const handlePageSizeChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
-        setPageSize(Number(e.target.value) as PageSize);
+    const handlePageSizeChange = useCallback((value: string) => {
+        setPageSize(Number(value) as PageSize);
         setCurrentPage(1);
     }, []);
 

@@ -11,6 +11,8 @@ import { isMale, Gender } from 'src/utils/genderUtils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { Check } from 'lucide-react';
+import { Input } from 'src/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 
 interface AddSpouseModalProps {
     isOpen: boolean;
@@ -187,17 +189,17 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                 <div className="flex gap-3">
                     <div className="w-28 flex-shrink-0">
                         <label className="clay-label">Tìm theo</label>
-                        <select value={searchType} onChange={(e) => handleSearchTypeChange(e.target.value as 'name' | 'cccd')} className="clay-select">
-                            <option value="name">Tên</option>
-                            <option value="cccd">CCCD</option>
-                        </select>
+                        <Select value={searchType} onValueChange={(value) => handleSearchTypeChange(value as 'name' | 'cccd')}>
+                            <SelectTrigger aria-label="Tìm theo" className="w-full"><SelectValue /></SelectTrigger>
+                            <SelectContent><SelectItem value="name">Tên</SelectItem><SelectItem value="cccd">CCCD</SelectItem></SelectContent>
+                        </Select>
                     </div>
                     <div className="flex-1">
                         <label className="clay-label">
                             Chọn {spouseLabel} <span style={{ color: '#ef4444' }}>*</span>
                         </label>
                         <div ref={wrapperRef} className="relative">
-                            <input
+                            <Input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => {
@@ -205,7 +207,7 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                                     setSelectedSpouse(null);
                                 }}
                                 placeholder={searchType === 'name' ? `Nhập tên ${spouseLabel}...` : 'Nhập số CCCD...'}
-                                className="clay-input"
+                                className="w-full"
                                 required
                             />
                             {showSuggestions && suggestions.length > 0 && (
@@ -259,7 +261,7 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                     <label className="clay-label">
                         Thứ tự {spouseLabel} <span style={{ color: '#ef4444' }}>*</span>
                     </label>
-                    <input type="number" value={order} onChange={(e) => setOrder(parseInt(e.target.value) || 1)} min="1" className="clay-input" required />
+                    <Input type="number" value={order} onChange={(e) => setOrder(parseInt(e.target.value) || 1)} min="1" required />
                     {existingSpouses.length > 0 && (
                         <p className="mt-1 text-[11px]" style={{ color: 'var(--muted-foreground)' }}>
                             Đã sử dụng:{' '}
@@ -275,11 +277,11 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                 <div className="grid grid-cols-2 gap-4">
                     <div>
                         <label className="clay-label">Ngày cưới</label>
-                        <DateInput value={marriageDate} onChange={setMarriageDate} className="clay-input" />
+                        <DateInput value={marriageDate} onChange={setMarriageDate} className="w-full" />
                     </div>
                     <div>
                         <label className="clay-label">Ngày ly hôn</label>
-                        <DateInput value={divorceDate} onChange={setDivorceDate} className="clay-input" />
+                        <DateInput value={divorceDate} onChange={setDivorceDate} className="w-full" />
                     </div>
                 </div>
 

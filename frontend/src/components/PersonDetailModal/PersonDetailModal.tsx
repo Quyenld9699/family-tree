@@ -3,6 +3,10 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import Modal from '../Modal/Modal';
 import DateInput from '../DateInput/DateInput';
+import { Input } from 'src/components/ui/input';
+import { Textarea } from 'src/components/ui/textarea';
+import { Checkbox } from 'src/components/ui/checkbox';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 import Gallery from '../Gallery/Gallery';
 import { Person } from 'src/services/personService';
 import personService from 'src/services/personService';
@@ -374,33 +378,32 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                         <label className="clay-label">
                                             Họ và tên <span style={{ color: '#ef4444' }}>*</span>
                                         </label>
-                                        <input type="text" value={editForm.name || ''} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} className="clay-input" required />
+                                        <Input type="text" value={editForm.name || ''} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} required />
                                     </div>
                                     <div>
                                         <label className="clay-label">
                                             Giới tính <span style={{ color: '#ef4444' }}>*</span>
                                         </label>
-                                        <select
-                                            value={editForm.gender ?? Gender.MALE}
-                                            onChange={(e) => setEditForm({ ...editForm, gender: parseInt(e.target.value) as 0 | 1 })}
-                                            className="clay-select"
-                                        >
-                                            <option value={Gender.MALE}>Nam</option>
-                                            <option value={Gender.FEMALE}>Nữ</option>
-                                        </select>
+                                        <Select value={String(editForm.gender ?? Gender.MALE)} onValueChange={(value) => setEditForm((prev) => ({ ...prev, gender: Number(value) as 0 | 1 }))}>
+                                            <SelectTrigger aria-label="Giới tính" className="w-full"><SelectValue /></SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value={String(Gender.MALE)}>Nam</SelectItem>
+                                                <SelectItem value={String(Gender.FEMALE)}>Nữ</SelectItem>
+                                            </SelectContent>
+                                        </Select>
                                     </div>
                                     <div>
                                         <label className="clay-label">
                                             CCCD <span style={{ color: '#ef4444' }}>*</span>
                                         </label>
-                                        <input type="text" value={editForm.cccd || ''} onChange={(e) => setEditForm({ ...editForm, cccd: e.target.value })} className="clay-input" required />
+                                        <Input type="text" value={editForm.cccd || ''} onChange={(e) => setEditForm({ ...editForm, cccd: e.target.value })} required />
                                     </div>
                                     <div>
                                         <label className="clay-label">Ngày sinh</label>
                                         <DateInput
                                             value={editForm.birth}
                                             onChange={(value) => setEditForm({ ...editForm, birth: value ? new Date(value) : undefined })}
-                                            className="clay-input"
+                                            className="w-full"
                                         />
                                     </div>
                                     <div>
@@ -408,15 +411,14 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                         <DateInput
                                             value={editForm.death}
                                             onChange={(value) => setEditForm({ ...editForm, death: value ? new Date(value) : undefined })}
-                                            className="clay-input"
+                                            className="w-full"
                                         />
                                     </div>
                                     <div className="col-span-2 flex items-center gap-2">
-                                        <input
-                                            type="checkbox"
+                                        <Checkbox
                                             id="isDead"
                                             checked={editForm.isDead || false}
-                                            onChange={(e) => setEditForm({ ...editForm, isDead: e.target.checked })}
+                                            onCheckedChange={(checked) => setEditForm((prev) => ({ ...prev, isDead: checked }))}
                                             className="rounded"
                                         />
                                         <label htmlFor="isDead" className="text-[13px]" style={{ color: '#3a3a3a' }}>
@@ -425,11 +427,11 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     </div>
                                     <div className="col-span-2">
                                         <label className="clay-label">Địa chỉ</label>
-                                        <input type="text" value={editForm.address || ''} onChange={(e) => setEditForm({ ...editForm, address: e.target.value })} className="clay-input" />
+                                        <Input type="text" value={editForm.address || ''} onChange={(e) => setEditForm({ ...editForm, address: e.target.value })} />
                                     </div>
                                     <div className="col-span-2">
                                         <label className="clay-label">Mô tả</label>
-                                        <textarea value={editForm.desc || ''} onChange={(e) => setEditForm({ ...editForm, desc: e.target.value })} className="clay-textarea" rows={3} />
+                                        <Textarea value={editForm.desc || ''} onChange={(e) => setEditForm({ ...editForm, desc: e.target.value })} rows={3} />
                                     </div>
                                 </div>
                             ) : (

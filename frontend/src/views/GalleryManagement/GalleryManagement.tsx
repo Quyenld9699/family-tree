@@ -26,6 +26,7 @@ import galleryService from 'src/services/galleryService';
 import type { AdminGalleryAsset, OptimizeGalleryImageOptions } from 'src/types/adminGallery';
 import { Button } from 'src/components/ui/button';
 import { Input } from 'src/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 import {
     Dialog,
     DialogContent,
@@ -360,31 +361,30 @@ export default function GalleryManagement() {
                             aria-label="Lọc folder"
                             className="lg:w-48"
                         />
-                        <select
+                        <Select
                             value={linked}
-                            onChange={(event) => {
-                                setLinked(event.target.value as typeof linked);
+                            onValueChange={(value) => {
+                                setLinked(value as typeof linked);
                                 resetPagination();
                             }}
-                            aria-label="Lọc ảnh theo liên kết hồ sơ"
-                            className="h-9 rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                            <option value="all">Mọi ảnh</option>
-                            <option value="linked">Có liên kết hồ sơ</option>
-                            <option value="unlinked">Chưa liên kết</option>
-                        </select>
-                        <select
+                            <SelectTrigger aria-label="Lọc ảnh theo liên kết hồ sơ" className="h-9 w-full"><SelectValue /></SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">Mọi ảnh</SelectItem>
+                                <SelectItem value="linked">Có liên kết hồ sơ</SelectItem>
+                                <SelectItem value="unlinked">Chưa liên kết</SelectItem>
+                            </SelectContent>
+                        </Select>
+                        <Select
                             value={sort}
-                            onChange={(event) => {
-                                setSort(event.target.value as typeof sort);
+                            onValueChange={(value) => {
+                                setSort(value as typeof sort);
                                 resetPagination();
                             }}
-                            aria-label="Sắp xếp ảnh"
-                            className="h-9 rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                            <option value="createdAt">Ngày thêm</option>
-                            <option value="bytes">Dung lượng</option>
-                        </select>
+                            <SelectTrigger aria-label="Sắp xếp ảnh" className="h-9 w-full"><SelectValue /></SelectTrigger>
+                            <SelectContent><SelectItem value="createdAt">Ngày thêm</SelectItem><SelectItem value="bytes">Dung lượng</SelectItem></SelectContent>
+                        </Select>
                         <Button
                             variant="outline"
                             size="icon"
@@ -577,14 +577,16 @@ export default function GalleryManagement() {
                         </label>
                         <label className="space-y-1 text-sm sm:col-span-2">
                             <span className="text-muted-foreground">Chất lượng</span>
-                            <select
+                            <Select
                                 value={quality}
-                                onChange={(event) => setQuality(event.target.value as typeof quality)}
-                                className="h-9 w-full rounded-lg border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                onValueChange={(value) => setQuality(value as typeof quality)}
                             >
-                                <option value="auto:good">Cân bằng chất lượng / dung lượng</option>
-                                <option value="auto:best">Ưu tiên chất lượng</option>
-                            </select>
+                                <SelectTrigger className="h-9 w-full"><SelectValue /></SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="auto:good">Cân bằng chất lượng / dung lượng</SelectItem>
+                                    <SelectItem value="auto:best">Ưu tiên chất lượng</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </label>
                     </div>
                     <DialogFooter>

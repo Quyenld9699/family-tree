@@ -7,6 +7,8 @@ import parentChildService, { ParentChild, ParentChildWithDetails } from 'src/ser
 import spouseService, { SpouseWithDetails } from 'src/services/spouseService';
 import personService, { Person } from 'src/services/personService';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
+import { Checkbox } from 'src/components/ui/checkbox';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 
 interface ParentChildFormProps {
     isOpen: boolean;
@@ -80,17 +82,6 @@ export default function ParentChildForm({ isOpen, onClose, onSuccess, parentChil
         }
     };
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        const { name, value, type } = e.target;
-
-        if (type === 'checkbox') {
-            const checked = (e.target as HTMLInputElement).checked;
-            setFormData((prev) => ({ ...prev, [name]: checked }));
-        } else {
-            setFormData((prev) => ({ ...prev, [name]: value }));
-        }
-    };
-
     const getSpouseLabel = (spouse: SpouseWithDetails) => {
         const husbandName = typeof spouse.husband === 'string' ? 'Unknown' : spouse.husband?.name || 'Unknown';
         const wifeName = typeof spouse.wife === 'string' ? 'Unknown' : spouse.wife?.name || 'Unknown';
@@ -107,20 +98,16 @@ export default function ParentChildForm({ isOpen, onClose, onSuccess, parentChil
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                         Cặp cha mẹ (Spouse Relationship) <span className="text-red-500">*</span>
                     </label>
-                    <select
-                        name="parent"
-                        value={formData.parent}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                        <option value="">-- Chọn cặp cha mẹ --</option>
+                    <Select name="parent" required value={formData.parent || null} onValueChange={(value) => setFormData((prev) => ({ ...prev, parent: value ?? '' }))}>
+                        <SelectTrigger aria-label="Cặp cha mẹ" className="w-full"><SelectValue placeholder="-- Chọn cặp cha mẹ --" /></SelectTrigger>
+                        <SelectContent>
                         {spouses.map((spouse) => (
-                            <option key={spouse._id} value={spouse._id}>
+                            <SelectItem key={spouse._id} value={spouse._id}>
                                 {getSpouseLabel(spouse)}
-                            </option>
+                            </SelectItem>
                         ))}
-                    </select>
+                        </SelectContent>
+                    </Select>
                     <p className="text-xs text-gray-500 mt-1">Chọn quan hệ vợ chồng của cha mẹ</p>
                 </div>
 
@@ -128,25 +115,21 @@ export default function ParentChildForm({ isOpen, onClose, onSuccess, parentChil
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                         Con <span className="text-red-500">*</span>
                     </label>
-                    <select
-                        name="child"
-                        value={formData.child}
-                        onChange={handleChange}
-                        required
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    >
-                        <option value="">-- Chọn con --</option>
+                    <Select name="child" required value={formData.child || null} onValueChange={(value) => setFormData((prev) => ({ ...prev, child: value ?? '' }))}>
+                        <SelectTrigger aria-label="Con" className="w-full"><SelectValue placeholder="-- Chọn con --" /></SelectTrigger>
+                        <SelectContent>
                         {persons.map((person) => (
-                            <option key={person._id} value={person._id}>
+                            <SelectItem key={person._id} value={person._id}>
                                 {person.name} {person.birth ? `(${formatDateDdMmYyyy(person.birth)})` : ''}
-                            </option>
+                            </SelectItem>
                         ))}
-                    </select>
+                        </SelectContent>
+                    </Select>
                 </div>
 
                 <div>
                     <label className="flex items-center">
-                        <input type="checkbox" name="isAdopted" checked={formData.isAdopted} onChange={handleChange} className="mr-2" />
+                        <Checkbox checked={formData.isAdopted} onCheckedChange={(checked) => setFormData((prev) => ({ ...prev, isAdopted: checked }))} className="mr-2" />
                         <span className="text-sm font-medium text-gray-700">Con nuôi</span>
                     </label>
                 </div>

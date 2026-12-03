@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Panel, useReactFlow } from '@xyflow/react';
 import { Search, UsersRound } from 'lucide-react';
 import { Button } from 'src/components/ui/button';
+import { Input } from 'src/components/ui/input';
 
 interface TreePersonOption {
     id: string;
@@ -78,14 +79,14 @@ export default function TreePersonFinder({ people }: TreePersonFinderProps) {
                             <label htmlFor="tree-person-search" className="sr-only">Tìm theo tên</label>
                             <div className="relative">
                                 <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-                                <input
+                                <Input
                                     ref={searchInputRef}
                                     id="tree-person-search"
                                     type="search"
                                     value={search}
                                     onChange={(event) => setSearch(event.target.value)}
                                     placeholder="Tìm theo tên..."
-                                    className="h-10 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                                    className="h-10 pl-9"
                                 />
                             </div>
                             <p className="mt-2 text-xs text-muted-foreground">Hiển thị {filteredPeople.length}/{people.length} người</p>

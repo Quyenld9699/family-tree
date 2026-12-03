@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { DateValue, formatDateDdMmYyyy, parseDdMmYyyy } from 'src/utils/dateUtils';
+import { Input } from 'src/components/ui/input';
 
 interface DateInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'onChange'> {
     value?: DateValue;
@@ -28,7 +29,7 @@ export default function DateInput({ value, onChange, placeholder = 'dd/mm/yyyy',
     };
 
     return (
-        <input
+        <Input
             {...props}
             ref={inputRef}
             type="text"

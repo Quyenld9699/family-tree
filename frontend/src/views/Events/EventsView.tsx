@@ -8,6 +8,9 @@ import eventService, { FamilyEvent, CreateEventInput } from 'src/services/eventS
 import { useAuth } from 'src/context/AuthContext';
 import ConfirmDialog from 'src/components/ConfirmDialog/ConfirmDialog';
 import { Button } from 'src/components/ui/button';
+import { Input } from 'src/components/ui/input';
+import { Checkbox } from 'src/components/ui/checkbox';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 import { CakeSlice, Flame, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
 
 interface PendingConfirm {
@@ -409,59 +412,62 @@ function EventForm({ onSaved }: { onSaved: () => void }) {
         );
     }
 
-    const fieldStyle = { backgroundColor: 'var(--background)' } as const;
-
     return (
         <form onSubmit={submit} className="rounded-xl border border-border bg-card p-4 sm:p-5">
             <p className="mb-3 text-sm font-semibold text-foreground">
                 Thêm sự kiện mới
             </p>
-            <input
+            <Input
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Tên sự kiện (vd: Lễ gia tiên)"
-                className="w-full rounded-lg border border-input px-4 py-3 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
-                style={fieldStyle}
+                className="h-11 w-full"
             />
             <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-                <label className="flex flex-col gap-1">
+                <div className="flex flex-col gap-1">
                     <span className="text-xs font-medium text-muted-foreground">
                         Loại lịch
                     </span>
-                    <select value={calendar} onChange={(e) => setCalendar(e.target.value as 'lunar' | 'solar')} className="rounded-lg border border-input px-3 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30" style={fieldStyle}>
-                        <option value="lunar">Âm lịch</option>
-                        <option value="solar">Dương lịch</option>
-                    </select>
-                </label>
-                <label className="flex flex-col gap-1">
+                    <Select value={calendar} onValueChange={(value) => setCalendar(value as 'lunar' | 'solar')}>
+                        <SelectTrigger aria-label="Loại lịch" className="w-full"><SelectValue /></SelectTrigger>
+                        <SelectContent><SelectItem value="lunar">Âm lịch</SelectItem><SelectItem value="solar">Dương lịch</SelectItem></SelectContent>
+                    </Select>
+                </div>
+                <div className="flex flex-col gap-1">
                     <span className="text-xs font-medium text-muted-foreground">
                         Ngày
                     </span>
-                    <select value={day} onChange={(e) => setDay(Number(e.target.value))} className="rounded-lg border border-input px-3 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30" style={fieldStyle}>
+                    <Select value={String(day)} onValueChange={(value) => setDay(Number(value))}>
+                        <SelectTrigger aria-label="Ngày" className="w-full"><SelectValue /></SelectTrigger>
+                        <SelectContent>
                         {DAYS.map((d) => (
-                            <option key={d} value={d}>
+                            <SelectItem key={d} value={String(d)}>
                                 {d}
-                            </option>
+                            </SelectItem>
                         ))}
-                    </select>
-                </label>
-                <label className="flex flex-col gap-1">
+                        </SelectContent>
+                    </Select>
+                </div>
+                <div className="flex flex-col gap-1">
                     <span className="text-xs font-medium text-muted-foreground">
                         Tháng
                     </span>
-                    <select value={month} onChange={(e) => setMonth(Number(e.target.value))} className="rounded-lg border border-input px-3 py-2.5 text-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/30" style={fieldStyle}>
+                    <Select value={String(month)} onValueChange={(value) => setMonth(Number(value))}>
+                        <SelectTrigger aria-label="Tháng" className="w-full"><SelectValue /></SelectTrigger>
+                        <SelectContent>
                         {MONTHS.map((m) => (
-                            <option key={m} value={m}>
+                            <SelectItem key={m} value={String(m)}>
                                 {m}
-                            </option>
+                            </SelectItem>
                         ))}
-                    </select>
-                </label>
+                        </SelectContent>
+                    </Select>
+                </div>
             </div>
             {calendar === 'lunar' && (
                 <label className="mt-3 flex items-center gap-2 text-sm text-foreground">
-                    <input type="checkbox" checked={isLeapMonth} onChange={(e) => setIsLeapMonth(e.target.checked)} className="size-4 accent-primary" />
+                    <Checkbox checked={isLeapMonth} onCheckedChange={setIsLeapMonth} />
                     Tháng nhuận
                 </label>
             )}

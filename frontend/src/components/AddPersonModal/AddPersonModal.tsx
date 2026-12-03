@@ -4,6 +4,10 @@ import React, { useState } from 'react';
 import Modal from '../Modal/Modal';
 import { Button } from 'src/components/ui/button';
 import DateInput from '../DateInput/DateInput';
+import { Input } from 'src/components/ui/input';
+import { Textarea } from 'src/components/ui/textarea';
+import { Checkbox } from 'src/components/ui/checkbox';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 import personService, { Person } from 'src/services/personService';
 import { Gender } from 'src/utils/genderUtils';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -73,11 +77,11 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                         CCCD <span className="text-red-500">*</span>
                     </label>
-                    <input
+                    <Input
                         type="text"
                         value={formData.cccd || ''}
                         onChange={(e) => setFormData({ ...formData, cccd: e.target.value })}
-                        className="w-full px-2 py-1 md:px-3 md:py-2 border border-gray-300 rounded-md"
+                        className="w-full"
                         required
                         placeholder="Nhập số CCCD"
                     />
@@ -87,36 +91,35 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                     <label className="block text-sm font-medium text-gray-700 mb-1">
                         Họ và tên <span className="text-red-500">*</span>
                     </label>
-                    <input
+                    <Input
                         type="text"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-2 py-1 md:px-3 md:py-2 border border-gray-300 rounded-md"
+                        className="w-full"
                         required
                     />
                 </div>
 
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Avatar URL</label>
-                    <input
+                    <Input
                         type="text"
                         value={formData.avatar || ''}
                         onChange={(e) => setFormData({ ...formData, avatar: e.target.value })}
-                        className="w-full px-2 py-1 md:px-3 md:py-2 border border-gray-300 rounded-md"
+                        className="w-full"
                         placeholder="https://..."
                     />
                 </div>
 
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Giới tính</label>
-                    <select
-                        value={formData.gender}
-                        onChange={(e) => setFormData({ ...formData, gender: parseInt(e.target.value) as 0 | 1 })}
-                        className="w-full px-2 py-1 md:px-3 md:py-2 border border-gray-300 rounded-md"
-                    >
-                        <option value={Gender.MALE}>Nam</option>
-                        <option value={Gender.FEMALE}>Nữ</option>
-                    </select>
+                    <Select value={String(formData.gender)} onValueChange={(value) => setFormData({ ...formData, gender: Number(value) as 0 | 1 })}>
+                        <SelectTrigger aria-label="Giới tính" className="w-full"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value={String(Gender.MALE)}>Nam</SelectItem>
+                            <SelectItem value={String(Gender.FEMALE)}>Nữ</SelectItem>
+                        </SelectContent>
+                    </Select>
                 </div>
 
                 <div>
@@ -124,7 +127,7 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                     <DateInput
                         value={formData.birth ? new Date(formData.birth).toISOString().split('T')[0] : ''}
                         onChange={(value) => setFormData({ ...formData, birth: value ? new Date(value) : undefined })}
-                        className="w-full px-2 py-1 md:px-3 md:py-2 border border-gray-300 rounded-md"
+                        className="w-full"
                     />
                 </div>
 
@@ -133,17 +136,15 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                     <DateInput
                         value={formData.death ? new Date(formData.death).toISOString().split('T')[0] : ''}
                         onChange={(value) => setFormData({ ...formData, death: value ? new Date(value) : undefined })}
-                        className="w-full px-2 py-1 md:px-3 md:py-2 border border-gray-300 rounded-md"
+                        className="w-full"
                     />
                 </div>
 
                 <div className="flex items-center">
-                    <input
-                        type="checkbox"
+                    <Checkbox
                         id="isDead"
                         checked={formData.isDead}
-                        onChange={(e) => setFormData({ ...formData, isDead: e.target.checked })}
-                        className="h-4 w-4 text-blue-600 border-gray-300 rounded"
+                        onCheckedChange={(checked) => setFormData({ ...formData, isDead: checked })}
                     />
                     <label htmlFor="isDead" className="ml-2 block text-sm text-gray-700">
                         Đã mất
@@ -152,20 +153,20 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
 
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Địa chỉ</label>
-                    <input
+                    <Input
                         type="text"
                         value={formData.address || ''}
                         onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                        className="w-full px-2 py-1 md:px-3 md:py-2 border border-gray-300 rounded-md"
+                        className="w-full"
                     />
                 </div>
 
                 <div>
                     <label className="block text-sm font-medium text-gray-700 mb-1">Mô tả</label>
-                    <textarea
+                    <Textarea
                         value={formData.desc || ''}
                         onChange={(e) => setFormData({ ...formData, desc: e.target.value })}
-                        className="w-full px-2 py-1 md:px-3 md:py-2 border border-gray-300 rounded-md"
+                        className="w-full"
                         rows={3}
                     />
                 </div>

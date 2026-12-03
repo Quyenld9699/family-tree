@@ -6,6 +6,8 @@ import { isMale } from 'src/utils/genderUtils';
 import { Avatar_Male, Avatar_Female } from 'src/constants/imagePaths';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { Button } from 'src/components/ui/button';
+import { Input } from 'src/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 import { CalendarDays, ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Search, UsersRound } from 'lucide-react';
 
 interface PersonListViewProps {
@@ -39,8 +41,8 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
         setCurrentPage(1);
     }, []);
 
-    const handlePageSizeChange = useCallback((e: React.ChangeEvent<HTMLSelectElement>) => {
-        setPageSize(Number(e.target.value) as PageSize);
+    const handlePageSizeChange = useCallback((value: string) => {
+        setPageSize(Number(value) as PageSize);
         setCurrentPage(1);
     }, []);
 
@@ -58,12 +60,12 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                 {/* Search */}
                 <div className="relative flex-1 max-w-sm">
                     <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
-                    <input
+                    <Input
                         type="text"
                         value={search}
                         onChange={handleSearch}
                         placeholder="Tìm kiếm theo tên..."
-                        className="w-full pl-9 pr-3 py-2 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                        className="w-full pl-9"
                     />
                 </div>
 
@@ -73,13 +75,16 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                 {/* Page size */}
                 <div className="flex items-center gap-1.5 ml-auto">
                     <span className="text-sm text-gray-500 whitespace-nowrap">Hiển thị</span>
-                    <select value={pageSize} onChange={handlePageSizeChange} className="text-sm border border-gray-300 rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <Select value={String(pageSize)} onValueChange={(value) => { if (value !== null) handlePageSizeChange(value); }}>
+                        <SelectTrigger aria-label="Số thành viên mỗi trang" className="h-8 w-20"><SelectValue /></SelectTrigger>
+                        <SelectContent>
                         {PAGE_SIZE_OPTIONS.map((s) => (
-                            <option key={s} value={s}>
+                            <SelectItem key={s} value={String(s)}>
                                 {s}
-                            </option>
+                            </SelectItem>
                         ))}
-                    </select>
+                        </SelectContent>
+                    </Select>
                     <span className="text-sm text-gray-500">/trang</span>
                 </div>
             </div>

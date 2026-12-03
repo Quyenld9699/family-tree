@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import Link from 'next/link';
 import { Button } from 'src/components/ui/button';
+import { Input } from 'src/components/ui/input';
 import { ArrowLeft } from 'lucide-react';
 
 export default function GuestLoginPage() {
@@ -59,7 +60,7 @@ export default function GuestLoginPage() {
                         <label className="block text-[13px] font-medium mb-1.5" style={{ color: 'var(--foreground)' }}>
                             Mã truy cập
                         </label>
-                        <input
+                        <Input
                             type="text"
                             value={code}
                             onChange={(e) => setCode(e.target.value.toUpperCase())}

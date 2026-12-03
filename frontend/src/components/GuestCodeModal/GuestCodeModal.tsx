@@ -8,6 +8,7 @@ import authService from 'src/services/authService';
 import { formatDateTimeDdMmYyyy } from 'src/utils/dateUtils';
 import { Button } from 'src/components/ui/button';
 import { Input } from 'src/components/ui/input';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from 'src/components/ui/select';
 import {
     Dialog,
     DialogContent,
@@ -125,17 +126,16 @@ export default function GuestCodeModal({ isOpen, onClose }: GuestCodeModalProps)
                                         required
                                     />
                                 </label>
-                                <label className="space-y-1.5 text-sm">
+                                <div className="space-y-1.5 text-sm">
                                     <span className="text-muted-foreground">Quyền hạn</span>
-                                    <select
-                                        value={role}
-                                        onChange={(event) => setRole(event.target.value)}
-                                        className="h-8 w-full rounded-lg border border-input bg-background px-2.5 text-sm outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
-                                    >
-                                        <option value="view">Chỉ xem</option>
-                                        <option value="edit">Chỉnh sửa</option>
-                                    </select>
-                                </label>
+                                    <Select value={role} onValueChange={(value) => setRole(value ?? 'view')}>
+                                        <SelectTrigger aria-label="Quyền hạn" className="w-full"><SelectValue /></SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="view">Chỉ xem</SelectItem>
+                                            <SelectItem value="edit">Chỉnh sửa</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
                                 <label className="space-y-1.5 text-sm">
                                     <span className="text-muted-foreground">Thời hạn (ngày)</span>
                                     <Input

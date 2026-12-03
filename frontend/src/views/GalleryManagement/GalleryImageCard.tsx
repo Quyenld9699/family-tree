@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { Check, Image as ImageIcon, Link2 } from 'lucide-react';
 import type { AdminGalleryAsset } from 'src/types/adminGallery';
 import { cloudinaryImageUrl } from 'src/utils/cloudinaryImageUrl';
+import { Checkbox } from 'src/components/ui/checkbox';
 
 type Props = {
     asset: AdminGalleryAsset;
@@ -27,12 +28,10 @@ export default function GalleryImageCard({ asset, selected, viewMode, onToggleSe
     if (viewMode === 'list') {
         return (
             <div className="grid grid-cols-[auto_4.5rem_minmax(8rem,1.5fr)_minmax(5rem,.7fr)_minmax(5rem,.6fr)_minmax(6rem,.8fr)] items-center gap-3 rounded-xl bg-card px-3 py-2 shadow-sm sm:gap-4 sm:px-4">
-                <input
-                    type="checkbox"
+                <Checkbox
                     aria-label={'Chọn ' + asset.publicId}
                     checked={selected}
-                    onChange={() => onToggleSelect(asset.publicId)}
-                    className="size-4 cursor-pointer accent-primary"
+                    onCheckedChange={() => onToggleSelect(asset.publicId)}
                 />
                 <button type="button" onClick={() => onOpen(asset)} className="relative h-12 w-[4.5rem] cursor-pointer overflow-hidden rounded-md bg-muted">
                     {asset.available && <Image src={thumbnail} alt="" fill unoptimized sizes="72px" className="object-cover" />}
@@ -66,13 +65,12 @@ export default function GalleryImageCard({ asset, selected, viewMode, onToggleSe
                         <ImageIcon className="size-8" aria-hidden="true" />
                     </div>
                 )}
-                <input
-                    type="checkbox"
+                <Checkbox
                     aria-label={'Chọn ' + asset.publicId}
                     checked={selected}
-                    onChange={() => onToggleSelect(asset.publicId)}
+                    onCheckedChange={() => onToggleSelect(asset.publicId)}
                     onClick={(event) => event.stopPropagation()}
-                    className="absolute top-3 left-3 size-4 cursor-pointer accent-primary"
+                    className="absolute top-3 left-3"
                 />
                 {selected && (
                     <span className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full bg-primary text-primary-foreground">

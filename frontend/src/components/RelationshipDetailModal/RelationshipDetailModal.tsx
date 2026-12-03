@@ -12,6 +12,7 @@ import { useAuth } from '../../context/AuthContext';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { Pencil } from 'lucide-react';
+import { Input } from 'src/components/ui/input';
 
 interface RelationshipDetailModalProps {
     isOpen: boolean;
@@ -149,32 +150,32 @@ export default function RelationshipDetailModal({ isOpen, onClose, spouse }: Rel
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
                                     <label className="clay-label">Ngày cưới</label>
-                                    <DateInput value={formData.marriageDate} onChange={(value) => setFormData({ ...formData, marriageDate: value })} className="clay-input" />
+                                    <DateInput value={formData.marriageDate} onChange={(value) => setFormData({ ...formData, marriageDate: value })} className="w-full" />
                                 </div>
                                 <div>
                                     <label className="clay-label">Ngày ly hôn</label>
-                                    <DateInput value={formData.divorceDate} onChange={(value) => setFormData({ ...formData, divorceDate: value })} className="clay-input" />
+                                    <DateInput value={formData.divorceDate} onChange={(value) => setFormData({ ...formData, divorceDate: value })} className="w-full" />
                                 </div>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3" style={{ borderTop: '1px solid #e5e5e5' }}>
                                 <div>
                                     <label className="clay-label">Thứ tự vợ của {husbandName}</label>
-                                    <input
+                                    <Input
                                         type="number"
                                         min="1"
                                         value={formData.wifeOrder}
                                         onChange={(e) => setFormData({ ...formData, wifeOrder: parseInt(e.target.value) || 1 })}
-                                        className="clay-input"
+                                        className="w-full"
                                     />
                                 </div>
                                 <div>
                                     <label className="clay-label">Thứ tự chồng của {wifeName}</label>
-                                    <input
+                                    <Input
                                         type="number"
                                         min="1"
                                         value={formData.husbandOrder}
                                         onChange={(e) => setFormData({ ...formData, husbandOrder: parseInt(e.target.value) || 1 })}
-                                        className="clay-input"
+                                        className="w-full"
                                     />
                                 </div>
                             </div>
