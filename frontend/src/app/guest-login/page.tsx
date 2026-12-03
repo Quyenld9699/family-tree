@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import Link from 'next/link';
 import { Button } from 'src/components/ui/button';
+import { ArrowLeft } from 'lucide-react';
 
 export default function GuestLoginPage() {
     const [code, setCode] = useState('');
@@ -28,9 +29,7 @@ export default function GuestLoginPage() {
     return (
         <div className="min-h-screen flex flex-col items-center justify-center relative" style={{ backgroundColor: 'var(--popover)' }}>
             <Link href="/" className="absolute top-4 left-4 flex items-center gap-1.5 text-[13px] font-medium" style={{ color: 'var(--muted-foreground)' }}>
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
+                <ArrowLeft className="size-4" aria-hidden="true" />
                 Quay lại trang chủ
             </Link>
 

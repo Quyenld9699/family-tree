@@ -8,6 +8,7 @@ import eventService, { FamilyEvent, CreateEventInput } from 'src/services/eventS
 import { useAuth } from 'src/context/AuthContext';
 import ConfirmDialog from 'src/components/ConfirmDialog/ConfirmDialog';
 import { Button } from 'src/components/ui/button';
+import { CakeSlice, Flame, RefreshCw, Sparkles, Trash2 } from 'lucide-react';
 
 interface PendingConfirm {
     title: string;
@@ -29,26 +30,9 @@ interface KindStyle {
     icon: React.ReactNode;
 }
 
-const FlameIcon = (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="currentColor" strokeWidth={1.8}>
-        <path d="M12 3c.5 3-2.5 4-2.5 7a2.5 2.5 0 0 0 5 0c0-.8-.3-1.4-.6-2 1.6.8 2.6 2.5 2.6 4.5a4.5 4.5 0 1 1-9 0C7 9 12 8 12 3Z" strokeLinejoin="round" />
-    </svg>
-);
-
-const CakeIcon = (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="currentColor" strokeWidth={1.8}>
-        <path d="M12 4v3M8 5.5v1.5M16 5.5V7" strokeLinecap="round" />
-        <path d="M5 11.5c1.2 0 1.2 1.2 2.3 1.2S8.5 11.5 9.7 11.5s1.2 1.2 2.3 1.2 1.2-1.2 2.3-1.2 1.2 1.2 2.3 1.2 1.2-1.2 2.4-1.2" strokeLinecap="round" />
-        <path d="M5 11.5V10a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1.5m0 0V19a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-7.5" strokeLinejoin="round" />
-    </svg>
-);
-
-const SparkIcon = (
-    <svg viewBox="0 0 24 24" fill="none" className="w-5 h-5" stroke="currentColor" strokeWidth={1.8}>
-        <path d="M12 4l1.6 4.4L18 10l-4.4 1.6L12 16l-1.6-4.4L6 10l4.4-1.6L12 4Z" strokeLinejoin="round" />
-        <path d="M18 15l.7 1.8L20.5 17l-1.8.7L18 19.5l-.7-1.8L15.5 17l1.8-.3L18 15Z" strokeLinejoin="round" />
-    </svg>
-);
+const FlameIcon = <Flame className="size-5" aria-hidden="true" />;
+const CakeIcon = <CakeSlice className="size-5" aria-hidden="true" />;
+const SparkIcon = <Sparkles className="size-5" aria-hidden="true" />;
 
 const KIND_STYLES: Record<EventKind, KindStyle> = {
     death: { label: 'Giỗ', bg: 'rgba(232,185,74,0.16)', text: '#946d12', icon: FlameIcon },
@@ -194,10 +178,7 @@ export default function EventsView() {
                             disabled={syncing}
                             className="w-full sm:w-auto"
                         >
-                            <svg viewBox="0 0 24 24" fill="none" className={`w-4 h-4 ${syncing ? 'animate-spin' : ''}`} stroke="currentColor" strokeWidth={2}>
-                                <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 12a8 8 0 0 1-13.7 5.7L4 16" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M20 4v4h-4M4 20v-4h4" strokeLinecap="round" strokeLinejoin="round" />
-                            </svg>
+                            <RefreshCw className={`size-4 ${syncing ? 'animate-spin' : ''}`} aria-hidden="true" />
                             {syncing ? 'Đang tính...' : 'Tính lại giỗ & sinh nhật'}
                         </Button>
                     )}
@@ -356,10 +337,7 @@ function EventCard({
                                 size="icon-lg"
                                 className={canEdit ? 'text-primary' : 'text-muted-foreground'}
                             >
-                                <svg viewBox="0 0 24 24" fill="none" className={`h-4 w-4 ${busy ? 'animate-spin' : ''}`} stroke="currentColor" strokeWidth={1.8}>
-                                    <path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 12a8 8 0 0 1-13.7 5.7L4 16" strokeLinecap="round" strokeLinejoin="round" />
-                                    <path d="M20 4v4h-4M4 20v-4h4" strokeLinecap="round" strokeLinejoin="round" />
-                                </svg>
+                                <RefreshCw className={`size-4 ${busy ? 'animate-spin' : ''}`} aria-hidden="true" />
                             </Button>
                         )}
                         <Button
@@ -384,10 +362,7 @@ function EventCard({
                             size="icon-lg"
                             className={canEdit ? '' : 'text-muted-foreground'}
                         >
-                            <svg viewBox="0 0 24 24" fill="none" className="h-4 w-4" stroke="currentColor" strokeWidth={1.8}>
-                                <path d="M4 7h16M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2m2 0v12a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V7" strokeLinecap="round" strokeLinejoin="round" />
-                                <path d="M10 11v6M14 11v6" strokeLinecap="round" />
-                            </svg>
+                            <Trash2 className="size-4" aria-hidden="true" />
                         </Button>
                 </div>
             </div>

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import Modal from '../Modal/Modal';
 import DateInput from '../DateInput/DateInput';
 import Gallery from '../Gallery/Gallery';
@@ -14,9 +14,11 @@ import { Avatar_Male, Avatar_Female } from 'src/constants/imagePaths';
 import { toVietnameseLunarDate } from 'src/utils/lunarDateUtils';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { useAuth } from '../../context/AuthContext';
-import { useQuery, useQueries, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
 import { Button } from 'src/components/ui/button';
+import { Camera, CirclePlus, ContactRound, Pencil, Trash2, X } from 'lucide-react';
+import DeceasedHalo from 'src/components/DeceasedHalo/DeceasedHalo';
 
 interface PersonDetailModalProps {
     isOpen: boolean;
@@ -36,62 +38,63 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
     const avatarInputRef = useRef<HTMLInputElement>(null);
     const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
-    // Queries
-    const { data: spouses = [], isLoading: loadingSpouses } = useQuery({
-        queryKey: ['spouses', person?._id],
-        queryFn: () => spouseService.getSpousesByPersonId(person!._id!),
-        enabled: !!isOpen && !!person?._id,
+    // Reuse the complete family datasets already fetched by the workspace pages.
+    // This avoids one request per spouse/parent/child when opening a profile.
+    const { data: allPersons = [], isLoading: loadingPersons } = useQuery({
+        queryKey: ['persons'],
+        queryFn: personService.getAllPersons,
+        enabled: isOpen && !!person?._id,
+        staleTime: 5 * 60 * 1000,
+    });
+    const { data: allSpouses = [], isLoading: loadingAllSpouses } = useQuery({
+        queryKey: ['spouses'],
+        queryFn: spouseService.getAllSpouses,
+        enabled: isOpen && !!person?._id,
+        staleTime: 5 * 60 * 1000,
+    });
+    const { data: allParentChilds = [], isLoading: loadingAllParentChilds } = useQuery({
+        queryKey: ['parentChilds'],
+        queryFn: parentChildService.getAllParentChildRelationships,
+        enabled: isOpen && !!person?._id,
         staleTime: 5 * 60 * 1000,
     });
 
-    const { data: parents = [], isLoading: loadingParents } = useQuery({
-        queryKey: ['parents', person?._id],
-        queryFn: () => parentChildService.getParentsByChildId(person!._id!),
-        enabled: !!isOpen && !!person?._id,
-        staleTime: 5 * 60 * 1000,
-    });
-
-    // Children queries
-    const childrenQueries = useQueries({
-        queries: spouses.map((spouse) => ({
-            queryKey: ['children', spouse._id],
-            queryFn: () => parentChildService.getChildrenByParentId(spouse._id!),
-            enabled: !!isOpen && !!spouse._id,
-            staleTime: 5 * 60 * 1000,
-        })),
-    });
-
-    const children: { [spouseId: string]: ParentChildWithDetails[] } = {};
-    spouses.forEach((spouse, index) => {
-        if (spouse._id && childrenQueries[index].data) {
-            children[spouse._id] = childrenQueries[index].data;
+    const personById = useMemo(() => new Map<string, Person>(allPersons.flatMap((item) => (item._id ? [[item._id, item] as const] : []))), [allPersons]);
+    const spouseById = useMemo(() => new Map<string, SpouseWithDetails>(allSpouses.flatMap((item) => (item._id ? [[item._id, item] as const] : []))), [allSpouses]);
+    const resolveSpouse = useCallback((spouse: SpouseWithDetails): SpouseWithDetails => ({
+        ...spouse,
+        husband: typeof spouse.husband === 'string' ? personById.get(spouse.husband) ?? spouse.husband : spouse.husband,
+        wife: typeof spouse.wife === 'string' ? personById.get(spouse.wife) ?? spouse.wife : spouse.wife,
+    }), [personById]);
+    const spouses = useMemo(
+        () => allSpouses.filter((spouse) => [spouse.husband, spouse.wife].some((member) => (typeof member === 'string' ? member : member?._id) === person?._id)).map(resolveSpouse),
+        [allSpouses, person?._id, resolveSpouse],
+    );
+    const parents = useMemo(
+        () => allParentChilds
+            .filter((relation) => (typeof relation.child === 'string' ? relation.child : relation.child?._id) === person?._id)
+            .map((relation) => {
+                const parentSpouse = typeof relation.parent === 'string' ? spouseById.get(relation.parent) : relation.parent;
+                return { ...relation, parent: parentSpouse ? resolveSpouse(parentSpouse) : relation.parent };
+            }),
+        [allParentChilds, person?._id, resolveSpouse, spouseById],
+    );
+    const children = useMemo(() => {
+        const bySpouse: Record<string, ParentChildWithDetails[]> = {};
+        const spouseIds = new Set(spouses.flatMap((spouse) => (spouse._id ? [spouse._id] : [])));
+        for (const relation of allParentChilds) {
+            const spouseId = typeof relation.parent === 'string' ? relation.parent : relation.parent?._id;
+            if (!spouseId || !spouseIds.has(spouseId)) continue;
+            bySpouse[spouseId] ??= [];
+            bySpouse[spouseId].push({
+                ...relation,
+                child: typeof relation.child === 'string' ? personById.get(relation.child) ?? relation.child : relation.child,
+            });
         }
-    });
-
-    // Spouse Persons Queries (for when husband/wife are strings)
-    const spouseIdsToFetch = spouses.reduce((acc, spouse) => {
-        const husbandId = typeof spouse.husband === 'string' ? spouse.husband : spouse.husband?._id;
-        const wifeId = typeof spouse.wife === 'string' ? spouse.wife : spouse.wife?._id;
-
-        if (typeof spouse.husband === 'string' && husbandId && !acc.includes(husbandId)) acc.push(husbandId);
-        if (typeof spouse.wife === 'string' && wifeId && !acc.includes(wifeId)) acc.push(wifeId);
-        return acc;
-    }, [] as string[]);
-
-    const spousePersonQueries = useQueries({
-        queries: spouseIdsToFetch.map((id) => ({
-            queryKey: ['person', id],
-            queryFn: () => personService.getPersonById(id),
-            staleTime: 5 * 60 * 1000,
-        })),
-    });
-
-    const spousePersons: { [personId: string]: Person } = {};
-    spouseIdsToFetch.forEach((id, index) => {
-        if (spousePersonQueries[index].data) {
-            spousePersons[id] = spousePersonQueries[index].data;
-        }
-    });
+        return bySpouse;
+    }, [allParentChilds, personById, spouses]);
+    const loadingSpouses = loadingAllSpouses || loadingPersons;
+    const loadingParents = loadingAllParentChilds || loadingAllSpouses || loadingPersons;
 
     // Mutations
     const updatePersonMutation = useMutation({
@@ -127,7 +130,8 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
     const deleteSpouseMutation = useMutation({
         mutationFn: (id: string) => spouseService.deleteSpouse(id),
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['spouses', person?._id] });
+            queryClient.invalidateQueries({ queryKey: ['spouses'] });
+            queryClient.invalidateQueries({ queryKey: ['parentChilds'] });
             toast.success('Xóa quan hệ vợ chồng thành công!');
             if (onUpdate) onUpdate();
         },
@@ -140,7 +144,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
     const deleteChildMutation = useMutation({
         mutationFn: (id: string) => parentChildService.deleteParentChild(id),
         onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ['children'] });
+            queryClient.invalidateQueries({ queryKey: ['parentChilds'] });
             toast.success('Xóa quan hệ con cái thành công!');
             if (onUpdate) onUpdate();
         },
@@ -153,7 +157,6 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
     const loading =
         loadingSpouses ||
         loadingParents ||
-        childrenQueries.some((q) => q.isLoading) ||
         updatePersonMutation.isPending ||
         deletePersonMutation.isPending ||
         deleteSpouseMutation.isPending ||
@@ -201,8 +204,8 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
             }
         }
 
-        // If not populated, look up in spousePersons map
-        const spousePerson = spousePersons[spouseId];
+        // If not populated, look up the spouse in the shared people dataset.
+        const spousePerson = personById.get(spouseId);
         return spousePerson?.name || 'Unknown';
     };
 
@@ -304,14 +307,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                         {!isEditing && (isAdmin || isEditor) && (
                             <div className="flex gap-2">
                                 <Button onClick={handleEdit} variant="outline" size="sm">
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
-                                        />
-                                    </svg>
+                                    <Pencil className="size-3.5" aria-hidden="true" />
                                     Sửa
                                 </Button>
                                 <Button
@@ -320,14 +316,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     variant="destructive"
                                     size="sm"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
-                                        />
-                                    </svg>
+                                    <Trash2 className="size-4" aria-hidden="true" />
                                     Xóa
                                 </Button>
                             </div>
@@ -353,28 +342,12 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                 {/* Halo if dead */}
                                 {person.isDead && (
                                     <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 z-10">
-                                        <svg width="60" height="30" viewBox="0 0 40 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <ellipse cx="20" cy="10" rx="18" ry="6" stroke="#e8b94a" strokeWidth="2" fill="none" />
-                                        </svg>
+                                        <DeceasedHalo size="avatar" />
                                     </div>
                                 )}
                                 {/* Upload overlay */}
                                 <div className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-full bg-black/0 transition-all group-hover:bg-black/20">
-                                    <svg
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        className="h-10 w-10 text-white opacity-0 group-hover:opacity-100 transition-opacity"
-                                        fill="none"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                    >
-                                        <path
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                            strokeWidth={2}
-                                            d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"
-                                        />
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                                    </svg>
+                                    <Camera className="size-10 text-white opacity-0 transition-opacity group-hover:opacity-100" aria-hidden="true" />
                                 </div>
                                 {uploadingAvatar && (
                                     <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50">
@@ -469,34 +442,15 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]" style={{ color: '#6a6a6a' }}>
                                             <span className="mr-3 flex items-center">
                                                 {person.gender === Gender.MALE ? (
-                                                    <svg className="w-4 h-4 mr-1 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
-                                                        <path
-                                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z"
-                                                            clipRule="evenodd"
-                                                            fillRule="evenodd"
-                                                        ></path>
-                                                    </svg>
+                                                    <CirclePlus className="mr-1 size-4 text-blue-500" aria-hidden="true" />
                                                 ) : (
-                                                    <svg className="w-4 h-4 mr-1 text-pink-500" fill="currentColor" viewBox="0 0 20 20">
-                                                        <path
-                                                            d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z"
-                                                            clipRule="evenodd"
-                                                            fillRule="evenodd"
-                                                        ></path>
-                                                    </svg>
+                                                    <CirclePlus className="mr-1 size-4 text-pink-500" aria-hidden="true" />
                                                 )}
                                                 {getGenderText(person.gender)}
                                             </span>
                                             {person.cccd && (
                                                 <span className="flex items-center">
-                                                    <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path
-                                                            strokeLinecap="round"
-                                                            strokeLinejoin="round"
-                                                            strokeWidth="2"
-                                                            d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2"
-                                                        />
-                                                    </svg>
+                                                    <ContactRound className="mr-1 size-4" aria-hidden="true" />
                                                     {person.cccd}
                                                 </span>
                                             )}
@@ -626,7 +580,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                         </p>
                     ) : (
                         <div className="space-y-3">
-                            {spouses.map((spouse, index) => (
+                            {spouses.map((spouse) => (
                                 <div key={spouse._id} className="border-t border-border pt-3 first:border-0 first:pt-0">
                                     <div className="flex justify-between items-start mb-2">
                                         <div>
@@ -656,15 +610,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                         )}
                                     </div>
 
-                                    {childrenQueries[index]?.isLoading ? (
-                                        <div className="flex items-center gap-1.5 mt-2 text-[11px]" style={{ color: '#6a6a6a' }}>
-                                            <div className="animate-spin rounded-full h-3 w-3 border-2 border-t-transparent" style={{ borderColor: '#6a6a6a', borderTopColor: 'transparent' }} />
-                                            Đang tải con cái...
-                                        </div>
-                                    ) : (
-                                        spouse._id &&
-                                        children[spouse._id] &&
-                                        children[spouse._id].length > 0 && (
+                                    {spouse._id && children[spouse._id]?.length > 0 && (
                                             <div className="mt-2 border-t border-border pt-2">
                                                 <p className="text-[10px] font-semibold uppercase tracking-wider mb-1.5" style={{ color: '#6a6a6a' }}>
                                                     Con cái
@@ -695,16 +641,13 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                                                     title="Xóa"
                                                                     aria-label={`Xóa quan hệ con ${typeof child.child !== 'string' ? child.child?.name ?? '' : ''}`}
                                                                 >
-                                                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                                                    </svg>
+                                                                    <X className="size-3.5" aria-hidden="true" />
                                                                 </Button>
                                                             )}
                                                         </div>
                                                     ))}
                                                 </div>
                                             </div>
-                                        )
                                     )}
                                 </div>
                             ))}

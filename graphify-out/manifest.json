@@ -514,9 +514,9 @@
     "semantic_hash": ""
   },
   "frontend/src/app/guest-login/page.tsx": {
-    "mtime": 1796233124.3186333,
-    "seen": 1796261310.202125,
-    "ast_hash": "7715c7470191dc0b63eabba2162d4f95",
+    "mtime": 1796269218.4892194,
+    "seen": 1796269346.3111272,
+    "ast_hash": "2f703b53b4c479b8e01e3bfc89c1bb3e",
     "semantic_hash": ""
   },
   "frontend/src/app/layout.tsx": {
@@ -526,9 +526,9 @@
     "semantic_hash": ""
   },
   "frontend/src/app/login/page.tsx": {
-    "mtime": 1796233124.3186333,
-    "seen": 1796261310.202125,
-    "ast_hash": "a8a5c6a9ed749d8995088615051507d7",
+    "mtime": 1796269218.488207,
+    "seen": 1796269346.3111272,
+    "ast_hash": "975238ceca4b5dd6a2403f00dbb222df",
     "semantic_hash": ""
   },
   "frontend/src/app/page.tsx": {
@@ -544,9 +544,9 @@
     "semantic_hash": "17256b61ab22128ddab4d37cd4cc0f80"
   },
   "frontend/src/components/AddChildModal/AddChildModal.tsx": {
-    "mtime": 1796232931.6475563,
-    "seen": 1796261310.202125,
-    "ast_hash": "8c764a7754ebe52bc12ac7719075d568",
+    "mtime": 1796269294.8869321,
+    "seen": 1796269346.3111272,
+    "ast_hash": "0dffe7ea7f5820f7a25484b639e57796",
     "semantic_hash": ""
   },
   "frontend/src/components/AddPersonButton/AddPersonButton.tsx": {
@@ -562,33 +562,33 @@
     "semantic_hash": ""
   },
   "frontend/src/components/AddSpouseModal/AddSpouseModal.tsx": {
-    "mtime": 1796232931.6475563,
-    "seen": 1796261310.202125,
-    "ast_hash": "e83cc9b9461f75b18367fd632633a140",
+    "mtime": 1796269294.8869321,
+    "seen": 1796269346.3111272,
+    "ast_hash": "44076fa016840d1836f6aa7b3673bc9e",
     "semantic_hash": ""
   },
   "frontend/src/components/ConfirmDialog/ConfirmDialog.tsx": {
-    "mtime": 1796232979.881974,
-    "seen": 1796261310.202125,
-    "ast_hash": "fe10798fbe72780666320f7ddf4e3610",
+    "mtime": 1796269294.8858087,
+    "seen": 1796269346.3111272,
+    "ast_hash": "aa9ad589b8328725425fe8446b13287b",
     "semantic_hash": ""
   },
   "frontend/src/components/FamilyTree/FamilyTreeFlow.tsx": {
-    "mtime": 1796234124.0975425,
-    "seen": 1796261310.202125,
-    "ast_hash": "429d89cfdff9158c336711da37bc04d2",
+    "mtime": 1796268611.863634,
+    "seen": 1796268619.2856166,
+    "ast_hash": "7f35e821b35da5078e60fbc9974c62a0",
     "semantic_hash": ""
   },
   "frontend/src/components/Gallery/Gallery.tsx": {
-    "mtime": 1796233862.8022468,
-    "seen": 1796261310.202125,
-    "ast_hash": "8ee0f1ff6e4453217dc5f7bee941899e",
+    "mtime": 1796269322.874105,
+    "seen": 1796269346.3111272,
+    "ast_hash": "a45add64e1a5d868832acb5257d443bf",
     "semantic_hash": ""
   },
   "frontend/src/components/GioBellIcon/GioBellIcon.tsx": {
-    "mtime": 1796233034.291638,
-    "seen": 1796261310.202125,
-    "ast_hash": "1036910b2585500f9d3a842c3a7c3111",
+    "mtime": 1796269258.8611655,
+    "seen": 1796269346.3111272,
+    "ast_hash": "92212f613b4a7366945d95b37e530230",
     "semantic_hash": ""
   },
   "frontend/src/components/GuestCodeModal/GuestCodeModal.tsx": {
@@ -616,9 +616,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/PersonDetailModal/PersonDetailModal.tsx": {
-    "mtime": 1796233862.8012104,
-    "seen": 1796261310.202125,
-    "ast_hash": "d5fd6f969c0763482e4e6fecb1e706d4",
+    "mtime": 1796268931.1591249,
+    "seen": 1796268972.262747,
+    "ast_hash": "9f98c1ee5a0eb8d5a4cca3c5d6246c15",
     "semantic_hash": ""
   },
   "frontend/src/components/PersonForm/PersonForm.tsx": {
@@ -628,15 +628,15 @@
     "semantic_hash": ""
   },
   "frontend/src/components/PersonListView/PersonListView.tsx": {
-    "mtime": 1796233199.5317998,
-    "seen": 1796261310.202125,
-    "ast_hash": "62b1ecc3380e51eb652daad64f97dc71",
+    "mtime": 1796269322.8751059,
+    "seen": 1796269346.3111272,
+    "ast_hash": "ab492758c425cc4a8d6a6a0e761a497d",
     "semantic_hash": ""
   },
   "frontend/src/components/PersonNode/PersonNode.tsx": {
-    "mtime": 1796232323.49417,
-    "seen": 1796261310.202125,
-    "ast_hash": "128e53e2a59a3ec69af76c3a97cde22c",
+    "mtime": 1796268931.1591249,
+    "seen": 1796268972.262747,
+    "ast_hash": "a5532271c0421b881d8e433f46a11ad7",
     "semantic_hash": ""
   },
   "frontend/src/components/Providers.tsx": {
@@ -646,9 +646,9 @@
     "semantic_hash": "33f84ed6115b5be7a4075eb2c05000ae"
   },
   "frontend/src/components/RelationshipDetailModal/RelationshipDetailModal.tsx": {
-    "mtime": 1796233241.3649828,
-    "seen": 1796261310.202125,
-    "ast_hash": "b8e855dcf39e7545fa9802b4b856d530",
+    "mtime": 1796269294.8858087,
+    "seen": 1796269346.3111272,
+    "ast_hash": "a9c892f6abc2df30419b7c9b755e3500",
     "semantic_hash": ""
   },
   "frontend/src/components/RelationshipNode/RelationshipNode.tsx": {
@@ -658,9 +658,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/SearchBar/SearchBar.tsx": {
-    "mtime": 1796233103.0244918,
-    "seen": 1796261310.202125,
-    "ast_hash": "a671aebc2270721bdf39a7667dfaae45",
+    "mtime": 1796269294.8880725,
+    "seen": 1796269346.3111272,
+    "ast_hash": "acb7eabefb42557f1f72ec815c55ccd4",
     "semantic_hash": ""
   },
   "frontend/src/components/SpouseForm/SpouseForm.tsx": {
@@ -670,9 +670,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/UserMenu/UserMenu.tsx": {
-    "mtime": 1796233034.2887857,
-    "seen": 1796261310.202125,
-    "ast_hash": "6ae6b33cebd7144f581a5aac9f279391",
+    "mtime": 1796269218.490035,
+    "seen": 1796269346.3111272,
+    "ast_hash": "88394d758fa740aee813dc246461d88a",
     "semantic_hash": ""
   },
   "frontend/src/constants/imagePaths.ts": {
@@ -817,15 +817,15 @@
     "semantic_hash": "9db20abc9e78c28a29739f73741589da"
   },
   "frontend/src/views/Events/EventsView.tsx": {
-    "mtime": 1796234672.9134004,
-    "seen": 1796261310.202125,
-    "ast_hash": "49cebe070892f5f47d8e80cea490ac39",
+    "mtime": 1796269258.8601656,
+    "seen": 1796269346.3111272,
+    "ast_hash": "3527556402924a2783274648cadd2543",
     "semantic_hash": ""
   },
   "frontend/src/views/Persons/PersonsView.tsx": {
-    "mtime": 1796231263.8251295,
-    "seen": 1796261310.202125,
-    "ast_hash": "3f1fb4beda2844254327f6cfcee9b786",
+    "mtime": 1796268428.7404585,
+    "seen": 1796268558.4642491,
+    "ast_hash": "a68c2706af1a083797bcfd265488b4f6",
     "semantic_hash": ""
   },
   "frontend/src/views/Persons/components/Pagination.tsx": {
@@ -835,9 +835,9 @@
     "semantic_hash": ""
   },
   "frontend/src/views/Persons/components/PersonList.tsx": {
-    "mtime": 1796233103.0244918,
-    "seen": 1796261310.202125,
-    "ast_hash": "136cd452d00433c887f6320552fc5968",
+    "mtime": 1796269218.4912481,
+    "seen": 1796269346.3111272,
+    "ast_hash": "b03ee64b3fc30cf5d2aa8df49514bd31",
     "semantic_hash": ""
   },
   "frontend/src/views/Persons/components/Toolbar.tsx": {
@@ -865,21 +865,21 @@
     "semantic_hash": ""
   },
   "frontend/src/views/Root/components/FloatingControls.tsx": {
-    "mtime": 1796233034.2903976,
-    "seen": 1796261310.202125,
-    "ast_hash": "a0cad48de9535da6377138a4a289c8ad",
+    "mtime": 1796269218.4912481,
+    "seen": 1796269346.3111272,
+    "ast_hash": "9709e71394aeb2d4f9ed3931a1b16d80",
     "semantic_hash": ""
   },
   "frontend/src/views/Root/components/RootModals.tsx": {
-    "mtime": 1796228805.392328,
-    "seen": 1796261310.202125,
-    "ast_hash": "3106c633a8df291614fcea3736ba6624",
+    "mtime": 1796268428.7394562,
+    "seen": 1796268558.4642491,
+    "ast_hash": "545c5c14ab63bef3c26aa15d96799317",
     "semantic_hash": ""
   },
   "frontend/src/views/Root/components/TopBar.tsx": {
-    "mtime": 1796233034.2887857,
-    "seen": 1796261310.202125,
-    "ast_hash": "bb684703fcc2602ee836c4098f0a5c1f",
+    "mtime": 1796269218.490035,
+    "seen": 1796269346.3111272,
+    "ast_hash": "eb87e5a83d94ef96842a3e8895f28592",
     "semantic_hash": ""
   },
   "frontend/src/views/Root/hooks/useRootModals.ts": {
@@ -1112,9 +1112,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/WorkspaceShell/WorkspaceShell.tsx": {
-    "mtime": 1796265884.8668022,
-    "seen": 1796266145.3054547,
-    "ast_hash": "37d0503cc880a886b17ccab386f61e00",
+    "mtime": 1796268428.73845,
+    "seen": 1796268558.4642491,
+    "ast_hash": "4c59b972463e30f711b8ef4b092e1e16",
     "semantic_hash": ""
   },
   "frontend/src/components/ui/button.tsx": {
@@ -1289,6 +1289,12 @@
     "mtime": 1796266256.2365265,
     "seen": 1796266261.026645,
     "ast_hash": "470f07057a91c624004b5d933c319e10",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/DeceasedHalo/DeceasedHalo.tsx": {
+    "mtime": 1796268909.8704448,
+    "seen": 1796268972.262747,
+    "ast_hash": "b0310ec8d8a2561c8579076528d61853",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {

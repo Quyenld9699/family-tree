@@ -1,15 +1,17 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { Person } from 'src/services/personService';
 import { useAuth } from 'src/context/AuthContext';
 import { useFamilyData } from 'src/hooks/useFamilyData';
 import LoadingOverlay from 'src/components/LoadingOverlay/LoadingOverlay';
-import PersonDetailModal from 'src/components/PersonDetailModal/PersonDetailModal';
-import AddSpouseModal from 'src/components/AddSpouseModal/AddSpouseModal';
-import AddChildModal from 'src/components/AddChildModal/AddChildModal';
-import AddPersonModal from 'src/components/AddPersonModal/AddPersonModal';
+
+const PersonDetailModal = dynamic(() => import('src/components/PersonDetailModal/PersonDetailModal'));
+const AddSpouseModal = dynamic(() => import('src/components/AddSpouseModal/AddSpouseModal'));
+const AddChildModal = dynamic(() => import('src/components/AddChildModal/AddChildModal'));
+const AddPersonModal = dynamic(() => import('src/components/AddPersonModal/AddPersonModal'));
 
 import { toast } from 'react-toastify';
 import eventService from 'src/services/eventService';
@@ -243,17 +245,17 @@ export default function PersonsView() {
             </main>
 
             {/* Modals */}
-            <PersonDetailModal
+            {personDetailModalOpen && <PersonDetailModal
                 isOpen={personDetailModalOpen}
                 onClose={handleClosePersonDetailModal}
                 person={selectedPerson}
                 onAddSpouse={handleAddSpouseFromPerson}
                 onAddChild={handleAddChildFromSpouse}
                 onUpdate={refetchAll}
-            />
-            <AddSpouseModal isOpen={addSpouseModalOpen} onClose={handleCloseAddSpouseModal} onSuccess={handleSpouseModalSuccess} person={selectedPerson} />
-            <AddChildModal isOpen={addChildModalOpen} onClose={handleCloseAddChildModal} onSuccess={handleChildModalSuccess} spouseId={selectedSpouseIdForChild} />
-            <AddPersonModal isOpen={addPersonModalOpen} onClose={handleCloseAddPersonModal} onSuccess={handlePersonModalSuccess} />
+            />}
+            {addSpouseModalOpen && <AddSpouseModal isOpen onClose={handleCloseAddSpouseModal} onSuccess={handleSpouseModalSuccess} person={selectedPerson} />}
+            {addChildModalOpen && <AddChildModal isOpen onClose={handleCloseAddChildModal} onSuccess={handleChildModalSuccess} spouseId={selectedSpouseIdForChild} />}
+            {addPersonModalOpen && <AddPersonModal isOpen onClose={handleCloseAddPersonModal} onSuccess={handlePersonModalSuccess} />}
         </div>
     );
 }

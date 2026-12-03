@@ -1,13 +1,13 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 import { useCallback, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { CalendarDays, Images, KeyRound, LogIn, TreeDeciduous, UsersRound } from 'lucide-react';
 import { useAuth } from 'src/context/AuthContext';
 import UserMenu from 'src/components/UserMenu/UserMenu';
 import GioBellIcon from 'src/components/GioBellIcon/GioBellIcon';
-import GuestCodeModal from 'src/components/GuestCodeModal/GuestCodeModal';
 import { useEventNotifications } from 'src/hooks/useEvents';
 import {
     Sidebar,
@@ -26,6 +26,8 @@ import {
 } from 'src/components/ui/sidebar';
 import { TooltipProvider } from 'src/components/ui/tooltip';
 import { WorkspaceHeaderContext, WorkspaceHeaderSlots } from './WorkspaceHeaderContext';
+
+const GuestCodeModal = dynamic(() => import('src/components/GuestCodeModal/GuestCodeModal'));
 
 const navigation = [
     { href: '/', label: 'Cây gia phả', icon: TreeDeciduous },
@@ -152,7 +154,7 @@ export default function WorkspaceShell({ children }: { children: React.ReactNode
                     <div className="min-h-0 min-w-0 flex-1 overflow-auto">{children}</div>
                 </SidebarInset>
             </SidebarProvider>
-            <GuestCodeModal isOpen={guestCodeModalOpen} onClose={() => setGuestCodeModalOpen(false)} />
+            {guestCodeModalOpen && <GuestCodeModal isOpen onClose={() => setGuestCodeModalOpen(false)} />}
         </TooltipProvider>
       </WorkspaceHeaderContext.Provider>
     );

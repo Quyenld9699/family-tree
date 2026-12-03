@@ -3,12 +3,14 @@
 import { Handle, Node, NodeProps, Position } from '@xyflow/react';
 import Image from 'next/image';
 import React, { memo } from 'react';
-import { Gender, PersonNodeHeight, PersonNodeWidth } from 'src/constants';
+import { PersonNodeHeight, PersonNodeWidth } from 'src/constants';
 import { Avatar_Female, Avatar_Male } from 'src/constants/imagePaths';
 import { PersonInfo } from 'src/schema/PersonInfo';
 import { isMale } from 'src/utils/genderUtils';
 import { toVietnameseLunarDateShort } from 'src/utils/lunarDateUtils';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
+import { cloudinaryImageUrl } from 'src/utils/cloudinaryImageUrl';
+import DeceasedHalo from 'src/components/DeceasedHalo/DeceasedHalo';
 
 export type TPersionNode = Omit<Node, 'data' | 'type'> & {
     data: PersonInfo;
@@ -29,6 +31,7 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
 
     // Get avatar URL or default based on gender
     const avatarSrc = props.data.avatar && props.data.avatar.trim() !== '' ? props.data.avatar : isMale(props.data.gender) ? Avatar_Male : Avatar_Female;
+    const displayAvatarSrc = cloudinaryImageUrl(avatarSrc, { width: 100, height: 100 });
 
     // Format birth date
     const birthDate = props.data.birth ? (typeof props.data.birth === 'string' ? new Date(props.data.birth) : props.data.birth) : null;
@@ -66,10 +69,11 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
         >
             <Handle type="target" position={Position.Top} id={'tt'} style={{ opacity: 0 }} />
             <Image
-                src={avatarSrc}
+                src={displayAvatarSrc}
                 alt={props.data.name}
                 width={50}
                 height={50}
+                unoptimized={displayAvatarSrc !== avatarSrc}
                 className={`rounded-full mx-auto w-[50px] h-[50px] object-cover ${props.data.isDead ? 'grayscale opacity-70' : ''}`}
                 onError={(e) => {
                     e.currentTarget.src = isMale(props.data.gender) ? Avatar_Male : Avatar_Female;
@@ -77,9 +81,7 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
             />
             {props.data.isDead && (
                 <div className="absolute top-[-5px] left-1/2 transform -translate-x-1/2 z-10">
-                    <svg width="40" height="20" viewBox="0 0 40 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="20" cy="10" rx="18" ry="6" stroke="#e8b94a" strokeWidth="2" fill="none" />
-                    </svg>
+                    <DeceasedHalo />
                 </div>
             )}
             <p className="mt-1 text-[13px] font-semibold leading-tight text-card-foreground">

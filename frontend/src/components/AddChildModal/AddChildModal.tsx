@@ -9,6 +9,7 @@ import { getGenderText } from 'src/utils/genderUtils';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'react-toastify';
+import { Check } from 'lucide-react';
 
 interface AddChildModalProps {
     isOpen: boolean;
@@ -218,9 +219,7 @@ export default function AddChildModal({ isOpen, onClose, onSuccess, spouseId }: 
 
                 {selectedChild && (
                     <div className="clay-card-inner flex items-center gap-2">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" style={{ color: '#16a34a' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                        </svg>
+                        <Check className="size-4 text-emerald-600" aria-hidden="true" />
                         <span className="text-[13px]" style={{ color: 'var(--foreground)' }}>
                             Đã chọn: <strong>{selectedChild.name}</strong>
                         </span>

@@ -5,6 +5,7 @@ import personService, { Person } from 'src/services/personService';
 import { getGenderText } from 'src/utils/genderUtils';
 import { toast } from 'react-toastify';
 import { Button } from 'src/components/ui/button';
+import { X } from 'lucide-react';
 
 interface SearchBarProps {
     onSearch: (personId: string, generations: number) => void;
@@ -203,9 +204,7 @@ export default function SearchBar({ onSearch, onClose }: SearchBarProps) {
                             title="Đóng"
                             aria-label="Đóng tìm kiếm"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                            </svg>
+                            <X className="size-4" aria-hidden="true" />
                         </Button>
                     )}
                 </div>

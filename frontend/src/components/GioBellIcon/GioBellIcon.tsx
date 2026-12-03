@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { Button } from 'src/components/ui/button';
 import { EventNotification } from 'src/services/eventService';
+import { Bell } from 'lucide-react';
 
 interface GioBellIconProps {
     notifications: EventNotification[];
@@ -65,13 +66,7 @@ export default function GioBellIcon({ notifications }: GioBellIconProps) {
                 title={count > 0 ? `${count} sự kiện sắp tới` : 'Lịch sự kiện'}
                 aria-label={count > 0 ? `${count} sự kiện sắp tới` : 'Lịch sự kiện'}
             >
-                <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-                    />
-                </svg>
+                <Bell className="size-4" aria-hidden="true" />
                 {count > 0 && (
                     <span
                         className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full text-[10px] font-bold"
@@ -88,13 +83,7 @@ export default function GioBellIcon({ notifications }: GioBellIconProps) {
                     style={{ backgroundColor: 'var(--popover)', borderColor: 'var(--border)', boxShadow: '0 4px 24px rgba(10,10,10,0.10)' }}
                 >
                     <div className="px-4 py-3 border-b flex items-center gap-2" style={{ borderColor: 'var(--border)', backgroundColor: 'var(--muted)' }}>
-                        <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="#e8b94a" strokeWidth={2}>
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6 6 0 10-12 0v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"
-                            />
-                        </svg>
+                        <Bell className="size-4 shrink-0 text-[#e8b94a]" aria-hidden="true" />
                         <p className="text-[13px] font-semibold" style={{ color: 'var(--foreground)' }}>
                             Sự kiện sắp tới
                         </p>

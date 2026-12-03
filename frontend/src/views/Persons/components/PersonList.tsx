@@ -6,6 +6,8 @@ import { Avatar_Male, Avatar_Female } from 'src/constants/imagePaths';
 import { getBirthDate } from '../utils';
 import { SortDirection, SortField } from '../types';
 import { Button } from 'src/components/ui/button';
+import { cloudinaryImageUrl } from 'src/utils/cloudinaryImageUrl';
+import { UsersRound } from 'lucide-react';
 
 interface PersonListProps {
     paginated: Person[];
@@ -24,14 +26,7 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
     if (paginated.length === 0) {
         return (
             <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
-                <svg className="mb-4 size-14 text-muted-foreground/40" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={1}
-                        d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"
-                    />
-                </svg>
+                <UsersRound className="mb-4 size-14 text-muted-foreground/40" strokeWidth={1} aria-hidden="true" />
                 <p className="text-lg font-medium">Không tìm thấy thành viên nào</p>
                 <p className="text-sm text-muted-foreground">Thử thay đổi từ khóa tìm kiếm hoặc bộ lọc</p>
             </div>
@@ -91,6 +86,7 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                         const isIsolated = person._id ? !connectedIds.has(person._id) : false;
                         const isDeceased = person.isDead === true;
                         const avatarSrc = person.avatar?.trim() ? person.avatar : isMale(person.gender) ? Avatar_Male : Avatar_Female;
+                        const displayAvatarSrc = cloudinaryImageUrl(avatarSrc, { width: 80, height: 80 });
                         const birthDate = getBirthDate(person);
                         const rowNum = (currentPage - 1) * pageSize + idx + 1;
                         const borderColor = isMale(person.gender) ? 'border-blue-400' : 'border-pink-400';
@@ -108,10 +104,11 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                                         <div className={`flex-shrink-0 h-10 w-10 relative`}>
                                             <Image
                                                 className={`rounded-full object-cover border-2 ${borderColor} ${isDeceased ? 'grayscale' : ''}`}
-                                                src={avatarSrc}
+                                                src={displayAvatarSrc}
                                                 alt={person.name}
                                                 fill
                                                 sizes="40px"
+                                                unoptimized={displayAvatarSrc !== avatarSrc}
                                             />
                                         </div>
                                         <div className="ml-4">

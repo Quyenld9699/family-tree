@@ -1,5 +1,5 @@
 import { Background, BackgroundVariant, MiniMap, ReactFlow, Controls } from '@xyflow/react';
-import { useMemo, memo } from 'react';
+import { useMemo, memo, useSyncExternalStore } from 'react';
 import React from 'react';
 import PersonNode from 'src/components/PersonNode/PersonNode';
 import RelationshipNode from 'src/components/RelationshipNode/RelationshipNode';
@@ -10,6 +10,14 @@ import { buildGenerations, buildChildrenByParentMap } from 'src/views/utils/gene
 import { calculateNodePositions } from 'src/views/utils/positionCalculator';
 import { renderFamilyTree } from 'src/views/utils/nodeRenderer';
 import { useAuth } from 'src/context/AuthContext';
+
+const MAX_MINIMAP_NODES = 300;
+const subscribeToDesktopViewport = (onChange: () => void) => {
+    const mediaQuery = window.matchMedia('(min-width: 768px)');
+    mediaQuery.addEventListener('change', onChange);
+    return () => mediaQuery.removeEventListener('change', onChange);
+};
+const getIsDesktopViewport = () => window.matchMedia('(min-width: 768px)').matches;
 
 interface FamilyTreeFlowProps {
     persons: Person[];
@@ -45,6 +53,7 @@ const nodeTypes = {
 
 const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, parentChilds, searchRootPersonId, searchGenerations, onPersonNodeClick, onRelationshipNodeClick }) => {
     const { user } = useAuth();
+    const isDesktopViewport = useSyncExternalStore(subscribeToDesktopViewport, getIsDesktopViewport, () => false);
     const { nodes, edges } = useMemo(() => {
         if (persons.length === 0) {
             return { nodes: [], edges: [] };
@@ -112,10 +121,6 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
                 .react-flow__node[data-id^="gen_"] .react-flow__handle {
                     display: none !important;
                 }
-                /* Hide minimap on small screens */
-                @media (max-width: 640px) {
-                    .react-flow__minimap { display: none !important; }
-                }
                 /* Larger touch targets for ReactFlow controls on mobile */
                 .react-flow__controls-button {
                     width: 32px !important;
@@ -123,7 +128,7 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
                 }
             `}</style>
             <ReactFlow nodeTypes={nodeTypes} nodes={nodes} edges={edges} minZoom={0.05} panOnScroll zoomOnPinch>
-                <MiniMap />
+                {isDesktopViewport && nodes.length <= MAX_MINIMAP_NODES && <MiniMap />}
                 <Controls showInteractive={false} />
                 <Background variant={BackgroundVariant.Lines} gap={12} size={1} />
             </ReactFlow>

@@ -2,6 +2,7 @@
 
 import React, { useEffect } from 'react';
 import { Button } from 'src/components/ui/button';
+import { TriangleAlert } from 'lucide-react';
 
 interface ConfirmDialogProps {
     isOpen: boolean;
@@ -52,10 +53,7 @@ export default function ConfirmDialog({
                         className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full"
                         style={{ backgroundColor: isDanger ? 'rgba(255,77,139,0.12)' : 'rgba(232,185,74,0.16)', color: isDanger ? '#c0306a' : '#946d12' }}
                     >
-                        <svg viewBox="0 0 24 24" fill="none" className="h-5 w-5" stroke="currentColor" strokeWidth={1.8}>
-                            <path d="M12 9v4M12 16.5h.01" strokeLinecap="round" />
-                            <path d="M10.3 4.3 2.6 17.5A1.5 1.5 0 0 0 3.9 19.8h16.2a1.5 1.5 0 0 0 1.3-2.3L13.7 4.3a1.5 1.5 0 0 0-2.6 0Z" strokeLinejoin="round" />
-                        </svg>
+                        <TriangleAlert className="size-5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">
                         <h3 className="text-base font-semibold text-foreground">

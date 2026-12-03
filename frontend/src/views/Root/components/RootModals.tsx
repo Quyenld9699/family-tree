@@ -1,11 +1,13 @@
 'use client';
+import dynamic from 'next/dynamic';
 import { Person } from 'src/services/personService';
 import { SpouseWithDetails } from 'src/services/spouseService';
-import PersonDetailModal from 'src/components/PersonDetailModal/PersonDetailModal';
-import AddSpouseModal from 'src/components/AddSpouseModal/AddSpouseModal';
-import AddChildModal from 'src/components/AddChildModal/AddChildModal';
-import AddPersonModal from 'src/components/AddPersonModal/AddPersonModal';
-import RelationshipDetailModal from 'src/components/RelationshipDetailModal/RelationshipDetailModal';
+
+const PersonDetailModal = dynamic(() => import('src/components/PersonDetailModal/PersonDetailModal'));
+const AddSpouseModal = dynamic(() => import('src/components/AddSpouseModal/AddSpouseModal'));
+const AddChildModal = dynamic(() => import('src/components/AddChildModal/AddChildModal'));
+const AddPersonModal = dynamic(() => import('src/components/AddPersonModal/AddPersonModal'));
+const RelationshipDetailModal = dynamic(() => import('src/components/RelationshipDetailModal/RelationshipDetailModal'));
 
 interface RootModalsProps {
     personDetailModalOpen: boolean;
@@ -60,18 +62,18 @@ export default function RootModals({
 }: RootModalsProps) {
     return (
         <>
-            <PersonDetailModal
+            {personDetailModalOpen && <PersonDetailModal
                 isOpen={personDetailModalOpen}
                 onClose={() => setPersonDetailModalOpen(false)}
                 person={selectedPerson}
                 onAddSpouse={onAddSpouseFromPerson}
                 onAddChild={onAddChildFromSpouse}
                 onUpdate={onRefetch}
-            />
-            <AddSpouseModal isOpen={addSpouseModalOpen} onClose={() => setAddSpouseModalOpen(false)} onSuccess={onSpouseSuccess} person={selectedPerson} />
-            <AddChildModal isOpen={addChildModalOpen} onClose={() => setAddChildModalOpen(false)} onSuccess={onChildSuccess} spouseId={selectedSpouseIdForChild} />
-            <AddPersonModal isOpen={addPersonModalOpen} onClose={() => setAddPersonModalOpen(false)} onSuccess={onPersonSuccess} />
-            <RelationshipDetailModal isOpen={relationshipDetailModalOpen} onClose={() => setRelationshipDetailModalOpen(false)} spouse={selectedSpouse} />
+            />}
+            {addSpouseModalOpen && <AddSpouseModal isOpen onClose={() => setAddSpouseModalOpen(false)} onSuccess={onSpouseSuccess} person={selectedPerson} />}
+            {addChildModalOpen && <AddChildModal isOpen onClose={() => setAddChildModalOpen(false)} onSuccess={onChildSuccess} spouseId={selectedSpouseIdForChild} />}
+            {addPersonModalOpen && <AddPersonModal isOpen onClose={() => setAddPersonModalOpen(false)} onSuccess={onPersonSuccess} />}
+            {relationshipDetailModalOpen && <RelationshipDetailModal isOpen onClose={() => setRelationshipDetailModalOpen(false)} spouse={selectedSpouse} />}
         </>
     );
 }

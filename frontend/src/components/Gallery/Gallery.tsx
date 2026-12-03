@@ -8,6 +8,7 @@ import { useAuth } from '../../context/AuthContext';
 import DateInput from '../DateInput/DateInput';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { Button } from 'src/components/ui/button';
+import { LoaderCircle, Plus, X } from 'lucide-react';
 
 interface GalleryProps {
     personId?: string;
@@ -116,9 +117,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                             className="group flex aspect-square cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-dashed border-border bg-muted transition-colors hover:bg-accent hover:border-primary"
                         >
                             <div className="mb-2 flex size-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-gray-500 group-hover:text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
-                                </svg>
+                                <Plus className="size-6 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                             </div>
                             <span className="text-sm text-gray-500 font-medium group-hover:text-blue-600">Thêm ảnh</span>
                         </div>
@@ -146,9 +145,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                                     title="Xóa ảnh"
                                     aria-label="Xóa ảnh"
                                 >
-                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                                    </svg>
+                                    <X className="size-4" aria-hidden="true" />
                                 </Button>
                             )}
                             {img.description && <div className="absolute bottom-0 left-0 right-0 truncate bg-black/50 p-2 text-xs text-white">{img.description}</div>}
@@ -207,14 +204,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                                     className="gap-2"
                                 >
                                     {uploadMutation.isPending && (
-                                        <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                                            <path
-                                                className="opacity-75"
-                                                fill="currentColor"
-                                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                                            ></path>
-                                        </svg>
+                                        <LoaderCircle className="size-4 animate-spin text-primary-foreground" aria-hidden="true" />
                                     )}
                                     {uploadMutation.isPending ? 'Đang tải lên...' : 'Tải lên'}
                                 </Button>
@@ -234,9 +224,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                             <p className="text-sm text-gray-400">{formatDateDdMmYyyy(selectedImage.eventDate)}</p>
                         </div>
                         <Button variant="secondary" size="icon-lg" className="absolute right-0 top-[-40px]" onClick={() => setSelectedImage(null)} aria-label="Đóng ảnh">
-                            <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                            </svg>
+                            <X className="size-8" aria-hidden="true" />
                         </Button>
                     </div>
                 </div>

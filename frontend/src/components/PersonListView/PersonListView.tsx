@@ -6,6 +6,7 @@ import { isMale } from 'src/utils/genderUtils';
 import { Avatar_Male, Avatar_Female } from 'src/constants/imagePaths';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { Button } from 'src/components/ui/button';
+import { CalendarDays, ChevronFirst, ChevronLast, ChevronLeft, ChevronRight, Search, UsersRound } from 'lucide-react';
 
 interface PersonListViewProps {
     persons: Person[];
@@ -56,9 +57,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
             <div className="flex flex-shrink-0 items-center gap-3 border-b border-border bg-background px-4 py-3">
                 {/* Search */}
                 <div className="relative flex-1 max-w-sm">
-                    <svg className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-4.35-4.35M17 11A6 6 0 1 1 5 11a6 6 0 0 1 12 0z" />
-                    </svg>
+                    <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
                     <input
                         type="text"
                         value={search}
@@ -89,14 +88,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
             <div className="flex-1 overflow-y-auto">
                 {paginated.length === 0 ? (
                     <div className="flex flex-col items-center justify-center h-full text-gray-400 gap-2">
-                        <svg className="w-12 h-12" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                                strokeWidth={1.5}
-                                d="M17 20h5v-2a4 4 0 0 0-3-3.87M9 20H4v-2a4 4 0 0 1 3-3.87M16 3.13a4 4 0 0 1 0 7.75M12 14a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
-                            />
-                        </svg>
+                        <UsersRound className="size-12" strokeWidth={1.5} aria-hidden="true" />
                         <span>Không tìm thấy kết quả</span>
                     </div>
                 ) : (
@@ -125,14 +117,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                                     <span className="text-sm text-gray-500 w-28 text-center flex-shrink-0">
                                         {birthDate !== '—' ? (
                                             <span className="flex items-center gap-1 justify-center">
-                                                <svg className="w-3.5 h-3.5 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                                    <path
-                                                        strokeLinecap="round"
-                                                        strokeLinejoin="round"
-                                                        strokeWidth={2}
-                                                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2z"
-                                                    />
-                                                </svg>
+                                                <CalendarDays className="size-3.5 text-gray-400" aria-hidden="true" />
                                                 {birthDate}
                                             </span>
                                         ) : (
@@ -169,9 +154,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                         title="Trang đầu"
                         aria-label="Trang đầu"
                     >
-                        <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 19l-7-7 7-7M19 19l-7-7 7-7" />
-                        </svg>
+                        <ChevronFirst className="size-4" aria-hidden="true" />
                     </Button>
                     <Button
                         onClick={handlePrev}
@@ -182,9 +165,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                         title="Trang trước"
                         aria-label="Trang trước"
                     >
-                        <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                        </svg>
+                        <ChevronLeft className="size-4" aria-hidden="true" />
                     </Button>
 
                     {/* Page number buttons */}
@@ -220,9 +201,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                         title="Trang sau"
                         aria-label="Trang sau"
                     >
-                        <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                        </svg>
+                        <ChevronRight className="size-4" aria-hidden="true" />
                     </Button>
                     <Button
                         onClick={() => setCurrentPage(totalPages)}
@@ -232,9 +211,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                         title="Trang cuối"
                         aria-label="Trang cuối"
                     >
-                        <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 5l7 7-7 7M5 5l7 7-7 7" />
-                        </svg>
+                        <ChevronLast className="size-4" aria-hidden="true" />
                     </Button>
                 </div>
             </div>
