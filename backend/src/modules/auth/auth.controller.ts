@@ -21,6 +21,16 @@ export class AuthController {
         return this.authService.loginGuest(code, request.ip || request.socket.remoteAddress || 'unknown');
     }
 
+    @Post('refresh')
+    async refresh(@Body('refresh_token') refreshToken: string) {
+        return this.authService.refreshSession(refreshToken);
+    }
+
+    @Post('logout')
+    async logout(@Body('refresh_token') refreshToken?: string) {
+        return this.authService.logoutSession(refreshToken);
+    }
+
     @UseGuards(AuthGuard('jwt'), RolesGuard)
     @Roles(UserRoles.ADMIN)
     @Post('guest-code')

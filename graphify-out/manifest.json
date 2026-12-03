@@ -116,21 +116,21 @@
     "semantic_hash": ""
   },
   "backend/src/modules/auth/auth.controller.ts": {
-    "mtime": 1796289375.893121,
-    "seen": 1796289388.119927,
-    "ast_hash": "dec025be30490dbf1412d4c5419f3174",
+    "mtime": 1796293442.876737,
+    "seen": 1796293457.4592547,
+    "ast_hash": "56936faf70ebb18f46dd75b1b03f19fc",
     "semantic_hash": ""
   },
   "backend/src/modules/auth/auth.module.ts": {
-    "mtime": 1796289375.893121,
-    "seen": 1796289388.119927,
-    "ast_hash": "901b961fd7a11acd5e81c8588a6a7326",
+    "mtime": 1796293442.8747275,
+    "seen": 1796293457.4592547,
+    "ast_hash": "f5bc31058a8e0e2f8d63eb73002415a4",
     "semantic_hash": ""
   },
   "backend/src/modules/auth/auth.service.ts": {
-    "mtime": 1796289420.5546446,
-    "seen": 1796289425.7761335,
-    "ast_hash": "d8c4062a2f15ed23282405e8e4d0ed78",
+    "mtime": 1796293827.4655805,
+    "seen": 1796293832.9533205,
+    "ast_hash": "cbafeb5af0143da6c41e45a92e754f99",
     "semantic_hash": ""
   },
   "backend/src/modules/auth/dto/login.dto.ts": {
@@ -140,10 +140,10 @@
     "semantic_hash": "fcad238ae177c051365f00e45ce5eebb"
   },
   "backend/src/modules/auth/jwt.strategy.ts": {
-    "mtime": 1785324243.4296494,
-    "seen": 1796225049.5179188,
-    "ast_hash": "b941914f09407129d12c12c42bde1080",
-    "semantic_hash": "b941914f09407129d12c12c42bde1080"
+    "mtime": 1796293442.876737,
+    "seen": 1796293457.4592547,
+    "ast_hash": "bc85488fe5fb4947c659fe2f0361a5aa",
+    "semantic_hash": ""
   },
   "backend/src/modules/auth/schemas/guest-code.schema.ts": {
     "mtime": 1764067111.8944697,
@@ -694,10 +694,10 @@
     "semantic_hash": "068d049d89f9fe4dd8676ce3a84469ee"
   },
   "frontend/src/context/AuthContext.tsx": {
-    "mtime": 1785324893.5572093,
-    "seen": 1796225049.524472,
-    "ast_hash": "5ba9000a8d77d59961f1e9ee2055e89d",
-    "semantic_hash": "5ba9000a8d77d59961f1e9ee2055e89d"
+    "mtime": 1796293600.2999134,
+    "seen": 1796293605.9108157,
+    "ast_hash": "d2a3cf0eecee1aa4889356f2ad6573a7",
+    "semantic_hash": ""
   },
   "frontend/src/data/parent_children.json": {
     "mtime": 1763978743.7410717,
@@ -745,15 +745,15 @@
     "semantic_hash": "ef53ad13159806e82ec924a29d8433ef"
   },
   "frontend/src/services/api.ts": {
-    "mtime": 1785324893.5671906,
-    "seen": 1796225049.524472,
-    "ast_hash": "a431dcdbf86ebe759c931c7251dce25a",
-    "semantic_hash": "a431dcdbf86ebe759c931c7251dce25a"
+    "mtime": 1796293804.665052,
+    "seen": 1796293810.7324681,
+    "ast_hash": "4d5f95a6b619380ac3bef7bce994b3e2",
+    "semantic_hash": ""
   },
   "frontend/src/services/authService.ts": {
-    "mtime": 1796267332.0324616,
-    "seen": 1796267409.1502378,
-    "ast_hash": "7ee737221889ba7fcb87e24ab45ecbb9",
+    "mtime": 1796293804.6660528,
+    "seen": 1796293810.7324681,
+    "ast_hash": "5efa703639e7ec066a2a263cf5dc23da",
     "semantic_hash": ""
   },
   "frontend/src/services/baseUrl.ts": {
@@ -1325,6 +1325,18 @@
     "mtime": 1796289395.0487387,
     "seen": 1796289401.5110998,
     "ast_hash": "617cdc9178c895313c79baabe715810f",
+    "semantic_hash": ""
+  },
+  "backend/src/modules/auth/schemas/auth-session.schema.ts": {
+    "mtime": 1796293476.6635654,
+    "seen": 1796293481.871771,
+    "ast_hash": "dd6c94f0e7c39650b7bc31576bf076ff",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/api/auth/[action]/route.ts": {
+    "mtime": 1796293709.1626387,
+    "seen": 1796293714.215238,
+    "ast_hash": "dba2d5750c8d87ea61720ba64dc61ea1",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {

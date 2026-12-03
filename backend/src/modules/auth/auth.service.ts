@@ -16,8 +16,9 @@ import * as bcrypt from 'bcrypt';
 import { LoginDto } from './dto/login.dto.js';
 import { UserRoles } from '../../constants/index.js';
 import { ConfigService } from '@nestjs/config';
-import { createHmac, randomBytes } from 'node:crypto';
+import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { GuestLoginAttempt, GuestLoginAttemptDocument } from './schemas/guest-login-attempt.schema.js';
+import { AuthSession, AuthSessionDocument } from './schemas/auth-session.schema.js';
 
 @Injectable()
 export class AuthService {
@@ -27,6 +28,7 @@ export class AuthService {
         private configService: ConfigService,
         @InjectModel(GuestCode.name) private guestCodeModel: Model<GuestCodeDocument>,
         @InjectModel(GuestLoginAttempt.name) private guestLoginAttemptModel: Model<GuestLoginAttemptDocument>,
+        @InjectModel(AuthSession.name) private authSessionModel: Model<AuthSessionDocument>,
     ) {}
 
     async validateUser(username: string, pass: string): Promise<any> {
@@ -54,11 +56,8 @@ export class AuthService {
         if (!user) {
             throw new UnauthorizedException('Invalid credentials');
         }
-        const payload = { username: user.name, sub: user._id, role: user.role };
-        return {
-            access_token: this.jwtService.sign(payload),
-            user: user,
-        };
+        const tokens = await this.createSessionTokens(String(user._id), user.name, user.role);
+        return { ...tokens, user };
     }
 
     async loginGuest(code: string, ipAddress: string) {
@@ -81,11 +80,115 @@ export class AuthService {
         // Determine role based on guest code configuration
         const role = guestCode.role === 'edit' ? UserRoles.EDITOR : UserRoles.GUEST;
 
-        const payload = { username: 'Guest', sub: guestCode._id, role: role };
+        const tokens = await this.createSessionTokens(String(guestCode._id), 'Guest', role, guestCode.expiredAt);
+        return { ...tokens, role };
+    }
+
+    async refreshSession(refreshToken: string) {
+        const parsed = this.parseRefreshToken(refreshToken);
+        if (!parsed) throw new UnauthorizedException('Invalid refresh token');
+
+        const session = await this.authSessionModel.findOne({ sessionId: parsed.sessionId }).exec();
+        if (!session || session.expiresAt.getTime() <= Date.now()) {
+            if (session) await this.authSessionModel.deleteOne({ _id: session._id }).exec();
+            throw new UnauthorizedException('Refresh session expired');
+        }
+
+        const submittedHash = this.hashRefreshSecret(parsed.secret);
+        const candidateHash = Buffer.from(submittedHash, 'hex');
+        const isCurrentToken = this.hashesMatch(session.refreshTokenHash, candidateHash);
+
+        if (!isCurrentToken) {
+            const isPreviousToken = session.previousRefreshTokenHash
+                ? this.hashesMatch(session.previousRefreshTokenHash, candidateHash)
+                : false;
+            if (isPreviousToken) {
+                // A recently rotated token was replayed: revoke the active session to contain it.
+                await this.authSessionModel.deleteOne({ _id: session._id, sessionId: parsed.sessionId }).exec();
+                throw new UnauthorizedException('Refresh token reuse detected');
+            }
+            throw new UnauthorizedException('Invalid refresh token');
+        }
+
+        const nextSecret = randomBytes(32).toString('base64url');
+        const nextHash = this.hashRefreshSecret(nextSecret);
+        const rotated = await this.authSessionModel.findOneAndUpdate(
+            { _id: session._id, sessionId: parsed.sessionId, refreshTokenHash: submittedHash, expiresAt: { $gt: new Date() } },
+            { $set: { previousRefreshTokenHash: submittedHash, refreshTokenHash: nextHash, lastUsedAt: new Date() } },
+            { new: true },
+        ).exec();
+
+        if (!rotated) throw new UnauthorizedException('Refresh session is no longer active');
+
+        const accessToken = this.signAccessToken(String(session._id), session.sessionId, session.role, session.username);
+        return { access_token: accessToken, refresh_token: `${session.sessionId}.${nextSecret}` };
+    }
+
+    async logoutSession(refreshToken?: string) {
+        const parsed = refreshToken ? this.parseRefreshToken(refreshToken) : null;
+        if (parsed) {
+            const session = await this.authSessionModel.findOne({ sessionId: parsed.sessionId })
+                .select({ _id: 1, refreshTokenHash: 1, previousRefreshTokenHash: 1 })
+                .lean()
+                .exec();
+            const candidateHash = Buffer.from(this.hashRefreshSecret(parsed.secret), 'hex');
+            if (
+                session &&
+                (this.hashesMatch(session.refreshTokenHash, candidateHash) ||
+                    (session.previousRefreshTokenHash && this.hashesMatch(session.previousRefreshTokenHash, candidateHash)))
+            ) {
+                await this.authSessionModel.deleteOne({ _id: session._id, sessionId: parsed.sessionId }).exec();
+            }
+        }
+        return { success: true };
+    }
+
+    private async createSessionTokens(subject: string, username: string, role: string, validUntil?: Date) {
+        const sessionId = randomBytes(18).toString('base64url');
+        const refreshSecret = randomBytes(32).toString('base64url');
+        const now = new Date();
+        const maxSessionExpiry = now.getTime() + 30 * 24 * 60 * 60 * 1000;
+        const expiresAt = new Date(Math.min(maxSessionExpiry, validUntil?.getTime() ?? maxSessionExpiry));
+
+        await this.authSessionModel.findOneAndUpdate(
+            { _id: subject },
+            {
+                $set: {
+                    sessionId,
+                    refreshTokenHash: this.hashRefreshSecret(refreshSecret),
+                    previousRefreshTokenHash: null,
+                    username,
+                    role,
+                    expiresAt,
+                    lastUsedAt: now,
+                },
+            },
+            { upsert: true, new: true, setDefaultsOnInsert: true },
+        ).exec();
+
         return {
-            access_token: this.jwtService.sign(payload),
-            role: role,
+            access_token: this.signAccessToken(subject, sessionId, role, username),
+            refresh_token: `${sessionId}.${refreshSecret}`,
         };
+    }
+
+    private signAccessToken(subject: string, sessionId: string, role: string, username: string): string {
+        return this.jwtService.sign({ username, sub: subject, role, sid: sessionId });
+    }
+
+    private hashRefreshSecret(secret: string): string {
+        return createHash('sha256').update(secret).digest('hex');
+    }
+
+    private hashesMatch(storedHash: string, candidateHash: Buffer): boolean {
+        const stored = Buffer.from(storedHash, 'hex');
+        return stored.length === candidateHash.length && timingSafeEqual(stored, candidateHash);
+    }
+
+    private parseRefreshToken(token: string): { sessionId: string; secret: string } | null {
+        const separator = token.indexOf('.');
+        if (separator <= 0 || separator === token.length - 1) return null;
+        return { sessionId: token.slice(0, separator), secret: token.slice(separator + 1) };
     }
 
     async generateGuestCode(durationInDays: number, note: string, role: string = 'view') {
@@ -166,7 +269,9 @@ export class AuthService {
     }
 
     async revokeGuestCode(id: string) {
-        return this.guestCodeModel.findByIdAndUpdate(id, { isActive: false }, { new: true });
+        const revoked = await this.guestCodeModel.findByIdAndUpdate(id, { isActive: false }, { new: true });
+        if (revoked) await this.authSessionModel.deleteOne({ _id: id }).exec();
+        return revoked;
     }
 
     async deleteRevokedGuestCode(id: string) {

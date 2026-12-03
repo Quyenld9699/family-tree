@@ -9,6 +9,7 @@ import { JwtStrategy } from './jwt.strategy.js';
 import { MongooseModule } from '@nestjs/mongoose';
 import { GuestCode, GuestCodeSchema } from './schemas/guest-code.schema.js';
 import { GuestLoginAttempt, GuestLoginAttemptSchema } from './schemas/guest-login-attempt.schema.js';
+import { AuthSession, AuthSessionSchema } from './schemas/auth-session.schema.js';
 
 @Module({
     imports: [
@@ -18,6 +19,7 @@ import { GuestLoginAttempt, GuestLoginAttemptSchema } from './schemas/guest-logi
         MongooseModule.forFeature([
             { name: GuestCode.name, schema: GuestCodeSchema },
             { name: GuestLoginAttempt.name, schema: GuestLoginAttemptSchema },
+            { name: AuthSession.name, schema: AuthSessionSchema },
         ]),
         JwtModule.registerAsync({
             imports: [ConfigModule],
@@ -28,7 +30,7 @@ import { GuestLoginAttempt, GuestLoginAttemptSchema } from './schemas/guest-logi
                 }
                 return {
                     secret,
-                    signOptions: { expiresIn: '7d' },
+                    signOptions: { expiresIn: '15m' },
                 };
             },
             inject: [ConfigService],

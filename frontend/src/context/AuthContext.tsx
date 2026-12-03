@@ -10,7 +10,7 @@ interface AuthContextType {
     loading: boolean;
     login: (username: string, password: string) => Promise<void>;
     loginGuest: (code: string) => Promise<void>;
-    logout: () => void;
+    logout: () => Promise<void>;
     isAdmin: boolean;
     isGuest: boolean;
     isEditor: boolean;
@@ -26,9 +26,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const queryClient = useQueryClient();
 
     useEffect(() => {
-        const currentUser = authService.getCurrentUser();
-        setUser(currentUser);
-        setLoading(false);
+        let isMounted = true;
+        void authService.restoreSession().then((currentUser) => {
+            if (!isMounted) return;
+            setUser(currentUser);
+            setLoading(false);
+        });
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     // Listen for 401-triggered logout from axios interceptor
@@ -36,7 +42,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const handleAuthLogout = () => {
             // Chỉ logout nếu không đang ở trang login (tránh redirect loop)
             if (pathname !== '/login' && pathname !== '/guest-login') {
-                authService.logout();
+                void authService.logout();
                 setUser(null);
                 queryClient.clear();
                 router.push('/login');
@@ -73,8 +79,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         router.push('/');
     };
 
-    const logout = () => {
-        authService.logout();
+    const logout = async () => {
+        await authService.logout();
         setUser(null);
         router.push('/login');
     };

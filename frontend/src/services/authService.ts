@@ -1,6 +1,5 @@
-import api from './api';
+import api, { getAccessToken, refreshAccessToken, setAccessToken } from './api';
 import { jwtDecode } from 'jwt-decode';
-import Cookies from 'js-cookie';
 
 export interface User {
     userId: string;
@@ -14,34 +13,60 @@ export interface LoginResponse {
     role: string;
 }
 
+async function postAuthAction<T>(action: string, body: Record<string, string>): Promise<T> {
+    const response = await fetch(`/api/auth/${action}`, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+    });
+    const payload = (await response.json().catch(() => ({}))) as T & { message?: string | string[] };
+    if (!response.ok) {
+        const message = Array.isArray(payload.message) ? payload.message.join(', ') : payload.message;
+        throw new Error(message || `Authentication failed (${response.status}).`);
+    }
+    return payload;
+}
+
 class AuthService {
     async login(username: string, password: string): Promise<LoginResponse> {
-        const response = await api.post<LoginResponse>('/auth/login', { username, password });
-        if (response.data.access_token) {
-            Cookies.set('token', response.data.access_token, { expires: 7 });
+        const response = await postAuthAction<LoginResponse>('login', { username, password });
+        if (response.access_token) {
+            setAccessToken(response.access_token);
         }
-        return response.data;
+        return response;
     }
 
     async loginGuest(code: string): Promise<LoginResponse> {
-        const response = await api.post<LoginResponse>('/auth/login-guest', { code });
-        if (response.data.access_token) {
-            Cookies.set('token', response.data.access_token, { expires: 7 });
+        const response = await postAuthAction<LoginResponse>('login-guest', { code });
+        if (response.access_token) {
+            setAccessToken(response.access_token);
         }
-        return response.data;
+        return response;
     }
 
-    logout() {
-        Cookies.remove('token');
-        window.location.href = '/login';
+    async logout() {
+        setAccessToken(null);
+        await postAuthAction<{ success: boolean }>('logout', {}).catch(() => undefined);
+    }
+
+    async restoreSession(): Promise<User | null> {
+        try {
+            await refreshAccessToken();
+            return this.getCurrentUser();
+        } catch {
+            setAccessToken(null);
+            return null;
+        }
     }
 
     getCurrentUser(): User | null {
-        const token = Cookies.get('token');
+        const token = getAccessToken();
         if (token) {
             try {
-                const decoded = jwtDecode<User>(token);
-                return decoded;
+                const decoded = jwtDecode<User & { exp?: number; sub?: string }>(token);
+                if (!decoded.exp || decoded.exp * 1000 <= Date.now()) return null;
+                return { ...decoded, userId: decoded.userId || decoded.sub || '' };
             } catch (error) {
                 return null;
             }
@@ -50,7 +75,7 @@ class AuthService {
     }
 
     getToken(): string | undefined {
-        return Cookies.get('token');
+        return getAccessToken();
     }
 
     isAuthenticated(): boolean {
