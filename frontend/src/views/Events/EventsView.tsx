@@ -285,7 +285,7 @@ function EventCard({
 
     return (
         <li
-            className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:bg-accent sm:gap-4 sm:p-4"
+            className="flex items-center gap-3 rounded-xl border border-border bg-card p-3 transition-colors hover:border-primary/50 hover:bg-primary/[0.04] sm:gap-4 sm:p-4"
             style={{ opacity: event.isActive ? 1 : 0.62 }}
         >
             {/* Icon */}

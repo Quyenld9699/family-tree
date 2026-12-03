@@ -340,8 +340,8 @@ export default function GalleryManagement() {
                 )}
 
                 <section className="space-y-3">
-                    <div className="flex flex-col gap-3 rounded-xl bg-card p-3 shadow-sm ring-1 ring-border/70 lg:flex-row lg:items-center">
-                        <label className="relative min-w-0 flex-1">
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,11rem)_minmax(0,13rem)_minmax(0,13rem)_auto_auto] lg:items-center">
+                        <label className="relative min-w-0 sm:col-span-2 lg:col-span-1">
                             <Search className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
                             <Input
                                 value={searchDraft}
@@ -359,37 +359,42 @@ export default function GalleryManagement() {
                             }}
                             placeholder="Lọc theo folder"
                             aria-label="Lọc folder"
-                            className="lg:w-48"
+                            className="w-full min-w-0"
                         />
-                        <Select
-                            value={linked}
-                            onValueChange={(value) => {
-                                setLinked(value as typeof linked);
-                                resetPagination();
-                            }}
-                        >
-                            <SelectTrigger aria-label="Lọc ảnh theo liên kết hồ sơ" className="h-9 w-full"><SelectValue /></SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="all">Mọi ảnh</SelectItem>
-                                <SelectItem value="linked">Có liên kết hồ sơ</SelectItem>
-                                <SelectItem value="unlinked">Chưa liên kết</SelectItem>
-                            </SelectContent>
-                        </Select>
-                        <Select
-                            value={sort}
-                            onValueChange={(value) => {
-                                setSort(value as typeof sort);
-                                resetPagination();
-                            }}
-                        >
-                            <SelectTrigger aria-label="Sắp xếp ảnh" className="h-9 w-full"><SelectValue /></SelectTrigger>
-                            <SelectContent><SelectItem value="createdAt">Ngày thêm</SelectItem><SelectItem value="bytes">Dung lượng</SelectItem></SelectContent>
-                        </Select>
+                        <div className="min-w-0">
+                            <Select
+                                value={linked}
+                                onValueChange={(value) => {
+                                    setLinked(value as typeof linked);
+                                    resetPagination();
+                                }}
+                            >
+                                <SelectTrigger aria-label="Lọc ảnh theo liên kết hồ sơ" className="h-9 w-full"><SelectValue /></SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="all">Mọi ảnh</SelectItem>
+                                    <SelectItem value="linked">Có liên kết hồ sơ</SelectItem>
+                                    <SelectItem value="unlinked">Chưa liên kết</SelectItem>
+                                </SelectContent>
+                            </Select>
+                        </div>
+                        <div className="min-w-0">
+                            <Select
+                                value={sort}
+                                onValueChange={(value) => {
+                                    setSort(value as typeof sort);
+                                    resetPagination();
+                                }}
+                            >
+                                <SelectTrigger aria-label="Sắp xếp ảnh" className="h-9 w-full"><SelectValue /></SelectTrigger>
+                                <SelectContent><SelectItem value="createdAt">Ngày thêm</SelectItem><SelectItem value="bytes">Dung lượng</SelectItem></SelectContent>
+                            </Select>
+                        </div>
                         <Button
                             variant="outline"
                             size="icon"
                             aria-label={order === 'desc' ? 'Đổi sang tăng dần' : 'Đổi sang giảm dần'}
                             title={order === 'desc' ? 'Đổi sang tăng dần' : 'Đổi sang giảm dần'}
+                            className="justify-self-start"
                             onClick={() => {
                                 setOrder((current) => (current === 'desc' ? 'asc' : 'desc'));
                                 resetPagination();
@@ -397,7 +402,7 @@ export default function GalleryManagement() {
                         >
                             <ArrowDownUp aria-hidden="true" />
                         </Button>
-                        <div className="flex gap-1">
+                        <div className="flex gap-1 justify-self-start">
                             <Button
                                 variant={viewMode === 'grid' ? 'secondary' : 'ghost'}
                                 size="icon"
@@ -470,12 +475,13 @@ export default function GalleryManagement() {
                         </div>
                     ) : viewMode === 'grid' ? (
                         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-                            {items.map((asset) => (
+                            {items.map((asset, index) => (
                                 <GalleryImageCard
                                     key={asset.publicId}
                                     asset={asset}
                                     selected={selectedIds.has(asset.publicId)}
                                     viewMode="grid"
+                                    isFirstGridItem={index === 0}
                                     onToggleSelect={toggleSelected}
                                     onOpen={setPreview}
                                 />

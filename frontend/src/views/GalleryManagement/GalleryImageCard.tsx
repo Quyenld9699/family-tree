@@ -10,6 +10,7 @@ type Props = {
     asset: AdminGalleryAsset;
     selected: boolean;
     viewMode: 'grid' | 'list';
+    isFirstGridItem?: boolean;
     onToggleSelect: (publicId: string) => void;
     onOpen: (asset: AdminGalleryAsset) => void;
 };
@@ -21,13 +22,14 @@ function formatBytes(bytes: number): string {
     return (bytes / 1024 ** index).toFixed(index ? 1 : 0) + ' ' + units[index];
 }
 
-export default function GalleryImageCard({ asset, selected, viewMode, onToggleSelect, onOpen }: Props) {
+export default function GalleryImageCard({ asset, selected, viewMode, isFirstGridItem = false, onToggleSelect, onOpen }: Props) {
     const thumbnail = cloudinaryImageUrl(asset.url, { width: viewMode === 'grid' ? 480 : 144, height: 240 });
     const linkedCount = asset.linkedPeople.length + asset.linkedSpouseCount;
+    const listSelectionStyle = selected ? 'border-primary bg-primary/[0.04]' : 'border-border/70 bg-card hover:border-primary/50 hover:bg-primary/[0.04]';
 
     if (viewMode === 'list') {
         return (
-            <div className="grid grid-cols-[auto_4.5rem_minmax(8rem,1.5fr)_minmax(5rem,.7fr)_minmax(5rem,.6fr)_minmax(6rem,.8fr)] items-center gap-3 rounded-xl bg-card px-3 py-2 shadow-sm sm:gap-4 sm:px-4">
+            <div className={`grid grid-cols-[auto_4.5rem_minmax(8rem,1.5fr)_minmax(5rem,.7fr)_minmax(5rem,.6fr)_minmax(6rem,.8fr)] items-center gap-3 rounded-xl border px-3 py-2 shadow-sm transition-colors sm:gap-4 sm:px-4 ${listSelectionStyle}`}>
                 <Checkbox
                     aria-label={'Chọn ' + asset.publicId}
                     checked={selected}
@@ -53,13 +55,13 @@ export default function GalleryImageCard({ asset, selected, viewMode, onToggleSe
     return (
         <article
             className={
-                'group overflow-hidden rounded-xl bg-card shadow-sm ring-1 transition-shadow hover:shadow-md ' +
-                (selected ? 'ring-primary' : 'ring-border/70')
+                'group overflow-hidden rounded-xl bg-card shadow-sm ring-1 transition-[background-color,box-shadow,ring-color] ' +
+                (selected ? 'bg-primary/[0.04] ring-primary' : 'ring-border/70 hover:bg-primary/[0.04] hover:ring-primary/50 hover:shadow-md')
             }
         >
             <div className="relative aspect-[4/3] cursor-pointer bg-muted" onClick={() => onOpen(asset)}>
                 {asset.available ? (
-                    <Image src={thumbnail} alt={asset.publicId} fill unoptimized sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
+                    <Image src={thumbnail} alt={asset.publicId} fill unoptimized loading={isFirstGridItem ? 'eager' : 'lazy'} sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover" />
                 ) : (
                     <div className="flex h-full items-center justify-center text-muted-foreground">
                         <ImageIcon className="size-8" aria-hidden="true" />

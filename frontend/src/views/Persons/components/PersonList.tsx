@@ -90,7 +90,8 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                         const birthDate = getBirthDate(person);
                         const rowNum = (currentPage - 1) * pageSize + idx + 1;
                         const borderColor = isMale(person.gender) ? 'border-blue-400' : 'border-pink-400';
-                        const cellBackground = isIsolated ? 'bg-secondary/60 group-hover:bg-secondary' : 'bg-card group-hover:bg-accent';
+                        const cellBackground = isIsolated ? 'bg-secondary/60' : 'bg-card';
+                        const cellHover = 'border-y border-transparent transition-colors duration-150 group-hover:border-y-primary/50 group-hover:bg-primary/[0.04]';
 
                         return (
                             <tr
@@ -98,8 +99,8 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                                 onClick={() => onPersonClick(person)}
                                 className="group cursor-pointer"
                             >
-                                <td className={`whitespace-nowrap rounded-l-xl px-4 py-3 text-center text-sm text-muted-foreground ${cellBackground}`}>{rowNum}</td>
-                                <td className={`whitespace-nowrap px-4 py-3 ${cellBackground}`}>
+                                <td className={`${cellHover} whitespace-nowrap rounded-l-xl border-l border-l-transparent px-4 py-3 text-center text-sm text-muted-foreground group-hover:border-l-primary/50 ${cellBackground}`}>{rowNum}</td>
+                                <td className={`${cellHover} whitespace-nowrap px-4 py-3 ${cellBackground}`}>
                                     <div className="flex items-center">
                                         <div className={`flex-shrink-0 h-10 w-10 relative`}>
                                             <Image
@@ -123,15 +124,15 @@ export default function PersonList({ paginated, connectedIds, currentPage, pageS
                                         </div>
                                     </div>
                                 </td>
-                                <td className={`whitespace-nowrap px-4 py-3 text-center text-sm text-muted-foreground ${cellBackground}`}>{birthDate || '—'}</td>
-                                <td className={`whitespace-nowrap px-4 py-3 text-center ${cellBackground}`}>
+                                <td className={`${cellHover} whitespace-nowrap px-4 py-3 text-center text-sm text-muted-foreground ${cellBackground}`}>{birthDate || '—'}</td>
+                                <td className={`${cellHover} whitespace-nowrap px-4 py-3 text-center ${cellBackground}`}>
                                     <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold leading-4 ${isDeceased ? 'bg-muted text-muted-foreground' : 'bg-emerald-100 text-emerald-800'}`}>
                                         {isDeceased ? 'Đã mất' : 'Còn sống'}
                                     </span>
                                 </td>
-                                <td className={`whitespace-nowrap px-4 py-3 text-sm font-mono text-muted-foreground ${canEdit ? '' : 'rounded-r-xl'} ${cellBackground}`}>{person.cccd || '—'}</td>
+                                <td className={`${cellHover} whitespace-nowrap px-4 py-3 text-sm font-mono text-muted-foreground ${canEdit ? '' : 'rounded-r-xl border-r border-r-transparent group-hover:border-r-primary/50'} ${cellBackground}`}>{person.cccd || '—'}</td>
                                 {canEdit && (
-                                    <td className={`whitespace-nowrap rounded-r-xl px-4 py-3 text-center ${cellBackground}`}>
+                                    <td className={`${cellHover} whitespace-nowrap rounded-r-xl border-r border-r-transparent px-4 py-3 text-center group-hover:border-r-primary/50 ${cellBackground}`}>
                                         <Button
                                             onClick={(ev) => {
                                                 ev.stopPropagation();
