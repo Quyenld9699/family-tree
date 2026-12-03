@@ -1,4 +1,12 @@
-import { ConflictException, Injectable, NotFoundException, UnauthorizedException, BadRequestException } from '@nestjs/common';
+import {
+    BadRequestException,
+    ConflictException,
+    HttpException,
+    HttpStatus,
+    Injectable,
+    NotFoundException,
+    UnauthorizedException,
+} from '@nestjs/common';
 import { UserService } from '../user/user.service.js';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
@@ -8,6 +16,8 @@ import * as bcrypt from 'bcrypt';
 import { LoginDto } from './dto/login.dto.js';
 import { UserRoles } from '../../constants/index.js';
 import { ConfigService } from '@nestjs/config';
+import { createHmac, randomBytes } from 'node:crypto';
+import { GuestLoginAttempt, GuestLoginAttemptDocument } from './schemas/guest-login-attempt.schema.js';
 
 @Injectable()
 export class AuthService {
@@ -16,6 +26,7 @@ export class AuthService {
         private jwtService: JwtService,
         private configService: ConfigService,
         @InjectModel(GuestCode.name) private guestCodeModel: Model<GuestCodeDocument>,
+        @InjectModel(GuestLoginAttempt.name) private guestLoginAttemptModel: Model<GuestLoginAttemptDocument>,
     ) {}
 
     async validateUser(username: string, pass: string): Promise<any> {
@@ -50,15 +61,22 @@ export class AuthService {
         };
     }
 
-    async loginGuest(code: string) {
+    async loginGuest(code: string, ipAddress: string) {
+        const ipHash = this.getIpHash(ipAddress);
+        await this.assertGuestLoginAllowed(ipHash);
+
         const guestCode = await this.guestCodeModel.findOne({ code, isActive: true });
         if (!guestCode) {
+            await this.recordGuestLoginFailure(ipHash);
             throw new UnauthorizedException('Invalid or expired code');
         }
 
         if (new Date() > guestCode.expiredAt) {
-            throw new UnauthorizedException('Code expired');
+            await this.recordGuestLoginFailure(ipHash);
+            throw new UnauthorizedException('Invalid or expired code');
         }
+
+        await this.guestLoginAttemptModel.deleteOne({ _id: ipHash }).exec();
 
         // Determine role based on guest code configuration
         const role = guestCode.role === 'edit' ? UserRoles.EDITOR : UserRoles.GUEST;
@@ -71,7 +89,10 @@ export class AuthService {
     }
 
     async generateGuestCode(durationInDays: number, note: string, role: string = 'view') {
-        const code = Math.random().toString(36).substring(2, 10).toUpperCase(); // Simple random code
+        // 32-character alphabet avoids visually ambiguous characters; 12 chars provide 60 bits.
+        const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const random = randomBytes(12);
+        const code = Array.from(random, (byte) => alphabet[byte & 31]).join('');
         const expiredAt = new Date();
         expiredAt.setDate(expiredAt.getDate() + durationInDays);
 
@@ -82,6 +103,66 @@ export class AuthService {
             role,
         });
         return newCode.save();
+    }
+
+    private getIpHash(ipAddress: string): string {
+        const secret = this.configService.get<string>('JWT_SECRET_KEY');
+        if (!secret) throw new Error('JWT_SECRET_KEY is not configured in environment variables');
+        return createHmac('sha256', secret).update(ipAddress).digest('hex');
+    }
+
+    private async assertGuestLoginAllowed(ipHash: string): Promise<void> {
+        const attempt = await this.guestLoginAttemptModel.findById(ipHash).select({ blockedUntil: 1 }).lean().exec();
+        if (attempt?.blockedUntil && attempt.blockedUntil.getTime() > Date.now()) {
+            throw new HttpException('Too many invalid guest code attempts. Try again in 5 minutes.', HttpStatus.TOO_MANY_REQUESTS);
+        }
+    }
+
+    private async recordGuestLoginFailure(ipHash: string): Promise<void> {
+        const now = new Date();
+        const windowStartCutoff = new Date(now.getTime() - 5 * 60 * 1000);
+        const blockedUntil = new Date(now.getTime() + 5 * 60 * 1000);
+
+        await this.guestLoginAttemptModel.findOneAndUpdate(
+            { _id: ipHash },
+            [
+                {
+                    $set: {
+                        windowStartedAt: {
+                            $cond: [
+                                {
+                                    $or: [
+                                        { $eq: [{ $ifNull: ['$windowStartedAt', null] }, null] },
+                                        { $lte: ['$windowStartedAt', windowStartCutoff] },
+                                    ],
+                                },
+                                now,
+                                '$windowStartedAt',
+                            ],
+                        },
+                        failedAttempts: {
+                            $cond: [
+                                {
+                                    $or: [
+                                        { $eq: [{ $ifNull: ['$windowStartedAt', null] }, null] },
+                                        { $lte: ['$windowStartedAt', windowStartCutoff] },
+                                    ],
+                                },
+                                1,
+                                { $add: [{ $ifNull: ['$failedAttempts', 0] }, 1] },
+                            ],
+                        },
+                    },
+                },
+                {
+                    $set: {
+                        blockedUntil: { $cond: [{ $gte: ['$failedAttempts', 5] }, blockedUntil, null] },
+                        expiresAt: new Date(now.getTime() + 10 * 60 * 1000),
+                    },
+                },
+            ],
+            { upsert: true, new: true },
+        ).exec();
     }
 
     async revokeGuestCode(id: string) {

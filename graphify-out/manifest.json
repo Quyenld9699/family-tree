@@ -110,27 +110,27 @@
     "semantic_hash": "811d97863445278ee27a5598a01cc16f"
   },
   "backend/src/main.ts": {
-    "mtime": 1796221168.8688643,
-    "seen": 1796225049.5179188,
-    "ast_hash": "54d62ae28e4c57b62172bc55bb713007",
-    "semantic_hash": "54d62ae28e4c57b62172bc55bb713007"
+    "mtime": 1796289375.8941233,
+    "seen": 1796289388.119927,
+    "ast_hash": "8b25fb28c7e0c80396e02a8303d939b5",
+    "semantic_hash": ""
   },
   "backend/src/modules/auth/auth.controller.ts": {
-    "mtime": 1796267332.0324616,
-    "seen": 1796267409.1502378,
-    "ast_hash": "a08bb1a5a77315ebe9e1a30b687f77c3",
+    "mtime": 1796289375.893121,
+    "seen": 1796289388.119927,
+    "ast_hash": "dec025be30490dbf1412d4c5419f3174",
     "semantic_hash": ""
   },
   "backend/src/modules/auth/auth.module.ts": {
-    "mtime": 1796221168.906376,
-    "seen": 1796225049.5179188,
-    "ast_hash": "7e32490cf7fe141d57eab6d4f81f0259",
-    "semantic_hash": "7e32490cf7fe141d57eab6d4f81f0259"
+    "mtime": 1796289375.893121,
+    "seen": 1796289388.119927,
+    "ast_hash": "901b961fd7a11acd5e81c8588a6a7326",
+    "semantic_hash": ""
   },
   "backend/src/modules/auth/auth.service.ts": {
-    "mtime": 1796267332.0324616,
-    "seen": 1796267409.1502378,
-    "ast_hash": "9662503d25589a2d6f2af4d77908733c",
+    "mtime": 1796289420.5546446,
+    "seen": 1796289425.7761335,
+    "ast_hash": "d8c4062a2f15ed23282405e8e4d0ed78",
     "semantic_hash": ""
   },
   "backend/src/modules/auth/dto/login.dto.ts": {
@@ -434,10 +434,10 @@
     "semantic_hash": "3f2c32509b53c60761336fae10f3bc9f"
   },
   "backend/src/server.ts": {
-    "mtime": 1796221168.8856437,
-    "seen": 1796225049.521489,
-    "ast_hash": "7a58b91cf0c174e3db5abcc93808a2e5",
-    "semantic_hash": "7a58b91cf0c174e3db5abcc93808a2e5"
+    "mtime": 1796289375.8951228,
+    "seen": 1796289388.119927,
+    "ast_hash": "cd1a936124c918483fa5362156c10a16",
+    "semantic_hash": ""
   },
   "backend/test/app.e2e-spec.ts": {
     "mtime": 1796221169.089944,
@@ -1319,6 +1319,12 @@
     "mtime": 1796270703.387361,
     "seen": 1796271235.0811305,
     "ast_hash": "b0b57c5892dbfbacb6576dedb713756e",
+    "semantic_hash": ""
+  },
+  "backend/src/modules/auth/schemas/guest-login-attempt.schema.ts": {
+    "mtime": 1796289395.0487387,
+    "seen": 1796289401.5110998,
+    "ast_hash": "617cdc9178c895313c79baabe715810f",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {

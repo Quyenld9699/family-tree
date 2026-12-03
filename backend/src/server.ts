@@ -10,6 +10,7 @@ let app;
 const bootstrap = async () => {
     if (!app) {
         const expressApp = express();
+        expressApp.set('trust proxy', 1);
         app = await NestFactory.create(AppModule, new ExpressAdapter(expressApp));
 
         app.useGlobalPipes(

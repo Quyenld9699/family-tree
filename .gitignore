@@ -1,3 +1,6 @@
 # Graphify runtime caches; keep graph.json, GRAPH_REPORT.md and graph.html versionable.
 /graphify-out/cache/
 /graphify-out/.graphify_partition_cache.json
+
+# Local MongoDB backups can contain private family data.
+/backup database/

@@ -1,10 +1,11 @@
-import { Controller, Post, Body, UseGuards, Get, Delete, Param, Request } from '@nestjs/common';
+import { Controller, Post, Body, UseGuards, Get, Delete, Param, Req } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './dto/login.dto.js';
 import { AuthGuard } from '@nestjs/passport';
 import { RolesGuard } from '../../common/guards/roles.guard.js';
 import { Roles } from '../../common/decorators/roles.decorator.js';
 import { UserRoles } from '../../constants/index.js';
+import type { Request as ExpressRequest } from 'express';
 
 @Controller('auth')
 export class AuthController {
@@ -16,8 +17,8 @@ export class AuthController {
     }
 
     @Post('login-guest')
-    async loginGuest(@Body('code') code: string) {
-        return this.authService.loginGuest(code);
+    async loginGuest(@Body('code') code: string, @Req() request: ExpressRequest) {
+        return this.authService.loginGuest(code, request.ip || request.socket.remoteAddress || 'unknown');
     }
 
     @UseGuards(AuthGuard('jwt'), RolesGuard)

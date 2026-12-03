@@ -8,13 +8,17 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtStrategy } from './jwt.strategy.js';
 import { MongooseModule } from '@nestjs/mongoose';
 import { GuestCode, GuestCodeSchema } from './schemas/guest-code.schema.js';
+import { GuestLoginAttempt, GuestLoginAttemptSchema } from './schemas/guest-login-attempt.schema.js';
 
 @Module({
     imports: [
         UserModule,
         PassportModule,
         ConfigModule,
-        MongooseModule.forFeature([{ name: GuestCode.name, schema: GuestCodeSchema }]),
+        MongooseModule.forFeature([
+            { name: GuestCode.name, schema: GuestCodeSchema },
+            { name: GuestLoginAttempt.name, schema: GuestLoginAttemptSchema },
+        ]),
         JwtModule.registerAsync({
             imports: [ConfigModule],
             useFactory: async (configService: ConfigService) => {
