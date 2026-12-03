@@ -6,7 +6,7 @@ import RelationshipNode from 'src/components/RelationshipNode/RelationshipNode';
 import { Person } from 'src/services/personService';
 import { SpouseWithDetails } from 'src/services/spouseService';
 import { ParentChildWithDetails } from 'src/services/parentChildService';
-import { buildGenerations, buildChildrenByParentMap } from 'src/views/utils/generationBuilder';
+import { buildGenerations } from 'src/views/utils/generationBuilder';
 import { calculateNodePositions } from 'src/views/utils/positionCalculator';
 import { renderFamilyTree } from 'src/views/utils/nodeRenderer';
 import { useAuth } from 'src/context/AuthContext';
@@ -95,12 +95,8 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
         // Build generations
         const { generations, personGeneration } = buildGenerations(ROOT_PERSON_ID!, personMap, spouseMap, childrenMap, searchGenerations || undefined);
 
-        // Build children by parent map
-        const lastGenIndex = generations.length - 1;
-        const childrenByParent = buildChildrenByParentMap(generations, lastGenIndex, spouseMap, childrenMap, personMap);
-
         // Calculate positions
-        const { nodeXPositions, relationshipXPositions, spouseNodeXPositions } = calculateNodePositions(generations, spouseMap, childrenMap, personGeneration, childrenByParent, personMap);
+        const { nodeXPositions, relationshipXPositions, spouseNodeXPositions } = calculateNodePositions(generations, spouseMap, childrenMap, personGeneration, personMap);
 
         // Render tree
         const tree = renderFamilyTree(generations, spouseMap, childrenMap, personGeneration, nodeXPositions, relationshipXPositions, spouseNodeXPositions);

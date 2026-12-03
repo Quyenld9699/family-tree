@@ -1,7 +1,7 @@
 import type { Person } from 'src/services/personService';
 import type { SpouseWithDetails } from 'src/services/spouseService';
 import type { ParentChildWithDetails } from 'src/services/parentChildService';
-import { sortSpouses, sortChildrenByBirthDate, getChildId } from '../utils/treeHelpers';
+import { sortSpouses, getChildId } from '../utils/treeHelpers';
 
 /**
  * Build generations array from persons, starting from root
@@ -90,38 +90,4 @@ export const buildGenerations = (
     }
 
     return { generations, personGeneration };
-};
-
-/**
- * Build children map grouped by parent spouse
- */
-export const buildChildrenByParentMap = (
-    generations: Person[][],
-    lastGenIndex: number,
-    spouseMap: Map<string, SpouseWithDetails[]>,
-    childrenMap: Map<string, ParentChildWithDetails[]>,
-    personMap: Map<string, Person>,
-): Map<string, string[]> => {
-    const childrenByParent = new Map<string, string[]>();
-
-    if (lastGenIndex > 0) {
-        const prevGen = generations[lastGenIndex - 1];
-
-        prevGen.forEach((parent) => {
-            const parentSpouses = spouseMap.get(parent._id!) || [];
-            const sortedSpouses = sortSpouses(parentSpouses);
-
-            sortedSpouses.forEach((spouse) => {
-                const children = childrenMap.get(spouse._id!) || [];
-                const sortedChildren = sortChildrenByBirthDate(children, personMap);
-                const childIds = sortedChildren.map((pc) => getChildId(pc)).filter((id) => id) as string[];
-
-                if (childIds.length > 0) {
-                    childrenByParent.set(spouse._id!, childIds);
-                }
-            });
-        });
-    }
-
-    return childrenByParent;
 };

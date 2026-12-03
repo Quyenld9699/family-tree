@@ -35,7 +35,6 @@ export const calculateNodePositions = (
     spouseMap: Map<string, SpouseWithDetails[]>,
     childrenMap: Map<string, ParentChildWithDetails[]>,
     personGeneration: Map<string, number>,
-    childrenByParent: Map<string, string[]>,
     personMap: Map<string, Person>,
 ): PositionMaps => {
     const nodeXPositions = new Map<string, number>();
@@ -96,8 +95,7 @@ export const calculateNodePositions = (
                 childrenTotalWidth = childLayouts.reduce((sum, child) => sum + child.width, 0) + (childLayouts.length - 1) * HORIZONTAL_GAP;
 
                 // Calculate center of children group (midpoint of first and last child centers)
-                let currentX = 0;
-                const firstChildCenter = currentX + childLayouts[0].center;
+                const firstChildCenter = childLayouts[0].center;
 
                 // Calculate last child center
                 let lastChildX = 0;

@@ -3,6 +3,8 @@ import type { Person } from 'src/services/personService';
 import type { SpouseWithDetails } from 'src/services/spouseService';
 import type { ParentChildWithDetails } from 'src/services/parentChildService';
 
+const sortedSpouseCache = new WeakMap<SpouseWithDetails[], SpouseWithDetails[]>();
+
 /**
  * Map gender value to Gender enum
  */
@@ -20,6 +22,9 @@ export const mapGender = (genderValue: any): Gender => {
 export const sortSpouses = (spouses: SpouseWithDetails[]): SpouseWithDetails[] => {
     if (spouses.length === 0) return [];
 
+    const cached = sortedSpouseCache.get(spouses);
+    if (cached) return cached;
+
     // We need to know which person we are sorting for to know whether to use wifeOrder or husbandOrder.
     // However, this helper function doesn't take the personId.
     // But usually, a list of spouses for a person will have that person as common.
@@ -29,7 +34,7 @@ export const sortSpouses = (spouses: SpouseWithDetails[]): SpouseWithDetails[] =
     // Let's try to detect which field varies more or just sort by both?
     // If we sort by wifeOrder first, then husbandOrder.
 
-    return [...spouses].sort((a, b) => {
+    const sorted = [...spouses].sort((a, b) => {
         const aWifeOrder = a.wifeOrder || 0;
         const bWifeOrder = b.wifeOrder || 0;
         const aHusbandOrder = a.husbandOrder || 0;
@@ -55,13 +60,15 @@ export const sortSpouses = (spouses: SpouseWithDetails[]): SpouseWithDetails[] =
         }
         return 0;
     });
+    sortedSpouseCache.set(spouses, sorted);
+    return sorted;
 };
 
 /**
  * Sort children by birth date
  */
 export const sortChildrenByBirthDate = (children: ParentChildWithDetails[], personMap: Map<string, Person>): ParentChildWithDetails[] => {
-    return children.sort((a, b) => {
+    return [...children].sort((a, b) => {
         const childA = typeof a.child === 'string' ? personMap.get(a.child) : a.child;
         const childB = typeof b.child === 'string' ? personMap.get(b.child) : b.child;
 
