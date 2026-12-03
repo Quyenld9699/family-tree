@@ -1,8 +1,8 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common';
+import { ConflictException, Injectable, NotFoundException, UnauthorizedException, BadRequestException } from '@nestjs/common';
 import { UserService } from '../user/user.service.js';
 import { JwtService } from '@nestjs/jwt';
 import { InjectModel } from '@nestjs/mongoose';
-import { Model } from 'mongoose';
+import { Model, isValidObjectId } from 'mongoose';
 import { GuestCode, GuestCodeDocument } from './schemas/guest-code.schema.js';
 import * as bcrypt from 'bcrypt';
 import { LoginDto } from './dto/login.dto.js';
@@ -86,6 +86,17 @@ export class AuthService {
 
     async revokeGuestCode(id: string) {
         return this.guestCodeModel.findByIdAndUpdate(id, { isActive: false }, { new: true });
+    }
+
+    async deleteRevokedGuestCode(id: string) {
+        if (!isValidObjectId(id)) throw new BadRequestException('Invalid guest code ID.');
+
+        const deleted = await this.guestCodeModel.findOneAndDelete({ _id: id, isActive: false }).exec();
+        if (deleted) return { message: 'Revoked guest code deleted successfully.' };
+
+        const existing = await this.guestCodeModel.findById(id).select({ isActive: 1 }).lean().exec();
+        if (!existing) throw new NotFoundException('Guest code not found.');
+        throw new ConflictException('Only revoked guest codes can be permanently deleted.');
     }
 
     async listGuestCodes() {

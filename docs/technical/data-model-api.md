@@ -125,6 +125,7 @@ Tất cả đường dẫn bên dưới có prefix `/api/v1`. Các route Person/
 | POST | `/auth/guest-code` | Admin | Tạo code với duration, note và role view/edit. |
 | GET | `/auth/guest-code` | Admin | Liệt kê code. |
 | DELETE | `/auth/guest-code/:id` | Admin | Thu hồi code. |
+| DELETE | `/auth/guest-code/:id/permanent` | Admin | Xóa vĩnh viễn record chỉ khi code đã bị thu hồi (`isActive=false`). |
 
 ### Users
 

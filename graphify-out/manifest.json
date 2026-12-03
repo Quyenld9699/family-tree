@@ -116,10 +116,10 @@
     "semantic_hash": "54d62ae28e4c57b62172bc55bb713007"
   },
   "backend/src/modules/auth/auth.controller.ts": {
-    "mtime": 1796221168.9023826,
-    "seen": 1796225049.5179188,
-    "ast_hash": "041655353194eae543ec063075dc1027",
-    "semantic_hash": "041655353194eae543ec063075dc1027"
+    "mtime": 1796267332.0324616,
+    "seen": 1796267409.1502378,
+    "ast_hash": "a08bb1a5a77315ebe9e1a30b687f77c3",
+    "semantic_hash": ""
   },
   "backend/src/modules/auth/auth.module.ts": {
     "mtime": 1796221168.906376,
@@ -128,10 +128,10 @@
     "semantic_hash": "7e32490cf7fe141d57eab6d4f81f0259"
   },
   "backend/src/modules/auth/auth.service.ts": {
-    "mtime": 1796221168.910833,
-    "seen": 1796225049.5179188,
-    "ast_hash": "3303e7f9ca7f063b4e97cea8d12e68f2",
-    "semantic_hash": "3303e7f9ca7f063b4e97cea8d12e68f2"
+    "mtime": 1796267332.0324616,
+    "seen": 1796267409.1502378,
+    "ast_hash": "9662503d25589a2d6f2af4d77908733c",
+    "semantic_hash": ""
   },
   "backend/src/modules/auth/dto/login.dto.ts": {
     "mtime": 1763978168.6450043,
@@ -592,9 +592,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/GuestCodeModal/GuestCodeModal.tsx": {
-    "mtime": 1796233078.1951153,
-    "seen": 1796261310.202125,
-    "ast_hash": "bf366fb76f79ea6c49a456af0159302c",
+    "mtime": 1796267491.1822717,
+    "seen": 1796267497.5948389,
+    "ast_hash": "d0c2cadf3f054b9df76fb06dd9c46d06",
     "semantic_hash": ""
   },
   "frontend/src/components/LoadingOverlay/LoadingOverlay.tsx": {
@@ -751,10 +751,10 @@
     "semantic_hash": "a431dcdbf86ebe759c931c7251dce25a"
   },
   "frontend/src/services/authService.ts": {
-    "mtime": 1764067703.8348389,
-    "seen": 1796225049.524472,
-    "ast_hash": "5f4a9a3c1f3082cdebc760f9b7a5dfb2",
-    "semantic_hash": "5f4a9a3c1f3082cdebc760f9b7a5dfb2"
+    "mtime": 1796267332.0324616,
+    "seen": 1796267409.1502378,
+    "ast_hash": "7ee737221889ba7fcb87e24ab45ecbb9",
+    "semantic_hash": ""
   },
   "frontend/src/services/baseUrl.ts": {
     "mtime": 1763981521.620819,
@@ -1190,9 +1190,9 @@
     "semantic_hash": ""
   },
   "docs/business/rules-and-flows.md": {
-    "mtime": 1796261938.198858,
-    "seen": 1796265123.252935,
-    "ast_hash": "a3b69a961d3f0772042be53c51399912",
+    "mtime": 1796267439.1122317,
+    "seen": 1796267497.5958421,
+    "ast_hash": "80b2ff9532d4a610242600fda9e6c821",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-03-cloudinary-gallery.md": {
@@ -1220,9 +1220,9 @@
     "semantic_hash": ""
   },
   "docs/technical/data-model-api.md": {
-    "mtime": 1796266221.5671668,
-    "seen": 1796266261.026645,
-    "ast_hash": "f21fa38f1e2f7170cf6f0a723e71066e",
+    "mtime": 1796267439.1112309,
+    "seen": 1796267497.5958421,
+    "ast_hash": "c888100c143ce0894cda802a05695003",
     "semantic_hash": ""
   },
   "docs/technical/frontend-and-tree.md": {

@@ -51,6 +51,12 @@ Quyền đọc trên API vẫn cần JWT; dữ liệu public được thực hi�
 3. Role `view` thành JWT `guest`; role `edit` thành JWT `editor`.
 4. Frontend lưu JWT vào cookie `token` trong 7 ngày; sau login, React Query cache được xóa để fetch dữ liệu thật.
 
+### Admin quản lý guest code
+
+- Hủy mã đặt `isActive=false`, giữ lại record để tra cứu.
+- Admin có thể xóa vĩnh viễn record đã hủy trong modal quản lý mã khách. Backend chỉ xóa khi record vẫn ở trạng thái đã hủy; mã đang hoạt động bị từ chối.
+- Xóa record không thu hồi JWT đã phát trước đó; JWT vẫn tuân theo thời hạn token hiện tại.
+
 ### Editor/admin cập nhật gia phả
 
 1. Tạo hoặc sửa Person.

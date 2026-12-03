@@ -84,6 +84,10 @@ class AuthService {
     async revokeGuestCode(id: string) {
         return api.delete(`/auth/guest-code/${id}`);
     }
+
+    async deleteRevokedGuestCode(id: string) {
+        return api.delete(`/auth/guest-code/${id}/permanent`);
+    }
 }
 
 export default new AuthService();

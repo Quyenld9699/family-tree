@@ -40,4 +40,11 @@ export class AuthController {
     async revokeGuestCode(@Param('id') id: string) {
         return this.authService.revokeGuestCode(id);
     }
+
+    @UseGuards(AuthGuard('jwt'), RolesGuard)
+    @Roles(UserRoles.ADMIN)
+    @Delete('guest-code/:id/permanent')
+    async deleteRevokedGuestCode(@Param('id') id: string) {
+        return this.authService.deleteRevokedGuestCode(id);
+    }
 }
