@@ -3,6 +3,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 import { Button } from 'src/components/ui/button';
+import { Tooltip, TooltipContent, TooltipTrigger } from 'src/components/ui/tooltip';
 import { EventNotification } from 'src/services/eventService';
 import { Bell } from 'lucide-react';
 
@@ -58,24 +59,28 @@ export default function GioBellIcon({ notifications }: GioBellIconProps) {
 
     return (
         <div className="relative" ref={panelRef}>
-            <Button
-                onClick={() => setIsOpen((v) => !v)}
-                variant="outline"
-                size="icon-lg"
-                className={count > 0 ? 'border-brand-ochre text-brand-ochre' : 'text-muted-foreground'}
-                title={count > 0 ? `${count} sự kiện sắp tới` : 'Lịch sự kiện'}
-                aria-label={count > 0 ? `${count} sự kiện sắp tới` : 'Lịch sự kiện'}
-            >
-                <Bell className="size-4" aria-hidden="true" />
-                {count > 0 && (
-                    <span
-                        className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full text-[10px] font-bold"
-                        style={{ backgroundColor: '#c0392b', color: '#ffffff' }}
+            <Tooltip>
+                <TooltipTrigger render={
+                    <Button
+                        onClick={() => setIsOpen((v) => !v)}
+                        variant="ghost"
+                        size="icon-lg"
+                        className={count > 0 ? 'cursor-pointer rounded-lg text-brand-ochre hover:bg-brand-ochre/10' : 'cursor-pointer rounded-lg text-muted-foreground'}
+                        aria-label={count > 0 ? `${count} sự kiện sắp tới` : 'Lịch sự kiện'}
                     >
-                        {count > 9 ? '9+' : count}
-                    </span>
-                )}
-            </Button>
+                        <Bell className="size-4" aria-hidden="true" />
+                        {count > 0 && (
+                            <span
+                                className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 flex items-center justify-center rounded-full text-[10px] font-bold"
+                                style={{ backgroundColor: '#c0392b', color: '#ffffff' }}
+                            >
+                                {count > 9 ? '9+' : count}
+                            </span>
+                        )}
+                    </Button>
+                } />
+                <TooltipContent side="bottom">{count > 0 ? `${count} sự kiện sắp tới` : 'Lịch sự kiện'}</TooltipContent>
+            </Tooltip>
 
             {isOpen && (
                 <div

@@ -385,7 +385,9 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                             Giới tính <span style={{ color: '#ef4444' }}>*</span>
                                         </label>
                                         <Select value={String(editForm.gender ?? Gender.MALE)} onValueChange={(value) => setEditForm((prev) => ({ ...prev, gender: Number(value) as 0 | 1 }))}>
-                                            <SelectTrigger aria-label="Giới tính" className="w-full"><SelectValue /></SelectTrigger>
+                                            <SelectTrigger aria-label="Giới tính" className="w-full">
+                                                <SelectValue>{editForm.gender === Gender.MALE ? 'Nam' : 'Nữ'}</SelectValue>
+                                            </SelectTrigger>
                                             <SelectContent>
                                                 <SelectItem value={String(Gender.MALE)}>Nam</SelectItem>
                                                 <SelectItem value={String(Gender.FEMALE)}>Nữ</SelectItem>

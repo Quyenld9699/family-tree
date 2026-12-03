@@ -1,4 +1,4 @@
-import { Background, BackgroundVariant, MiniMap, ReactFlow, Controls } from '@xyflow/react';
+import { Background, BackgroundVariant, MiniMap, ReactFlow } from '@xyflow/react';
 import { useMemo, memo, useSyncExternalStore } from 'react';
 import React from 'react';
 import PersonNode from 'src/components/PersonNode/PersonNode';
@@ -139,7 +139,6 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
             <ReactFlow nodeTypes={nodeTypes} nodes={nodes} edges={edges} minZoom={0.05} panOnScroll zoomOnPinch>
                 {isDesktopViewport && nodes.length <= MAX_MINIMAP_NODES && <MiniMap />}
                 <TreePersonFinder people={visiblePeople} />
-                <Controls showInteractive={false} />
                 <Background variant={BackgroundVariant.Lines} gap={12} size={1} />
             </ReactFlow>
         </NodeClickContext.Provider>

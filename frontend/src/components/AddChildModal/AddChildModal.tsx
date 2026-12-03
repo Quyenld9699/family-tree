@@ -163,7 +163,9 @@ export default function AddChildModal({ isOpen, onClose, onSuccess, spouseId }: 
                     <div className="w-28 flex-shrink-0">
                         <label className="clay-label">Tìm theo</label>
                         <Select value={searchType} onValueChange={(value) => handleSearchTypeChange(value as 'name' | 'cccd')}>
-                            <SelectTrigger aria-label="Tìm theo" className="w-full"><SelectValue /></SelectTrigger>
+                            <SelectTrigger aria-label="Tìm theo" className="w-full">
+                                <SelectValue>{searchType === 'name' ? 'Tên' : 'CCCD'}</SelectValue>
+                            </SelectTrigger>
                             <SelectContent><SelectItem value="name">Tên</SelectItem><SelectItem value="cccd">CCCD</SelectItem></SelectContent>
                         </Select>
                     </div>

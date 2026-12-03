@@ -1,22 +1,22 @@
 # Graph Report - family-tree  (2026-12-03)
 
 ## Corpus Check
-- 183 files · ~84,288 words
+- 183 files · ~84,558 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 9, .example 1, .ico 1)
 
 ## Summary
-- 1368 nodes · 3346 edges · 93 communities (52 shown, 41 thin omitted)
+- 1368 nodes · 3380 edges · 94 communities (52 shown, 42 thin omitted)
 - Extraction: 98% EXTRACTED · 2% INFERRED · 0% AMBIGUOUS · INFERRED: 79 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `87d4d242`
+- Built from commit: `f179fbc9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- FamilyTreeFlow.tsx
+- layout.tsx
 - AuthService
 - EventsView.tsx
 - sidebar.tsx
@@ -32,10 +32,10 @@
 - auth.module.ts
 - compilerOptions
 - AdminGalleryQueryDto
-- Person
+- WorkspaceShell.tsx
 - backend/package.json
 - EventController
-- FamilyTreeFlow.tsx
+- SearchBar
 - Roles
 - compilerOptions
 - LunarInstance
@@ -43,14 +43,14 @@
 - eventOccurrence.ts
 - dependencies
 - error.ts
-- Person
+- sheet.tsx
 - PersonsView.tsx
-- Root.tsx
+- Tooltip
 - scripts
 - event.service.ts
 - Solar
 - PersonNode.tsx
-- EventsView.tsx
+- Button
 - export-data.js
 - event.controller.ts
 - UserController
@@ -74,23 +74,23 @@
 - GalleryService
 - AppService
 - @nestjs/cli@12.0.15
-- Root.tsx
+- EventsView
 - vercel.json
 - EventService
 - postcss.config.mjs
 - CreatePersonDto
 - SelectContent
-- PersonListView.tsx
-- Button
+- PersonDetailModal.tsx
+- TreePersonFinder.tsx
 - Lunar
 - Solar
 - EventTrigger
 - @types/jest@29.5.14
 - tailwind-merge@^3.7.3
-- positionCalculator.ts
+- Person
 - @types/js-cookie@^3.0.6
 - AddSpouseModal
-- formatDateDdMmYyyy
+- Root.tsx
 - lunarParts.ts
 - RolesGuard
 - supertest
@@ -105,6 +105,7 @@
 - @typescript-eslint/parser@8.74.0
 - @types/supertest@7.2.1
 - @typescript-eslint/eslint-plugin@8.74.0
+- SidebarContextProps
 
 ## God Nodes (most connected - your core abstractions)
 1. `Button()` - 64 edges
@@ -115,45 +116,45 @@
 6. `Roles()` - 35 edges
 7. `lucide-react` - 31 edges
 8. `GalleryManagement()` - 30 edges
-9. `SelectContent()` - 29 edges
-10. `formatDateDdMmYyyy()` - 29 edges
+9. `formatDateDdMmYyyy()` - 29 edges
+10. `SelectContent()` - 29 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `LayoutSpouse` --references--> `SpouseWithDetails`  [EXTRACTED]
-  frontend/src/views/utils/positionCalculator.ts → frontend/src/services/spouseService.ts
 - `SidebarInput()` --calls--> `Input()`  [EXTRACTED]
   frontend/src/components/ui/sidebar.tsx → frontend/src/components/ui/input.tsx
-- `GalleryImageCard()` --calls--> `Checkbox()`  [EXTRACTED]
-  frontend/src/views/GalleryManagement/GalleryImageCard.tsx → frontend/src/components/ui/checkbox.tsx
-- `GalleryPage()` --calls--> `GalleryManagement()`  [EXTRACTED]
-  frontend/src/app/gallery/page.tsx → frontend/src/views/GalleryManagement/GalleryManagement.tsx
-- `GalleryManagement()` --calls--> `Button()`  [EXTRACTED]
-  frontend/src/views/GalleryManagement/GalleryManagement.tsx → frontend/src/components/ui/button.tsx
+- `getSpouseLabel()` --calls--> `formatDateDdMmYyyy()`  [EXTRACTED]
+  frontend/src/components/ParentChildForm/ParentChildForm.tsx → frontend/src/utils/dateUtils.ts
+- `getBirthDate()` --calls--> `formatDateDdMmYyyy()`  [EXTRACTED]
+  frontend/src/components/PersonListView/PersonListView.tsx → frontend/src/utils/dateUtils.ts
+- `AddPersonModal()` --calls--> `DateInput()`  [EXTRACTED]
+  frontend/src/components/AddPersonModal/AddPersonModal.tsx → frontend/src/components/DateInput/DateInput.tsx
+- `AddPersonModal()` --calls--> `Modal()`  [EXTRACTED]
+  frontend/src/components/AddPersonModal/AddPersonModal.tsx → frontend/src/components/Modal/Modal.tsx
 
 ## Import Cycles
 - None detected.
 
-## Communities (93 total, 41 thin omitted)
+## Communities (94 total, 42 thin omitted)
 
-### Community 0 - "FamilyTreeFlow.tsx"
-Cohesion: 0.19
-Nodes (15): DEFAULT_EDGE_STYLE, EDGE_STYLE, GEN_GAP, GEN_VERTICAL_SPACE, GENERATION_BOX_STYLE, GROUP_PADDING, OFFSET_PERSON, OFFSET_RELATIONSHIP (+7 more)
+### Community 0 - "layout.tsx"
+Cohesion: 0.17
+Nodes (10): metadata, RootLayout(), viewport, Providers(), KEYWORD, SITE_DESCRIPTION, SITE_TITLE, SITE_URL (+2 more)
 
 ### Community 1 - "AuthService"
 Cohesion: 0.14
 Nodes (3): Roles(), AuthController, AuthService
 
 ### Community 2 - "EventsView.tsx"
-Cohesion: 0.13
-Nodes (16): EventsPage(), GioBellIconProps, useEvents(), CreateEventInput, EventCalendar, EventNotification, eventService, EventSourceType (+8 more)
+Cohesion: 0.17
+Nodes (12): DaysLabel(), GioBellIcon(), GioBellIconProps, typeLabel(), useEvents(), CreateEventInput, EventCalendar, EventNotification (+4 more)
 
 ### Community 3 - "sidebar.tsx"
-Cohesion: 0.05
-Nodes (48): metadata, RootLayout(), viewport, Providers(), Separator(), SheetDescription(), Sidebar(), SidebarContent() (+40 more)
+Cohesion: 0.13
+Nodes (10): Separator(), SidebarContext, SidebarInput(), sidebarMenuButtonVariants, SidebarMenuSkeleton(), SidebarRail(), SidebarSeparator(), useSidebar() (+2 more)
 
 ### Community 4 - "GalleryManagement.tsx"
 Cohesion: 0.06
-Nodes (47): GalleryPage(), GuestCode, GuestCodeModal(), formatDate(), GuestCodeModalProps, isExpired(), Dialog(), DialogContent() (+39 more)
+Nodes (42): GalleryPage(), GuestCode, GuestCodeModal(), formatDate(), GuestCodeModalProps, isExpired(), Dialog(), DialogContent() (+34 more)
 
 ### Community 7 - "UserRoles"
 Cohesion: 0.15
@@ -183,17 +184,17 @@ Nodes (14): @nestjs/config@12.1.1, @nestjs/jwt@12.0.5, @nestjs/passport@12.0.2, 
 Cohesion: 0.08
 Nodes (24): exclude, extends, compilerOptions, allowSyntheticDefaultImports, declaration, emitDecoratorMetadata, experimentalDecorators, forceConsistentCasingInFileNames (+16 more)
 
-### Community 16 - "Person"
-Cohesion: 0.23
-Nodes (6): api, LoginResponse, baseUrl, parentChildService, PersonWithGenerations, js-cookie
+### Community 16 - "WorkspaceShell.tsx"
+Cohesion: 0.22
+Nodes (16): SidebarContent(), SidebarFooter(), SidebarGroup(), SidebarGroupContent(), SidebarGroupLabel(), SidebarHeader(), SidebarInset(), SidebarMenu() (+8 more)
 
 ### Community 17 - "backend/package.json"
 Cohesion: 0.09
 Nodes (21): author, lunar-javascript@^1.7.7, passport@^0.7.0, reflect-metadata@^0.2.0, rxjs@^7.8.1, streamifier@^0.1.1, @types/streamifier@^0.1.2, description (+13 more)
 
-### Community 19 - "FamilyTreeFlow.tsx"
-Cohesion: 0.26
-Nodes (11): FamilyTreeFlow(), getIsDesktopViewport(), NodeClickContext, NodeClickHandlers, nodeTypes, RelationshipNodeRenderer(), subscribeToDesktopViewport(), RelationshipNode (+3 more)
+### Community 19 - "SearchBar"
+Cohesion: 0.24
+Nodes (5): LoadingOverlay(), LoadingOverlayProps, SearchBar(), FloatingControls(), FloatingControlsProps
 
 ### Community 21 - "compilerOptions"
 Cohesion: 0.10
@@ -219,17 +220,17 @@ Nodes (15): dependencies, bcrypt@^6.0.0, class-transformer@^0.5.1, class-validat
 Cohesion: 0.12
 Nodes (12): ErrorAcountNotActive, ErrorEmailRegisterExist, ErrorExpiredToken, ErrorUnauthorized, ReturnStatusCode, BAD_REQUEST, CREATED, EMAIL_REGISTER_EXIST (+4 more)
 
-### Community 27 - "Person"
-Cohesion: 0.20
-Nodes (14): AddSpouseModalProps, FamilyTreeFlowProps, ParentChildFormProps, PersonDetailModalProps, PersonFormProps, PersonListViewProps, RelationshipDetailModalProps, SpouseFormProps (+6 more)
+### Community 27 - "sheet.tsx"
+Cohesion: 0.27
+Nodes (7): Sheet(), SheetContent(), SheetDescription(), SheetHeader(), SheetOverlay(), SheetPortal(), Sidebar()
 
 ### Community 28 - "PersonsView.tsx"
-Cohesion: 0.10
-Nodes (28): nextConfig, next@16.4.6, PersonsPage(), LoadingOverlay(), LoadingOverlayProps, useFamilyData(), Pagination(), PaginationProps (+20 more)
+Cohesion: 0.14
+Nodes (23): PersonsPage(), useFamilyData(), isMale(), Pagination(), PaginationProps, PersonList(), PersonListProps, Toolbar() (+15 more)
 
-### Community 29 - "Root.tsx"
-Cohesion: 0.22
-Nodes (10): Home(), AddPersonButton(), AddPersonButtonProps, TopBar(), TopBarProps, Action, initialState, reducer() (+2 more)
+### Community 29 - "Tooltip"
+Cohesion: 0.27
+Nodes (12): AddPersonButton(), AddPersonButtonProps, SidebarMenuButton(), Tooltip(), TooltipContent(), TooltipTrigger(), UserMenu(), UserMenuProps (+4 more)
 
 ### Community 30 - "scripts"
 Cohesion: 0.13
@@ -247,9 +248,9 @@ Nodes (3): lunar-javascript, Lunar, Solar
 Cohesion: 0.11
 Nodes (21): @xyflow/react@12.4.3, DeceasedHalo(), DeceasedHaloProps, PersonNodeRenderer(), PersonNode, PersonNodeProps, TPersionNode, RelationshipNodeProps (+13 more)
 
-### Community 34 - "EventsView.tsx"
-Cohesion: 0.23
-Nodes (11): DAYS, daysUntilLabel(), EventCard(), EventKind, formatSolar(), getWeekdayLabel(), KIND_STYLES, KindStyle (+3 more)
+### Community 34 - "Button"
+Cohesion: 0.12
+Nodes (21): nextConfig, next@16.4.6, GuestLoginPage(), LoginPage(), ConfirmDialog(), ConfirmDialogProps, Button(), AuthContext (+13 more)
 
 ### Community 39 - "devDependencies"
 Cohesion: 0.12
@@ -272,12 +273,12 @@ Cohesion: 0.18
 Nodes (10): MONGO_INITDB_ROOT_PASSWORD, MONGO_INITDB_ROOT_USERNAME, environment, image, ports, volumes, services, mongodb (+2 more)
 
 ### Community 46 - "Input"
-Cohesion: 0.17
-Nodes (14): GuestLoginPage(), LoginPage(), DateInput(), Gallery(), GalleryProps, RelationshipDetailModal(), Input(), UserMenuProps (+6 more)
+Cohesion: 0.25
+Nodes (14): DateInput(), handleChange(), DateInputProps, Gallery(), GalleryProps, RelationshipDetailModal(), Input(), Spouse (+6 more)
 
 ### Community 47 - "PersonDetailModal.tsx"
-Cohesion: 0.18
-Nodes (18): AddChildModalProps, AddPersonModalProps, Modal(), ModalProps, Textarea(), Gender, FEMALE, MALE (+10 more)
+Cohesion: 0.14
+Nodes (20): AddChildModalProps, AddPersonModalProps, Modal(), ModalProps, SearchBarProps, buttonVariants, Textarea(), Gender (+12 more)
 
 ### Community 48 - "nest-cli.json"
 Cohesion: 0.33
@@ -311,57 +312,57 @@ Nodes (3): CloudinaryService, GalleryService, numberOrZero()
 Cohesion: 0.12
 Nodes (8): AppController, AppModule, AppService, EventModule, GalleryModule, PersonModule, @nestjs/common, @nestjs/core
 
-### Community 58 - "Root.tsx"
-Cohesion: 0.52
-Nodes (6): AddChildModal, AddPersonModal, AddSpouseModal, PersonDetailModal, RelationshipDetailModal, RootModals()
+### Community 58 - "EventsView"
+Cohesion: 0.36
+Nodes (7): EventsPage(), EventsView(), handleRefresh(), handleToggle(), refresh(), requestDelete(), requestSyncAll()
 
 ### Community 63 - "SelectContent"
-Cohesion: 0.13
-Nodes (16): AddChildModal(), AddPersonModal(), handleClose(), resetForm(), ParentChildForm(), PersonForm(), PersonListView(), Checkbox() (+8 more)
+Cohesion: 0.10
+Nodes (18): AddChildModal(), AddPersonModal(), handleClose(), resetForm(), ParentChildForm(), getSpouseLabel(), PersonForm(), PersonListView() (+10 more)
 
-### Community 64 - "PersonListView.tsx"
-Cohesion: 0.19
-Nodes (10): PAGE_SIZE_OPTIONS, PageSize, SpouseForm(), Avatar_Female, Avatar_Male, LOGO_APP, GenderValue, getGenderText() (+2 more)
+### Community 64 - "PersonDetailModal.tsx"
+Cohesion: 0.31
+Nodes (7): PAGE_SIZE_OPTIONS, PageSize, Avatar_Female, Avatar_Male, LOGO_APP, galleryService, lucide-react
 
-### Community 65 - "Button"
-Cohesion: 0.15
-Nodes (10): ConfirmDialog(), ConfirmDialogProps, normalizeSearch(), TreePersonFinder(), TreePersonFinderProps, TreePersonOption, SearchBar(), SearchBarProps (+2 more)
+### Community 65 - "TreePersonFinder.tsx"
+Cohesion: 0.40
+Nodes (4): normalizeSearch(), TreePersonFinder(), TreePersonFinderProps, TreePersonOption
 
 ### Community 70 - "EventTrigger"
 Cohesion: 0.33
 Nodes (6): EventTrigger, DAY_OF, ONE_DAY, ONE_MONTH, ONE_WEEK, WEEK_START
 
-### Community 73 - "positionCalculator.ts"
-Cohesion: 0.19
-Nodes (15): HORIZONTAL_GAP, buildGen(), renderPerson(), renderSpouseRelationship(), applyLayout(), calculateLayout(), LayoutNode, LayoutSpouse (+7 more)
+### Community 73 - "Person"
+Cohesion: 0.05
+Nodes (71): AddSpouseModalProps, FamilyTreeFlow(), FamilyTreeFlowProps, getIsDesktopViewport(), NodeClickContext, NodeClickHandlers, nodeTypes, RelationshipNodeRenderer() (+63 more)
 
 ### Community 76 - "AddSpouseModal"
 Cohesion: 0.33
 Nodes (3): AddSpouseModal(), handleSubmit(), validateOrder()
 
-### Community 77 - "formatDateDdMmYyyy"
-Cohesion: 0.22
-Nodes (11): handleChange(), DateInputProps, DaysLabel(), GioBellIcon(), typeLabel(), getSpouseLabel(), getBirthDate(), DateValue (+3 more)
+### Community 77 - "Root.tsx"
+Cohesion: 0.33
+Nodes (6): Home(), SetWorkspaceHeaderSlots, useWorkspaceHeaderSlots(), WorkspaceHeaderContext, WorkspaceHeaderSlots, Root()
 
 ## Knowledge Gaps
 - **32 isolated node(s):** `FEMALE`, `MALE`, `BAD_REQUEST`, `CREATED`, `EMAIL_REGISTER_EXIST` (+27 more)
   These have ≤1 connection - possible missing edges. (Counts symbols only; 484 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **41 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **42 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `@nestjs/common` connect `AppService` to `event.controller.ts`, `UserRoles`, `gallery.service.ts`, `backend/src/constants/index.ts`, `ParentChildService`, `gallery.module.ts`, `auth.module.ts`, `user.service.ts`, `backend/package.json`, `cloudinary.service.ts`, `mongoose`, `dependencies`, `error.ts`, `event.service.ts`?**
-  _High betweenness centrality (0.166) - this node is a cross-community bridge._
+  _High betweenness centrality (0.147) - this node is a cross-community bridge._
 - **What connects `FEMALE`, `MALE`, `BAD_REQUEST` to the rest of the system?**
   _32 weakly-connected nodes found - possible missing edges._
 - **Should `AuthService` be split into smaller, more focused modules?**
   _Cohesion score 0.13793103448275862 - nodes in this community are weakly interconnected._
-- **Why does `Roles()` connect `AuthService` to `event.controller.ts`, `CreatePersonDto`, `mongoose`, `UserController`, `ParentChildService`, `gallery.service.ts`, `backend/src/constants/index.ts`, `ParentChildService`, `user.service.ts`, `auth.module.ts`, `EventController`, `Roles`, `mongoose`?**
-  _High betweenness centrality (0.091) - this node is a cross-community bridge._
-- **Should `EventsView.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.13157894736842105 - nodes in this community are weakly interconnected._
-- **Why does `@nestjs/mongoose` connect `event.service.ts` to `UserRoles`, `gallery.service.ts`, `backend/src/constants/index.ts`, `ParentChildService`, `gallery.module.ts`, `auth.module.ts`, `user.service.ts`, `backend/package.json`, `mongoose`, `AppService`, `dependencies`?**
-  _High betweenness centrality (0.083) - this node is a cross-community bridge._
+- **Why does `mongoose` connect `ParentChildService` to `export-data.js`, `UserRoles`, `gallery.service.ts`, `backend/src/constants/index.ts`, `user.service.ts`, `gallery.module.ts`, `auth.module.ts`, `backend/package.json`, `mongoose`, `dependencies`, `event.service.ts`?**
+  _High betweenness centrality (0.097) - this node is a cross-community bridge._
 - **Should `sidebar.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.052313883299798795 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.13450292397660818 - nodes in this community are weakly interconnected._
+- **Why does `@nestjs/mongoose` connect `event.service.ts` to `UserRoles`, `gallery.service.ts`, `backend/src/constants/index.ts`, `ParentChildService`, `gallery.module.ts`, `auth.module.ts`, `user.service.ts`, `backend/package.json`, `mongoose`, `AppService`, `dependencies`?**
+  _High betweenness centrality (0.093) - this node is a cross-community bridge._
+- **Should `GalleryManagement.tsx` be split into smaller, more focused modules?**
+  _Cohesion score 0.06487434248977206 - nodes in this community are weakly interconnected._

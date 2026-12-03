@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Panel, useReactFlow } from '@xyflow/react';
-import { Search, UsersRound } from 'lucide-react';
+import { Maximize, Minus, Plus, Search, UsersRound } from 'lucide-react';
 import { Button } from 'src/components/ui/button';
 import { Input } from 'src/components/ui/input';
 
@@ -25,7 +25,7 @@ function normalizeSearch(value: string) {
 }
 
 export default function TreePersonFinder({ people }: TreePersonFinderProps) {
-    const { fitView } = useReactFlow();
+    const { fitView, zoomIn, zoomOut } = useReactFlow();
     const [isOpen, setIsOpen] = useState(false);
     const [search, setSearch] = useState('');
     const containerRef = useRef<HTMLDivElement>(null);
@@ -67,7 +67,7 @@ export default function TreePersonFinder({ people }: TreePersonFinderProps) {
     };
 
     return (
-        <Panel position="bottom-left" className="!pointer-events-auto !z-20" style={{ bottom: 118 }}>
+        <Panel position="bottom-left" className="!pointer-events-auto !z-20 !mb-5 !ml-5">
             <div ref={containerRef} className="relative">
                 {isOpen && (
                     <div
@@ -111,18 +111,31 @@ export default function TreePersonFinder({ people }: TreePersonFinderProps) {
                         </div>
                     </div>
                 )}
-                <Button
-                    type="button"
-                    variant="outline"
-                    size="icon-lg"
-                    onClick={() => setIsOpen((open) => !open)}
-                    aria-label="Tìm người trong cây gia phả"
-                    aria-haspopup="dialog"
-                    aria-expanded={isOpen}
-                    title="Tìm người trong cây gia phả"
-                >
-                    <Search className="size-4" aria-hidden="true" />
-                </Button>
+                <div className="flex flex-col items-center rounded-xl border border-border bg-card/95 p-1 shadow-lg backdrop-blur-sm">
+                    <Button
+                        type="button"
+                        variant={isOpen ? 'secondary' : 'ghost'}
+                        size="icon"
+                        className="size-9 cursor-pointer rounded-lg"
+                        onClick={() => setIsOpen((open) => !open)}
+                        aria-label="Tìm người trong cây gia phả"
+                        aria-haspopup="dialog"
+                        aria-expanded={isOpen}
+                        title="Tìm người trong cây gia phả"
+                    >
+                        <Search className="size-4" aria-hidden="true" />
+                    </Button>
+                    <div className="my-1 h-px w-6 bg-border" aria-hidden="true" />
+                    <Button type="button" variant="ghost" size="icon" className="size-9 cursor-pointer rounded-lg" onClick={() => void zoomIn({ duration: 180 })} aria-label="Phóng to cây gia phả" title="Phóng to">
+                        <Plus className="size-4" aria-hidden="true" />
+                    </Button>
+                    <Button type="button" variant="ghost" size="icon" className="size-9 cursor-pointer rounded-lg" onClick={() => void zoomOut({ duration: 180 })} aria-label="Thu nhỏ cây gia phả" title="Thu nhỏ">
+                        <Minus className="size-4" aria-hidden="true" />
+                    </Button>
+                    <Button type="button" variant="ghost" size="icon" className="size-9 cursor-pointer rounded-lg" onClick={() => void fitView({ duration: 250 })} aria-label="Căn vừa toàn bộ cây gia phả" title="Căn vừa màn hình">
+                        <Maximize className="size-4" aria-hidden="true" />
+                    </Button>
+                </div>
             </div>
         </Panel>
     );

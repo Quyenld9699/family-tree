@@ -118,7 +118,9 @@ export default function PersonForm({ isOpen, onClose, onSuccess, person }: Perso
                             value={formData.gender === Gender.MALE ? 'MALE' : 'FEMALE'}
                             onValueChange={(value) => setFormData((prev) => ({ ...prev, gender: value === 'MALE' ? Gender.MALE : Gender.FEMALE }))}
                         >
-                            <SelectTrigger aria-label="Giới tính" className="w-full"><SelectValue /></SelectTrigger>
+                            <SelectTrigger aria-label="Giới tính" className="w-full">
+                                <SelectValue>{formData.gender === Gender.MALE ? 'Nam' : 'Nữ'}</SelectValue>
+                            </SelectTrigger>
                             <SelectContent><SelectItem value="MALE">Nam</SelectItem><SelectItem value="FEMALE">Nữ</SelectItem></SelectContent>
                         </Select>
                     </div>

@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { User } from '../../services/authService';
 import { Button } from 'src/components/ui/button';
 import { LogOut, UserRound } from 'lucide-react';
+import { Tooltip, TooltipContent, TooltipTrigger } from 'src/components/ui/tooltip';
 
 interface UserMenuProps {
     user: User;
@@ -26,15 +27,20 @@ export default function UserMenu({ user, onLogout }: UserMenuProps) {
 
     return (
         <div className="relative" ref={menuRef}>
-            <Button
-                onClick={() => setIsOpen(!isOpen)}
-                variant="outline"
-                size="icon-lg"
-                title="Menu người dùng"
-                aria-label="Menu người dùng"
-            >
-                <UserRound className="size-5" aria-hidden="true" />
-            </Button>
+            <Tooltip>
+                <TooltipTrigger render={
+                    <Button
+                        onClick={() => setIsOpen(!isOpen)}
+                        variant="ghost"
+                        size="icon-lg"
+                        className="cursor-pointer rounded-lg"
+                        aria-label="Menu người dùng"
+                    >
+                        <UserRound className="size-5" aria-hidden="true" />
+                    </Button>
+                } />
+                <TooltipContent side="bottom">Menu tài khoản</TooltipContent>
+            </Tooltip>
 
             {isOpen && (
                 <div
