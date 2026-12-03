@@ -75,6 +75,7 @@ Phải xác minh cách tạo candidate bằng Cloudinary Node SDK hiện cài (`
 - Thanh tổng quan: số ảnh distinct và tổng dung lượng website từ Gallery collection; storage đã dùng/còn trống của Cloudinary account; credits usage/limit nếu có; nút refresh usage.
 - Thanh công cụ: search public ID/mô tả, folder, liên kết hồ sơ; sort dung lượng/ngày; switch grid/list; nút xóa/tối ưu cho ảnh được chọn.
 - Grid dùng thumbnail Cloudinary responsive, nền/theme shadcn. List dùng các cột preview, tên/public ID, format, kích thước px, dung lượng, ngày, tình trạng liên kết và actions.
+- Với asset WebP/Cloudinary, tránh chạy qua Next.js Image Optimization mặc định. Thumbnail dùng URL Cloudinary có transformation resize phù hợp kích thước hiển thị và `<Image unoptimized>`; preview ảnh gốc dùng URL hiện tại với `<Image unoptimized>`. Không thêm transform chất lượng lặp ở cả Next và Cloudinary.
 - Preview/details cho một ảnh hiển thị URL, public ID, format, dimensions, bytes và hồ sơ tham chiếu. Các dialog dùng shadcn Dialog/AlertDialog.
 - Bulk actions chỉ áp dụng các ảnh đã chọn trong trang đang xem, không ngầm chọn tất cả kết quả trên các trang. Xóa và thay ảnh cần confirm; trạng thái busy/partial/errors hiển thị theo từng asset.
 - Tối ưu mặc định giữ nguyên ảnh gốc theo bước compare; gợi ý preset resize 1920, 1280, 800 px, cho phép chọn “chỉ đổi WebP” không giới hạn kích thước.
@@ -82,6 +83,13 @@ Phải xác minh cách tạo candidate bằng Cloudinary Node SDK hiện cài (`
 ### Frontend service/types
 
 Thêm methods typed trong gallery service cho list, usage, optimize, admin delete. Asset DTO chỉ chứa field cần dùng (`publicId`, `secureUrl`, `format`, `bytes`, `width`, `height`, `createdAt`, folder, linkage, local Gallery IDs). Cursor opaque không được diễn giải ở frontend. Giữ nguyên các hàm gallery upload/get-by-person/get-by-spouse/delete hiện dùng trong modal hồ sơ.
+
+### Cloudinary images và Next.js Image
+
+- Mọi Cloudinary asset WebP hiển thị ở `/gallery` phải bypass Next image optimizer với prop `unoptimized`.
+- Thumbnail tạo URL resize/quality/format ở Cloudinary theo kích thước card/list; dùng `f_auto` cho delivery nếu hợp lệ với asset, nhưng không đồng thời bật optimizer của Next.
+- Preview ảnh gốc không thêm transformation chất lượng; giữ `unoptimized` để browser nhận trực tiếp từ Cloudinary.
+- Dùng helper URL hiện có nếu repo đã có; nếu chưa, thêm helper nhỏ để xây URL Cloudinary từ cloud name, public ID và transformation đã validate. Không tự nối lại transformation nhiều lớp.
 
 ## Phạm vi dữ liệu và tương thích
 
@@ -120,6 +128,7 @@ Thêm methods typed trong gallery service cho list, usage, optimize, admin delet
 - Ảnh Cloudinary không có Gallery record không xuất hiện; linkage hiển thị cho profile/avatar có thể nhận diện.
 - Xóa asset dọn Gallery/Person references đã biết.
 - Optimize tạo ảnh với public ID mới; giữ ảnh cũ khi candidate không nhỏ hơn; khi nhỏ hơn, đồng bộ Gallery metadata và Person avatar trước khi xóa ảnh cũ.
+- WebP thumbnail không đi qua Next optimizer; Cloudinary chỉ áp transformation kích thước/delivery một lần cho request.
 - Usage endpoint failure không làm hỏng danh sách; mutation failure giữ nhất quán best effort và hiển thị kết quả chính xác.
 - Không chạy frontend build hoặc test suite trừ khi người dùng yêu cầu; có thể chạy kiểm tra tĩnh phù hợp và backend build để kiểm tra compilation.
 
