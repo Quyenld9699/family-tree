@@ -372,5 +372,5 @@ Rules:
 - Dirty graphify-out/ files are expected after hooks or incremental updates; dirty graph files are not a reason to skip graphify. Only skip graphify if the task is about stale or incorrect graph output, or the user explicitly says not to use it.
 - If graphify-out/wiki/index.md exists, use it for broad navigation instead of raw source browsing.
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
-- After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
+- Every time code is changed in a way that affects runtime behavior, control/data flow, algorithms, variables, interfaces, or dependencies, run `graphify update .` immediately after the code change so the workspace graph stays current (AST-only, no API cost). Do not wait until the end of a multi-step task; update the graph after each relevant code change. Pure documentation or visual-only changes that do not affect code behavior do not require a graph update.
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.

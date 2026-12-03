@@ -7,6 +7,8 @@ import { Roles } from '../../common/decorators/roles.decorator.js';
 import { UserRoles } from '../../constants/index.js';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import type {} from 'multer';
+import { AdminGalleryQueryDto } from './dto/admin-gallery-query.dto.js';
+import { OptimizeGalleryImageDto } from './dto/optimize-gallery-image.dto.js';
 
 @ApiTags('Gallery')
 @ApiBearerAuth()
@@ -30,6 +32,36 @@ export class GalleryController {
     @Get('spouse/:id')
     async getBySpouse(@Param('id') id: string) {
         return this.galleryService.getImagesBySpouse(id);
+    }
+
+    @Get('admin/assets')
+    @Roles(UserRoles.ADMIN)
+    async getAdminAssets(@Query() query: AdminGalleryQueryDto) {
+        return this.galleryService.getAdminAssets(query);
+    }
+
+    @Get('admin/summary')
+    @Roles(UserRoles.ADMIN)
+    async getAdminSummary() {
+        return this.galleryService.getAdminSummary();
+    }
+
+    @Get('admin/usage')
+    @Roles(UserRoles.ADMIN)
+    async getAdminUsage(@Query() query: AdminGalleryQueryDto) {
+        return this.galleryService.getAdminUsage(query.refresh);
+    }
+
+    @Post('admin/assets/:id/optimize')
+    @Roles(UserRoles.ADMIN)
+    async optimizeAdminAsset(@Param('id') id: string, @Body() body: OptimizeGalleryImageDto) {
+        return this.galleryService.optimizeAdminAsset(id, body);
+    }
+
+    @Delete('admin/assets/:id')
+    @Roles(UserRoles.ADMIN)
+    async deleteAdminAsset(@Param('id') id: string) {
+        return this.galleryService.deleteAdminAsset(id);
     }
 
     @Delete(':id')

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useCallback, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { CalendarDays, KeyRound, LogIn, TreeDeciduous, UsersRound } from 'lucide-react';
+import { CalendarDays, Images, KeyRound, LogIn, TreeDeciduous, UsersRound } from 'lucide-react';
 import { useAuth } from 'src/context/AuthContext';
 import UserMenu from 'src/components/UserMenu/UserMenu';
 import GioBellIcon from 'src/components/GioBellIcon/GioBellIcon';
@@ -31,6 +31,7 @@ const navigation = [
     { href: '/', label: 'Cây gia phả', icon: TreeDeciduous },
     { href: '/persons', label: 'Thành viên', icon: UsersRound, requiresUser: true },
     { href: '/events', label: 'Lịch sự kiện', icon: CalendarDays },
+    { href: '/gallery', label: 'Thư viện ảnh', icon: Images, adminOnly: true },
 ];
 
 export default function WorkspaceShell({ children }: { children: React.ReactNode }) {
@@ -43,7 +44,7 @@ export default function WorkspaceShell({ children }: { children: React.ReactNode
 
     if (pathname === '/login' || pathname === '/guest-login') return children;
 
-    const visibleNavigation = navigation.filter((item) => !item.requiresUser || user);
+    const visibleNavigation = navigation.filter((item) => (!item.requiresUser || user) && (!item.adminOnly || isAdmin));
 
     return (
       <WorkspaceHeaderContext.Provider value={setHeaderSlots}>

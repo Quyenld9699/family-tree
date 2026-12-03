@@ -16,6 +16,24 @@ export class Gallery {
     @Prop({ required: true })
     publicId: string; // Cloudinary Public ID
 
+    @Prop({ min: 0 })
+    bytes?: number;
+
+    @Prop()
+    format?: string;
+
+    @Prop({ min: 0 })
+    width?: number;
+
+    @Prop({ min: 0 })
+    height?: number;
+
+    @Prop()
+    folder?: string;
+
+    @Prop({ default: true })
+    cloudinaryAvailable?: boolean;
+
     @Prop({ required: true, enum: GalleryType, default: GalleryType.IMAGE })
     type: GalleryType;
 
@@ -33,3 +51,4 @@ export class Gallery {
 }
 
 export const GallerySchema = SchemaFactory.createForClass(Gallery);
+GallerySchema.index({ type: 1, createdAt: -1, publicId: 1 });
