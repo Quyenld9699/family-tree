@@ -1,7 +1,7 @@
 'use client';
 import { Handle, Node, NodeProps, Position } from '@xyflow/react';
 import React, { memo } from 'react';
-import { Gender, RelationshipNodeSize } from 'src/constants';
+import { Gender, MALE_COLOR } from 'src/constants';
 import { SpouseInfo } from 'src/schema/Spouse';
 import { formatDateDdMmYyyy } from 'src/utils/dateUtils';
 
@@ -45,7 +45,9 @@ const RelationshipNode = memo(function RelationshipNode(props: RelationshipNodeP
                     transform: 'translate(-50%, -50%) rotate(45deg)',
                     backgroundColor: 'var(--card)',
                     border: '2px solid',
-                    borderColor: props.data.top === Gender.MALE ? '#1a3a3a #ff4d8b #ff4d8b #1a3a3a' : '#ff4d8b #1a3a3a #1a3a3a #ff4d8b',
+                    borderColor: props.data.top === Gender.MALE
+                        ? `${MALE_COLOR} #ff4d8b #ff4d8b ${MALE_COLOR}`
+                        : `#ff4d8b ${MALE_COLOR} ${MALE_COLOR} #ff4d8b`,
                     borderRadius: '4px',
                 }}
             />

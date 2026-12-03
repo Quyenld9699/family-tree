@@ -3,7 +3,7 @@
 import { Handle, Node, NodeProps, Position } from '@xyflow/react';
 import Image from 'next/image';
 import React, { memo } from 'react';
-import { PersonNodeHeight, PersonNodeWidth } from 'src/constants';
+import { MALE_COLOR, PersonNodeHeight, PersonNodeWidth } from 'src/constants';
 import { Avatar_Female, Avatar_Male } from 'src/constants/imagePaths';
 import { PersonInfo } from 'src/schema/PersonInfo';
 import { isMale } from 'src/utils/genderUtils';
@@ -30,7 +30,8 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
     };
 
     // Get avatar URL or default based on gender
-    const avatarSrc = props.data.avatar && props.data.avatar.trim() !== '' ? props.data.avatar : isMale(props.data.gender) ? Avatar_Male : Avatar_Female;
+    const male = isMale(props.data.gender);
+    const avatarSrc = props.data.avatar && props.data.avatar.trim() !== '' ? props.data.avatar : male ? Avatar_Male : Avatar_Female;
     const displayAvatarSrc = cloudinaryImageUrl(avatarSrc, { width: 100, height: 100 });
 
     // Format birth date
@@ -56,14 +57,14 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
 
     return (
         <div
-            className={`relative border-2 rounded-[12px] p-2 text-center cursor-pointer transition-all duration-150 hover:scale-[1.03]`}
+            className="relative rounded-[12px] border-2 p-2 text-center transition-all duration-150 hover:scale-[1.03]"
             style={{
                 minWidth: PersonNodeWidth,
                 maxWidth: PersonNodeWidth,
                 height: PersonNodeHeight,
                 backgroundColor: 'var(--card)',
-                borderColor: isMale(props.data.gender) ? '#1a3a3a' : '#ff4d8b',
-                boxShadow: isMale(props.data.gender) ? '0 0 0 1px rgba(26,58,58,0.08)' : '0 0 0 1px rgba(255,77,139,0.08)',
+                borderColor: male ? MALE_COLOR : '#ff4d8b',
+                boxShadow: male ? '0 0 0 1px rgba(96,165,250,0.12)' : '0 0 0 1px rgba(255,77,139,0.08)',
             }}
             onClick={handleClick}
         >
@@ -76,7 +77,7 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
                 unoptimized={displayAvatarSrc !== avatarSrc}
                 className={`rounded-full mx-auto w-[50px] h-[50px] object-cover ${props.data.isDead ? 'grayscale opacity-70' : ''}`}
                 onError={(e) => {
-                    e.currentTarget.src = isMale(props.data.gender) ? Avatar_Male : Avatar_Female;
+                    e.currentTarget.src = male ? Avatar_Male : Avatar_Female;
                 }}
             />
             {props.data.isDead && (

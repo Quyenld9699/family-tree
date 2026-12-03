@@ -1,0 +1,128 @@
+'use client';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Panel, useReactFlow } from '@xyflow/react';
+import { Search, UsersRound } from 'lucide-react';
+import { Button } from 'src/components/ui/button';
+
+interface TreePersonOption {
+    id: string;
+    name: string;
+}
+
+interface TreePersonFinderProps {
+    people: TreePersonOption[];
+}
+
+function normalizeSearch(value: string) {
+    return value
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .trim()
+        .toLocaleLowerCase('vi');
+}
+
+export default function TreePersonFinder({ people }: TreePersonFinderProps) {
+    const { fitView } = useReactFlow();
+    const [isOpen, setIsOpen] = useState(false);
+    const [search, setSearch] = useState('');
+    const containerRef = useRef<HTMLDivElement>(null);
+    const searchInputRef = useRef<HTMLInputElement>(null);
+
+    const sortedPeople = useMemo(() => {
+        if (!isOpen) return [];
+        return [...people].sort((a, b) => a.name.localeCompare(b.name, 'vi'));
+    }, [isOpen, people]);
+
+    const filteredPeople = useMemo(() => {
+        const query = normalizeSearch(search);
+        return sortedPeople.filter((person) => !query || normalizeSearch(person.name).includes(query));
+    }, [search, sortedPeople]);
+
+    useEffect(() => {
+        if (!isOpen) return;
+
+        searchInputRef.current?.focus();
+        const handlePointerDown = (event: PointerEvent) => {
+            if (containerRef.current && !containerRef.current.contains(event.target as Node)) setIsOpen(false);
+        };
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setIsOpen(false);
+        };
+
+        document.addEventListener('pointerdown', handlePointerDown);
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.removeEventListener('pointerdown', handlePointerDown);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isOpen]);
+
+    const handleSelect = (personId: string) => {
+        void fitView({ nodes: [{ id: personId }], padding: 0.6, duration: 350, maxZoom: 1.2 });
+        setIsOpen(false);
+        setSearch('');
+    };
+
+    return (
+        <Panel position="bottom-left" className="!pointer-events-auto !z-20" style={{ bottom: 118 }}>
+            <div ref={containerRef} className="relative">
+                {isOpen && (
+                    <div
+                        role="dialog"
+                        aria-label="Tìm người trong cây gia phả"
+                        className="absolute bottom-full left-0 mb-2 w-72 max-w-[calc(100vw-5rem)] overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-lg"
+                    >
+                        <div className="border-b border-border p-3">
+                            <label htmlFor="tree-person-search" className="sr-only">Tìm theo tên</label>
+                            <div className="relative">
+                                <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
+                                <input
+                                    ref={searchInputRef}
+                                    id="tree-person-search"
+                                    type="search"
+                                    value={search}
+                                    onChange={(event) => setSearch(event.target.value)}
+                                    placeholder="Tìm theo tên..."
+                                    className="h-10 w-full rounded-md border border-input bg-background pl-9 pr-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                                />
+                            </div>
+                            <p className="mt-2 text-xs text-muted-foreground">Hiển thị {filteredPeople.length}/{people.length} người</p>
+                        </div>
+                        <div className="max-h-[min(50vh,360px)] overflow-y-auto p-1.5">
+                            {filteredPeople.length ? (
+                                filteredPeople.map((person) => (
+                                    <Button
+                                        key={person.id}
+                                        type="button"
+                                        onClick={() => handleSelect(person.id)}
+                                        variant="ghost"
+                                        className="h-auto w-full cursor-pointer justify-start gap-2 rounded-md px-2.5 py-2 text-left text-sm font-normal"
+                                    >
+                                        <UsersRound className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                                        <span className="truncate">{person.name}</span>
+                                    </Button>
+                                ))
+                            ) : (
+                                <p className="px-3 py-6 text-center text-sm text-muted-foreground">Không tìm thấy người phù hợp</p>
+                            )}
+                        </div>
+                    </div>
+                )}
+                <Button
+                    type="button"
+                    variant="outline"
+                    size="icon-lg"
+                    onClick={() => setIsOpen((open) => !open)}
+                    aria-label="Tìm người trong cây gia phả"
+                    aria-haspopup="dialog"
+                    aria-expanded={isOpen}
+                    title="Tìm người trong cây gia phả"
+                >
+                    <Search className="size-4" aria-hidden="true" />
+                </Button>
+            </div>
+        </Panel>
+    );
+}

@@ -10,6 +10,7 @@ import { buildGenerations, buildChildrenByParentMap } from 'src/views/utils/gene
 import { calculateNodePositions } from 'src/views/utils/positionCalculator';
 import { renderFamilyTree } from 'src/views/utils/nodeRenderer';
 import { useAuth } from 'src/context/AuthContext';
+import TreePersonFinder from './TreePersonFinder';
 
 const MAX_MINIMAP_NODES = 300;
 const subscribeToDesktopViewport = (onChange: () => void) => {
@@ -113,6 +114,18 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
         return tree;
     }, [persons, spouses, parentChilds, searchRootPersonId, searchGenerations, user]);
 
+    const visiblePeople = useMemo(() => {
+        const peopleById = new Map<string, { id: string; name: string }>();
+        for (const node of nodes) {
+            if (node.type !== 'person' || typeof node.data.name !== 'string') continue;
+            const personId = typeof node.data.id === 'string' ? node.data.id : node.id;
+            const existing = peopleById.get(personId);
+            // Prefer the actual person node if the same person also appears as an incoming spouse node.
+            if (!existing || node.id === personId) peopleById.set(personId, { id: node.id, name: node.data.name });
+        }
+        return [...peopleById.values()];
+    }, [nodes]);
+
     const nodeClickHandlers = useMemo(() => ({ onPersonNodeClick, onRelationshipNodeClick }), [onPersonNodeClick, onRelationshipNodeClick]);
 
     return (
@@ -129,6 +142,7 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
             `}</style>
             <ReactFlow nodeTypes={nodeTypes} nodes={nodes} edges={edges} minZoom={0.05} panOnScroll zoomOnPinch>
                 {isDesktopViewport && nodes.length <= MAX_MINIMAP_NODES && <MiniMap />}
+                <TreePersonFinder people={visiblePeople} />
                 <Controls showInteractive={false} />
                 <Background variant={BackgroundVariant.Lines} gap={12} size={1} />
             </ReactFlow>

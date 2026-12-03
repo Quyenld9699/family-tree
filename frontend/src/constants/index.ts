@@ -3,6 +3,8 @@ export enum Gender {
     FEMALE = 1,
 }
 
+export const MALE_COLOR = '#60a5fa';
+
 export const GenHeight = 450;
 
 export const PersonNodeWidth = 128;

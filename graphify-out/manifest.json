@@ -574,9 +574,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/FamilyTree/FamilyTreeFlow.tsx": {
-    "mtime": 1796268611.863634,
-    "seen": 1796268619.2856166,
-    "ast_hash": "7f35e821b35da5078e60fbc9974c62a0",
+    "mtime": 1796270002.2259634,
+    "seen": 1796270019.4566612,
+    "ast_hash": "0ebba0805f9d27e9d7405341f51cf00d",
     "semantic_hash": ""
   },
   "frontend/src/components/Gallery/Gallery.tsx": {
@@ -634,9 +634,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/PersonNode/PersonNode.tsx": {
-    "mtime": 1796268931.1591249,
-    "seen": 1796268972.262747,
-    "ast_hash": "a5532271c0421b881d8e433f46a11ad7",
+    "mtime": 1796270307.739386,
+    "seen": 1796270321.2691782,
+    "ast_hash": "3ef7c18ee7c9d4ad80b605b3549f2a0b",
     "semantic_hash": ""
   },
   "frontend/src/components/Providers.tsx": {
@@ -652,9 +652,9 @@
     "semantic_hash": ""
   },
   "frontend/src/components/RelationshipNode/RelationshipNode.tsx": {
-    "mtime": 1796232323.9178762,
-    "seen": 1796261310.202125,
-    "ast_hash": "a018116e3418ae6374634882feb07ae9",
+    "mtime": 1796270332.3413363,
+    "seen": 1796270341.8231914,
+    "ast_hash": "cdad2b616dbacbd6719741095de16df0",
     "semantic_hash": ""
   },
   "frontend/src/components/SearchBar/SearchBar.tsx": {
@@ -682,9 +682,9 @@
     "semantic_hash": "d57917b7211a2b3fbdda6cc708ad9fad"
   },
   "frontend/src/constants/index.ts": {
-    "mtime": 1796230198.420179,
-    "seen": 1796261310.202125,
-    "ast_hash": "21cfd09240218ec7fb3f73718130f1c2",
+    "mtime": 1796270307.738395,
+    "seen": 1796270321.2691782,
+    "ast_hash": "1b9815af3b79cc6bd9757e2fd69961bb",
     "semantic_hash": ""
   },
   "frontend/src/constants/metadata.ts": {
@@ -1295,6 +1295,12 @@
     "mtime": 1796268909.8704448,
     "seen": 1796268972.262747,
     "ast_hash": "b0310ec8d8a2561c8579076528d61853",
+    "semantic_hash": ""
+  },
+  "frontend/src/components/FamilyTree/TreePersonFinder.tsx": {
+    "mtime": 1796269953.8713014,
+    "seen": 1796269964.2652774,
+    "ast_hash": "7af8acc44affef1200c436c23542b31a",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {
