@@ -12,12 +12,13 @@ Thêm trang `/gallery` để admin quản lý ảnh được lưu trong Cloudina
 
 | Vấn đề | Quyết định |
 |---|---|
-| Phạm vi danh sách | Liệt kê ảnh `resource_type=image` trong Cloudinary account, không chỉ các ảnh có Gallery document trong MongoDB. Phân trang ở backend theo cursor của Cloudinary. |
-| Giao diện | Thêm `/gallery` vào sidebar dùng chung; chỉ hiện với admin. Có grid/list, tìm kiếm, lọc folder/format/linkage, sort dung lượng/ngày, preview và sao chép URL/public ID. |
-| Quota | Đọc từ Cloudinary Usage API; hiển thị credits/storage usage và limit nếu API trả về. Không hardcode dung lượng Free. Hiển thị riêng tổng byte và số lượng ảnh của trang/kết quả đang lọc, không gọi đó là tổng usage account. |
-| Xóa | Xóa asset Cloudinary trước; chỉ khi Cloudinary xác nhận thành công mới xóa Gallery metadata và bỏ avatar URL trùng khớp. UI hiển thị ảnh đang được tham chiếu trước khi xác nhận. |
-| Tối ưu | Admin chọn WebP, quality và giới hạn chiều rộng/cao tùy chọn. Giữ nguyên tỷ lệ với crop limit. Tạo candidate tạm, so sánh bytes trước/sau, chỉ thay original cùng `public_id` nếu candidate nhỏ hơn. Dọn candidate sau thao tác. |
-| Ghi đè | Mỗi lần tối ưu yêu cầu xác nhận rõ việc thay ảnh gốc. Nếu ảnh không nhỏ hơn, không ghi đè và báo kết quả. URL/metadata/avatar tham chiếu được cập nhật sau khi overwrite thành công. |
+| Phạm vi danh sách | Chỉ liệt kê ảnh có Gallery document trong MongoDB với `type=IMAGE`. Asset Cloudinary rời không xuất hiện. Phân trang theo MongoDB. |
+| Giao diện | Thêm `/gallery` vào sidebar dùng chung; chỉ hiện với admin. Có grid/list, tìm kiếm, lọc folder/linkage, sort dung lượng/ngày, preview và sao chép URL/public ID. |
+| Tổng dung lượng website | Tổng bytes của các ảnh duyệt được trong Gallery collection, khử trùng lặp theo public ID và không chỉ tính trang đang xem. |
+| Dung lượng còn trống | Lấy storage usage và limit toàn Cloudinary account từ Usage API, tính `max(0, limit - usage)`; hiển thị riêng tổng website và phần còn trống của account. Account usage có thể gồm asset ngoài website, derived images và backups; nếu API không trả storage limit thì báo limit chưa khả dụng, không suy diễn từ credits. |
+| Xóa | Xóa asset Cloudinary trước; chỉ khi Cloudinary xác nhận thành công mới xóa Gallery metadata và bỏ avatar URL trùng khớp. UI hiển thị ảnh/hồ sơ đang được tham chiếu trước khi xác nhận. |
+| Tối ưu | Admin chọn WebP, quality và giới hạn chiều rộng/cao tùy chọn. Giữ nguyên tỷ lệ với crop limit. Tạo asset mới với public ID mới, so sánh bytes trước/sau; nếu nhỏ hơn thì thay metadata sang ảnh mới rồi xóa ảnh cũ trên Cloudinary. |
+| Thay ảnh | Mỗi lần tối ưu yêu cầu xác nhận ảnh cũ sẽ bị xóa sau khi thay thành công. Nếu ảnh mới không nhỏ hơn, giữ nguyên ảnh và metadata cũ. Chuyển Gallery URL/public ID và Person avatar references sang ảnh mới. |
 | Bảo mật | Cloudinary API key/secret chỉ dùng ở backend; mọi API quản trị yêu cầu JWT và role `admin`. Frontend route guard chỉ phục vụ UX; backend guard là kiểm soát có thẩm quyền. |
 | Tính khả dụng | Nếu Usage API lỗi, phần thư viện vẫn tải và quota widget báo không đọc được. Nếu Cloudinary mutation lỗi, không thay đổi MongoDB. Trả lỗi có thông điệp hành động được; không trả credential hoặc URL bí mật. |
 
@@ -27,24 +28,25 @@ Thêm trang `/gallery` để admin quản lý ảnh được lưu trong Cloudina
 
 Mở rộng `CloudinaryService` thành lớp duy nhất gọi Cloudinary Admin API và upload API cho các thao tác account-level. Credential được lấy từ cấu hình Cloudinary backend hiện có. Không gửi thông tin xác thực xuống trình duyệt.
 
-`GalleryService` kết hợp danh sách resource từ Cloudinary với metadata cục bộ:
+`GalleryService` lấy danh sách nghiệp vụ từ MongoDB Gallery. Cloudinary là nơi lưu file và cung cấp metadata asset cùng usage:
 
-1. Nhận các bộ lọc, `limit` và cursor opaque từ client.
-2. Truy vấn Cloudinary Search API cho ảnh upload, sort theo `created_at` mới nhất trước. Áp dụng search/folder/format ở phía Cloudinary để cursor không bỏ sót kết quả.
-3. Dùng public ID của trang hiện tại để đọc các Gallery document tương ứng, cùng các Person có avatar URL đang khớp URL asset. Trả thêm trạng thái `linked`, danh sách liên kết đã rút gọn và metadata nếu có.
-4. Trả `nextCursor`, count trang hiện tại và tổng bytes trong trang. Tổng bytes này chỉ là thống kê của kết quả API hiện tại; không thay thế `usage.storage` vì usage Cloudinary còn có derived assets/backups.
-5. Usage endpoint gọi Cloudinary Usage API, chuẩn hóa `storage`, `credits`, và các limit mà response thực tế cung cấp. Cache server-side ngắn (5 phút) để hạn chế gọi usage endpoint; hỗ trợ nút refresh.
+1. Nhận bộ lọc, `limit` và cursor opaque từ client.
+2. Truy vấn MongoDB Gallery theo `type=IMAGE`, gộp các record trùng `publicId` thành một ảnh; lọc public ID/mô tả, folder theo public ID prefix và linkage; sort/paginate ổn định.
+3. Bổ sung bytes, format, dimensions, secure URL và ngày tạo từ Cloudinary cho các public ID của Gallery records. Lưu metadata đó vào Gallery để tính tổng nhanh và tránh gọi Cloudinary mỗi lần hiển thị.
+4. Trả danh sách ảnh distinct theo public ID cùng tổng số ảnh và tổng bytes toàn Gallery image collection. Summary backfill metadata còn thiếu theo batch từ Cloudinary; asset đã mất trên Cloudinary được đánh dấu unavailable và không tính bytes.
+5. Usage endpoint gọi Cloudinary Usage API, chuẩn hóa `storage.usage`, `storage.limit`, `storage.remaining` (`limit - usage`) và credits nếu response cung cấp. Cache server-side 5 phút, có nút refresh.
 
 API dự kiến (global prefix `/api/v1`):
 
 | Method | Path | Chức năng |
 |---|---|---|
-| `GET` | `/gallery/admin/assets` | Danh sách ảnh Cloudinary phân trang; query `cursor`, `limit`, `q`, `folder`, `format`, `linked`, `sort`. |
-| `GET` | `/gallery/admin/usage` | Usage/limits/credits từ Cloudinary Usage API. |
-| `POST` | `/gallery/admin/assets/:publicId/optimize` | Tạo và so sánh candidate WebP, ghi đè nếu có lợi; nhận `maxWidth`, `maxHeight`, `quality`. |
-| `DELETE` | `/gallery/admin/assets/:publicId` | Xóa asset Cloudinary và dọn metadata/avatar references tương ứng. |
+| `GET` | `/gallery/admin/assets` | Danh sách Gallery images phân trang; query `cursor`, `limit`, `q`, `folder`, `linked`, `sort`. |
+| `GET` | `/gallery/admin/summary` | Tổng số ảnh distinct và bytes toàn bộ Gallery image collection. |
+| `GET` | `/gallery/admin/usage` | Storage usage/limit/remaining và credits từ Cloudinary Usage API. |
+| `POST` | `/gallery/admin/assets/:id/optimize` | Tạo asset WebP mới, so sánh bytes, chuyển metadata và xóa asset cũ nếu có lợi; nhận `maxWidth`, `maxHeight`, `quality`. |
+| `DELETE` | `/gallery/admin/assets/:id` | Xóa asset Cloudinary và dọn Gallery/avatar references tương ứng. |
 
-Public ID có thể chứa dấu `/`; frontend cần encode path segment hoặc API nên nhận public ID trong query/body thay vì ghép segment chưa encode. Trước khi chốt controller signature, implementation plan sẽ chọn body/query an toàn để tránh route parsing sai.
+Public ID có thể chứa dấu `/`; các mutation nhận Gallery document ID thay vì public ID trong URL. Backend lấy public ID từ document đã xác thực để tránh lỗi path parsing và không cho client thao túng asset ngoài Gallery.
 
 ### Xóa và đồng bộ tham chiếu
 
@@ -56,24 +58,25 @@ Public ID có thể chứa dấu `/`; frontend cần encode path segment hoặc 
 
 ### Tối ưu và thay ảnh gốc
 
-1. Xác thực public ID tồn tại, là image upload và thuộc resource hợp lệ.
-2. Dùng Cloudinary transformation `f_webp`, `q_auto:good`, cùng `c_limit` và kích thước tùy chọn để sinh candidate dưới public ID tạm trong cùng asset folder.
-3. So sánh `bytes` của candidate với original. Candidate bằng/lớn hơn thì xóa candidate, giữ nguyên ảnh gốc và trả `unchanged`.
-4. Candidate nhỏ hơn thì upload nội dung candidate đè lên cùng public ID, `overwrite: true`, `invalidate: true`; chỉ sau khi API xác nhận thành công mới cập nhật Gallery URL và các Person avatar URL trước đó.
-5. Dọn asset tạm cả khi thành công lẫn khi có lỗi. Lỗi cleanup được ghi log phía server, response báo trạng thái partial nếu original đã được cập nhật.
+1. Xác thực Gallery document tồn tại, có `type=IMAGE`, và asset Cloudinary hiện còn tồn tại.
+2. Sinh candidate WebP bằng transformation `f_webp`, `q_auto:good`, `c_limit` và kích thước tùy chọn; candidate có public ID mới trong cùng folder.
+3. Nếu candidate không nhỏ hơn original, xóa candidate, giữ nguyên ảnh và metadata cũ, trả `unchanged`.
+4. Nếu candidate nhỏ hơn, cập nhật URL/public ID và metadata bytes/format/dimensions cho mọi Gallery document dùng asset cũ; cập nhật Person avatar references đã biết sang URL mới.
+5. Chỉ sau khi MongoDB cập nhật thành công mới xóa asset cũ trên Cloudinary. Nếu xóa ảnh cũ lỗi, metadata tiếp tục trỏ ảnh mới và response báo partial để admin biết asset cũ còn lại.
+6. Nếu cập nhật MongoDB thất bại, giữ references cũ và xóa candidate best-effort; nếu dọn candidate lỗi, trả public ID orphan để xử lý.
 
-Phải xác minh khả năng tạo candidate và upload đè bằng Cloudinary Node SDK hiện cài (`cloudinary@^2.8.0`) trước khi triển khai. Dùng input từ URL asset do Cloudinary trả về; không chấp nhận URL arbitrary từ người dùng, tránh SSRF. Giới hạn chiều rộng/cao và xử lý lỗi/timeout để phù hợp Vercel Functions.
+Phải xác minh cách tạo candidate bằng Cloudinary Node SDK hiện cài (`cloudinary@^2.8.0`) trước khi triển khai. Dùng public ID/secure URL lấy từ Gallery record và Cloudinary; không nhận URL arbitrary từ người dùng, tránh SSRF. Giới hạn kích thước và xử lý timeout phù hợp Vercel Functions.
 
 ### Frontend: route quản trị
 
 - Tạo route App Router `/gallery` với component quản lý riêng; dùng shell/sidebar hiện có.
 - Sidebar thêm mục “Thư viện ảnh” có biểu tượng phù hợp; chỉ render cho `isAdmin`.
 - Page kiểm tra trạng thái auth/loading/role; user không phải admin được đưa về route an toàn hoặc hiển thị trạng thái không có quyền.
-- Thanh tổng quan: dung lượng storage (đã dùng/limit nếu có), credits usage/limit nếu có, số ảnh và refresh usage.
-- Thanh công cụ: search public ID/tên, folder, định dạng, liên kết hồ sơ; sort dung lượng/ngày; switch grid/list; nút xóa/tối ưu cho ảnh được chọn.
+- Thanh tổng quan: số ảnh distinct và tổng dung lượng website từ Gallery collection; storage đã dùng/còn trống của Cloudinary account; credits usage/limit nếu có; nút refresh usage.
+- Thanh công cụ: search public ID/mô tả, folder, liên kết hồ sơ; sort dung lượng/ngày; switch grid/list; nút xóa/tối ưu cho ảnh được chọn.
 - Grid dùng thumbnail Cloudinary responsive, nền/theme shadcn. List dùng các cột preview, tên/public ID, format, kích thước px, dung lượng, ngày, tình trạng liên kết và actions.
 - Preview/details cho một ảnh hiển thị URL, public ID, format, dimensions, bytes và hồ sơ tham chiếu. Các dialog dùng shadcn Dialog/AlertDialog.
-- Bulk actions chỉ áp dụng các ảnh đã chọn trong trang đang xem, không ngầm chọn tất cả kết quả trên các trang. Xóa và overwrite cần confirm; trạng thái busy/partial/errors hiển thị theo từng asset.
+- Bulk actions chỉ áp dụng các ảnh đã chọn trong trang đang xem, không ngầm chọn tất cả kết quả trên các trang. Xóa và thay ảnh cần confirm; trạng thái busy/partial/errors hiển thị theo từng asset.
 - Tối ưu mặc định giữ nguyên ảnh gốc theo bước compare; gợi ý preset resize 1920, 1280, 800 px, cho phép chọn “chỉ đổi WebP” không giới hạn kích thước.
 
 ### Frontend service/types
@@ -82,8 +85,8 @@ Thêm methods typed trong gallery service cho list, usage, optimize, admin delet
 
 ## Phạm vi dữ liệu và tương thích
 
-- Không thay schema Gallery bắt buộc. Dữ liệu từ Cloudinary là nguồn danh sách; MongoDB chỉ bổ sung liên kết nghiệp vụ đã biết.
-- Có thể tồn tại asset Cloudinary chưa có Gallery document. Chúng vẫn được liệt kê, tối ưu hoặc xóa; linkage sẽ rỗng.
+- Nguồn danh sách là Gallery collection; bổ sung các trường metadata Cloudinary tùy chọn (bytes, format, width, height, folder, asset availability) để tổng dung lượng và sort/filter không cần gọi từng asset lặp lại. Các trường này không bắt buộc với luồng upload cũ.
+- Asset Cloudinary không có Gallery document không xuất hiện và không thao tác được trong trang này.
 - Ảnh có avatar URL không chuẩn hóa/khác URL canonical có thể không nhận diện được liên kết tự động. Backend chỉ dọn references khớp asset URL hoặc Gallery URL đã biết và trả thống kê đã dọn.
 - Giao diện avatar hiện có fallback mặc định khi `Person.avatar` rỗng; xóa ảnh sẽ unset avatar để kích hoạt fallback.
 - Upload modal và route gallery dùng chung Cloudinary asset store, không đổi API upload hiện có.
@@ -95,8 +98,9 @@ Thêm methods typed trong gallery service cho list, usage, optimize, admin delet
 - Cloudinary list lỗi: giữ query state, hiển thị retry; không render dữ liệu giả.
 - Delete fail: giữ Mongo references nguyên trạng.
 - Delete Cloudinary thành công nhưng dọn Mongo thất bại: trả partial result có `cloudinaryDeleted: true`, ghi log public ID và các thao tác cleanup thất bại; UI hướng dẫn refresh/retry cleanup thay vì nói xóa chưa xảy ra.
-- Optimize fail trước overwrite: giữ original; cleanup candidate best-effort.
-- Optimize thành công nhưng cleanup candidate hoặc Mongo sync lỗi: phản hồi partial với URL mới/public ID, ghi log; admin có thể retry đồng bộ metadata.
+- Optimize fail trước khi cập nhật Gallery: giữ asset/metadata cũ; cleanup candidate best-effort.
+- MongoDB cập nhật thành công nhưng xóa asset cũ lỗi: trả partial với URL/public ID mới và old public ID để admin có thể dọn lại.
+- MongoDB cập nhật thất bại sau khi tạo candidate: giữ asset/metadata cũ và xóa candidate best-effort.
 - Chống cập nhật song song cùng public ID ở request service bằng giới hạn concurrency theo request; không cho hai thao tác tối ưu/xóa đồng thời trong một process.
 
 ## Bảo mật và vận hành
@@ -110,19 +114,20 @@ Thêm methods typed trong gallery service cho list, usage, optimize, admin delet
 
 ## Xác minh chấp nhận
 
-- Admin mở `/gallery`, thấy menu, quota từ Usage API và ảnh account phân trang; guest/editor không xem được admin API.
+- Admin mở `/gallery`, thấy menu và danh sách ảnh Gallery phân trang; guest/editor không xem được admin API.
 - Grid/list, search/filter/sort, preview, copy URL/public ID và chuyển trang hoạt động.
-- Ảnh có và không có Gallery record đều hiện đúng; linkage hiển thị cho profile/avatar có thể nhận diện.
-- Xóa asset không còn trên Cloudinary và MongoDB references đã biết được dọn; ảnh không link không làm hỏng hồ sơ khác.
-- Optimize tạo candidate, không overwrite khi candidate không nhỏ hơn; overwrite khi nhỏ hơn; Gallery URL và Person avatar URL được đồng bộ; cleanup candidate chạy cả đường lỗi.
+- Tổng bytes website khớp bytes các public ID distinct được tham chiếu bởi Gallery image records; dung lượng còn trống bằng `max(0, limit - usage)` account khi Usage API trả limit.
+- Ảnh Cloudinary không có Gallery record không xuất hiện; linkage hiển thị cho profile/avatar có thể nhận diện.
+- Xóa asset dọn Gallery/Person references đã biết.
+- Optimize tạo ảnh với public ID mới; giữ ảnh cũ khi candidate không nhỏ hơn; khi nhỏ hơn, đồng bộ Gallery metadata và Person avatar trước khi xóa ảnh cũ.
 - Usage endpoint failure không làm hỏng danh sách; mutation failure giữ nhất quán best effort và hiển thị kết quả chính xác.
 - Không chạy frontend build hoặc test suite trừ khi người dùng yêu cầu; có thể chạy kiểm tra tĩnh phù hợp và backend build để kiểm tra compilation.
 
 ## Ngoài phạm vi
 
 - Thay đổi chính sách Cloudinary plan/billing hoặc hardcode quota Free.
-- Quản lý video, folders/assets rename/tagging hàng loạt, tải ZIP.
-- Khôi phục bản gốc sau khi overwrite; Cloudinary backup/restore là quy trình riêng và không được giả định đang bật.
+- Quản lý video, asset không có Gallery document, folders/assets rename/tagging hàng loạt, tải ZIP.
+- Khôi phục bản gốc sau khi thay ảnh; Cloudinary backup/restore là quy trình riêng và không được giả định đang bật.
 - Di chuyển asset sang storage provider khác.
 
 ## Tài liệu liên quan
