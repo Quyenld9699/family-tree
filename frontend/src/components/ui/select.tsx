@@ -5,7 +5,44 @@ import { Select as SelectPrimitive } from "@base-ui/react/select"
 import { cn } from "cn"
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react"
 
-const Select = SelectPrimitive.Root
+function getTextLabel(node: React.ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node)
+  if (Array.isArray(node)) return node.map(getTextLabel).join(" ")
+  if (React.isValidElement(node)) {
+    return getTextLabel((node.props as { children?: React.ReactNode }).children)
+  }
+  return ""
+}
+
+function collectSelectItems(children: React.ReactNode): Array<{ value: string; label: string }> {
+  const items: Array<{ value: string; label: string }> = []
+
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement(child)) return
+
+    const props = child.props as { value?: unknown; children?: React.ReactNode }
+    if (child.type === SelectItem && typeof props.value === "string") {
+      const label = getTextLabel(props.children).replace(/\s+/g, " ").trim()
+      if (label) items.push({ value: props.value, label })
+      return
+    }
+
+    if (props.children) items.push(...collectSelectItems(props.children))
+  })
+
+  return items
+}
+
+function Select<Value extends string>(props: SelectPrimitive.Root.Props<Value, false>) {
+  const { children, items, ...rootProps } = props
+  const displayItems = React.useMemo(() => items ?? collectSelectItems(children), [children, items])
+
+  return (
+    <SelectPrimitive.Root {...rootProps} items={displayItems}>
+      {children}
+    </SelectPrimitive.Root>
+  )
+}
 
 function SelectGroup({ className, ...props }: SelectPrimitive.Group.Props) {
   return (
