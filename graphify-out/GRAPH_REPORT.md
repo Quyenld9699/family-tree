@@ -1,7 +1,7 @@
 # Graph Report - family-tree  (2026-12-03)
 
 ## Corpus Check
-- 183 files · ~84,229 words
+- 183 files · ~84,288 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 11 file(s) not represented in the graph (top: (none) 9, .example 1, .ico 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `f5bcaedc`
+- Built from commit: `87d4d242`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -123,12 +123,12 @@
   frontend/src/views/utils/positionCalculator.ts → frontend/src/services/spouseService.ts
 - `SidebarInput()` --calls--> `Input()`  [EXTRACTED]
   frontend/src/components/ui/sidebar.tsx → frontend/src/components/ui/input.tsx
-- `CreateUserDto` --references--> `AccountType`  [EXTRACTED]
-  backend/src/modules/user/dto/create-user.dto.ts → backend/src/constants/index.ts
-- `CreateUserDto` --references--> `UserRoles`  [EXTRACTED]
-  backend/src/modules/user/dto/create-user.dto.ts → backend/src/constants/index.ts
-- `CreatePersonDto` --references--> `Gender`  [EXTRACTED]
-  backend/src/modules/person/dto/create-person.dto.ts → backend/src/constants/index.ts
+- `GalleryImageCard()` --calls--> `Checkbox()`  [EXTRACTED]
+  frontend/src/views/GalleryManagement/GalleryImageCard.tsx → frontend/src/components/ui/checkbox.tsx
+- `GalleryPage()` --calls--> `GalleryManagement()`  [EXTRACTED]
+  frontend/src/app/gallery/page.tsx → frontend/src/views/GalleryManagement/GalleryManagement.tsx
+- `GalleryManagement()` --calls--> `Button()`  [EXTRACTED]
+  frontend/src/views/GalleryManagement/GalleryManagement.tsx → frontend/src/components/ui/button.tsx
 
 ## Import Cycles
 - None detected.
@@ -352,16 +352,16 @@ Nodes (11): handleChange(), DateInputProps, DaysLabel(), GioBellIcon(), typeLabe
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `@nestjs/common` connect `AppService` to `event.controller.ts`, `UserRoles`, `gallery.service.ts`, `backend/src/constants/index.ts`, `ParentChildService`, `gallery.module.ts`, `auth.module.ts`, `user.service.ts`, `backend/package.json`, `cloudinary.service.ts`, `mongoose`, `dependencies`, `error.ts`, `event.service.ts`?**
-  _High betweenness centrality (0.144) - this node is a cross-community bridge._
+  _High betweenness centrality (0.166) - this node is a cross-community bridge._
 - **What connects `FEMALE`, `MALE`, `BAD_REQUEST` to the rest of the system?**
   _32 weakly-connected nodes found - possible missing edges._
 - **Should `AuthService` be split into smaller, more focused modules?**
   _Cohesion score 0.13793103448275862 - nodes in this community are weakly interconnected._
 - **Why does `Roles()` connect `AuthService` to `event.controller.ts`, `CreatePersonDto`, `mongoose`, `UserController`, `ParentChildService`, `gallery.service.ts`, `backend/src/constants/index.ts`, `ParentChildService`, `user.service.ts`, `auth.module.ts`, `EventController`, `Roles`, `mongoose`?**
-  _High betweenness centrality (0.096) - this node is a cross-community bridge._
+  _High betweenness centrality (0.091) - this node is a cross-community bridge._
 - **Should `EventsView.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.13157894736842105 - nodes in this community are weakly interconnected._
 - **Why does `@nestjs/mongoose` connect `event.service.ts` to `UserRoles`, `gallery.service.ts`, `backend/src/constants/index.ts`, `ParentChildService`, `gallery.module.ts`, `auth.module.ts`, `user.service.ts`, `backend/package.json`, `mongoose`, `AppService`, `dependencies`?**
-  _High betweenness centrality (0.085) - this node is a cross-community bridge._
+  _High betweenness centrality (0.083) - this node is a cross-community bridge._
 - **Should `sidebar.tsx` be split into smaller, more focused modules?**
   _Cohesion score 0.052313883299798795 - nodes in this community are weakly interconnected._
