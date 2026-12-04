@@ -67,7 +67,10 @@ Mỗi bản ghi ParentChild gắn với đúng 1 cặp Spouse và 1 Person con.
 
 ## Xác thực & phân quyền
 
-- JWT-based. Token lưu trong cookie `token`.
+- JWT-based: access token 15 phút (`family_tree_access`) và refresh token xoay vòng (`family_tree_refresh`, tối đa 30 ngày) đều nằm trong cookie `HttpOnly`, `Secure` ở production, `SameSite=Lax`, `Path=/`.
+- Browser không đọc hoặc gửi token trực tiếp. API frontend gọi cùng origin `/api/backend/*`; Next Route Handler đọc access cookie, gắn `Authorization: Bearer ...` và chuyển tiếp đến NestJS.
+- Login/refresh/logout đi qua `frontend/src/app/api/auth/[action]/route.ts`; `frontend/src/proxy.ts` kiểm tra cookie để redirect sớm ở `/persons` và `/gallery`.
+- Proxy chỉ là kiểm tra điều hướng sơ bộ. NestJS `JwtStrategy` kiểm tra JWT và session MongoDB; `RolesGuard` là nơi quyết định quyền truy cập cuối cùng.
 - Roles: `admin` (toàn quyền) | `editor` (thêm/sửa) | `guest` (xem) | unauthenticated (fallback JSON tĩnh).
 - Admin tạo guest code có thời hạn qua `POST /auth/guest-code`.
 - Khi chưa đăng nhập, frontend dùng dữ liệu tĩnh trong `frontend/src/data/` (persons.json, spouses.json, parent_children.json).

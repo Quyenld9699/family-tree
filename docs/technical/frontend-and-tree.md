@@ -7,8 +7,9 @@
 | Route | Thành phần chính | Hành vi truy cập |
 |---|---|---|
 | `/` | `src/views/Root/Root.tsx` | Cây mặc định; hoạt động với fixture public hoặc API đã xác thực. |
-| `/persons` | `src/views/Persons/PersonsView.tsx` | Chuyển về `/login` khi chưa có user. |
+| `/persons` | `src/views/Persons/PersonsView.tsx` | `src/proxy.ts` redirect về `/` khi không có cookie phiên; NestJS vẫn bảo vệ API. |
 | `/events` | `src/views/Events/EventsView.tsx` | Dùng event API khi có token; service trả danh sách rỗng khi không có token. |
+| `/gallery` | `src/views/GalleryManagement/GalleryManagement.tsx` | Proxy yêu cầu có cookie phiên; API quản trị vẫn được NestJS giới hạn role admin. |
 | `/login` | `src/app/login/page.tsx` | Trang login. |
 | `/guest-login` | `src/app/guest-login/page.tsx` | Đăng nhập bằng mã khách. |
 
@@ -16,13 +17,15 @@
 
 ## Trạng thái phiên và dữ liệu
 
-- `AuthContext` đọc token từ `js-cookie` khi mount, decode JWT phía client để lấy role; backend vẫn là nơi kiểm tra chữ ký/role thực tế.
-- `api.ts` đọc cookie `token` và gửi `Authorization: Bearer ...`. Khi nhận 401, xóa token và dispatch `auth:logout`.
+- Access token (`family_tree_access`, 15 phút) và refresh token xoay vòng (`family_tree_refresh`, tối đa 30 ngày) là cookie HttpOnly; JavaScript không thể đọc token.
+- `AuthContext` khôi phục session qua `POST /api/auth/refresh` và chỉ giữ thông tin user/role trong state phía client.
+- `api.ts` gọi cùng origin `/api/backend/*`. Route Handler gắn access token vào Bearer header khi gọi NestJS; khi nhận 401, client refresh cookie rồi retry request một lần.
+- `src/proxy.ts` chỉ kiểm tra hiện diện cookie để redirect sớm ở route cần đăng nhập. Mọi request dữ liệu vẫn phải qua JWT/session/role guard phía NestJS.
 - `useFamilyData` gọi ba query độc lập: `persons`, `spouses`, `parentChilds`; stale time ở hook là 5 phút. Refetch toàn bộ bằng `Promise.all`.
 - Global React Query stale time mặc định 1 phút; hook riêng có thể ghi đè.
 - Khi chưa có token, services Person/Spouse/ParentChild trả JSON fixtures và populate reference phía client. Khi có token, gọi backend.
 - Cache bị clear khi login/logout để không trộn fixture public với dữ liệu đã xác thực.
-- API base URL: `NEXT_PUBLIC_API_URL`; fallback code là `http://localhost:9999/api/v1`.
+- Browser API base URL: `/api/backend`; Route Handler dùng `NEXT_PUBLIC_API_URL` để gọi NestJS, fallback local `http://localhost:9999/api/v1`.
 
 ## Pipeline dựng cây
 

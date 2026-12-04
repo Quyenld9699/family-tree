@@ -1,1 +1,2 @@
-export const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:9999/api/v1';
+// Browser API traffic stays same-origin; the Next Route Handler forwards it to NestJS.
+export const baseUrl = '/api/backend';

@@ -49,7 +49,7 @@ Quyền đọc trên API vẫn cần JWT; dữ liệu public được thực hi�
 1. Admin tạo mã có thời hạn và role `view` hoặc `edit`.
 2. Người nhận nhập mã ở `/guest-login`; backend kiểm tra mã đang active và chưa hết hạn.
 3. Role `view` thành JWT `guest`; role `edit` thành JWT `editor`.
-4. Frontend lưu JWT vào cookie `token` trong 7 ngày; sau login, React Query cache được xóa để fetch dữ liệu thật.
+4. Next Route Handler lưu access JWT 15 phút và refresh token xoay vòng (tối đa 30 ngày) trong cookie HttpOnly; browser chỉ nhận thông tin user/role, không nhận token. Sau login, React Query cache được xóa để fetch dữ liệu thật qua BFF `/api/backend`.
 
 ### Admin quản lý guest code
 

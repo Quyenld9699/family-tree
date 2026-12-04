@@ -2,8 +2,19 @@ import axios from 'axios';
 import type { InternalAxiosRequestConfig } from 'axios';
 import { baseUrl } from './baseUrl';
 
-let refreshPromise: Promise<string> | null = null;
-let accessToken: string | null = null;
+let refreshPromise: Promise<SessionRefreshPayload> | null = null;
+let sessionActive = false;
+
+export interface SessionUser {
+    userId: string;
+    username: string;
+    role: 'admin' | 'user' | 'guest' | 'editor';
+}
+
+interface SessionRefreshPayload {
+    user: SessionUser;
+    message?: string;
+}
 
 export class AuthSessionExpiredError extends Error {
     constructor(message = 'Phiên đăng nhập đã hết hạn.') {
@@ -12,26 +23,25 @@ export class AuthSessionExpiredError extends Error {
     }
 }
 
-export function setAccessToken(token: string | null): void {
-    accessToken = token;
+export function setSessionActive(active: boolean): void {
+    sessionActive = active;
 }
 
-export function getAccessToken(): string | undefined {
-    return accessToken ?? undefined;
-}
-
-export async function refreshAccessToken(): Promise<string> {
+export async function refreshAccessToken(): Promise<SessionRefreshPayload> {
     if (!refreshPromise) {
         const refresh = async () => {
             const response = await fetch('/api/auth/refresh', { method: 'POST', credentials: 'same-origin' });
-            const payload = (await response.json().catch(() => ({}))) as { access_token?: string; message?: string };
-            const hadAccessToken = accessToken !== null;
-            if (response.status === 401 && (payload.message !== 'Refresh session is missing.' || hadAccessToken)) {
-                throw new AuthSessionExpiredError(payload.message);
+            const payload = (await response.json().catch(() => ({}))) as SessionRefreshPayload;
+            if (response.status === 401) {
+                const message = payload.message || 'Phiên đăng nhập đã hết hạn.';
+                if (message === 'Refresh session is missing.' && !sessionActive) {
+                    throw new Error(message);
+                }
+                throw new AuthSessionExpiredError(message);
             }
-            if (!response.ok || !payload.access_token) throw new Error(payload.message || 'Session refresh failed.');
-            setAccessToken(payload.access_token);
-            return payload.access_token;
+            if (!response.ok || !payload.user) throw new Error(payload.message || 'Session refresh failed.');
+            sessionActive = true;
+            return payload;
         };
         const refreshAcrossTabs = () =>
             typeof navigator !== 'undefined' && navigator.locks
@@ -49,40 +59,27 @@ type RetriableRequestConfig = InternalAxiosRequestConfig & { _authRetried?: bool
 
 const api = axios.create({
     baseURL: baseUrl,
+    withCredentials: true,
     headers: {
         'Content-Type': 'application/json',
     },
 });
-
-api.interceptors.request.use(
-    (config) => {
-        const token = getAccessToken();
-        if (token) {
-            config.headers.Authorization = `Bearer ${token}`;
-        }
-        return config;
-    },
-    (error) => {
-        return Promise.reject(error);
-    },
-);
 
 api.interceptors.response.use(
     (response) => response,
     async (error) => {
         const originalRequest = error.config as RetriableRequestConfig | undefined;
         if (error.response?.status === 401 && originalRequest?._authRetried) {
-            setAccessToken(null);
+            sessionActive = false;
             window.dispatchEvent(new CustomEvent('auth:expired'));
         } else if (error.response?.status === 401 && originalRequest) {
             originalRequest._authRetried = true;
             try {
-                const token = await refreshAccessToken();
-                originalRequest.headers.set('Authorization', `Bearer ${token}`);
+                await refreshAccessToken();
                 return api(originalRequest);
             } catch (refreshError) {
                 if (refreshError instanceof AuthSessionExpiredError) {
-                    setAccessToken(null);
+                    sessionActive = false;
                     window.dispatchEvent(new CustomEvent('auth:expired'));
                 }
             }

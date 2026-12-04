@@ -694,9 +694,9 @@
     "semantic_hash": "068d049d89f9fe4dd8676ce3a84469ee"
   },
   "frontend/src/context/AuthContext.tsx": {
-    "mtime": 1796348523.4755135,
-    "seen": 1796348538.0602632,
-    "ast_hash": "837e7839fb2775387dfe0b55d43f594d",
+    "mtime": 1796349046.592274,
+    "seen": 1796349797.786047,
+    "ast_hash": "5130d57b6f82d67c0e9d1c0c3d58237d",
     "semantic_hash": ""
   },
   "frontend/src/data/parent_children.json": {
@@ -744,23 +744,11 @@
     "ast_hash": "ef53ad13159806e82ec924a29d8433ef",
     "semantic_hash": "ef53ad13159806e82ec924a29d8433ef"
   },
-  "frontend/src/services/api.ts": {
-    "mtime": 1796348556.1927674,
-    "seen": 1796348562.258052,
-    "ast_hash": "d94926f4a8685b14d201f755ebf99ae2",
-    "semantic_hash": ""
-  },
-  "frontend/src/services/authService.ts": {
-    "mtime": 1796348523.4745057,
-    "seen": 1796348538.0602632,
-    "ast_hash": "8cbc19502ce39814dd4e70429cfaa5f1",
-    "semantic_hash": ""
-  },
   "frontend/src/services/baseUrl.ts": {
-    "mtime": 1763981521.620819,
-    "seen": 1796225049.524472,
-    "ast_hash": "0a6215d80d2520bcf3f8a3fb3418b3c7",
-    "semantic_hash": "0a6215d80d2520bcf3f8a3fb3418b3c7"
+    "mtime": 1796349960.5011966,
+    "seen": 1796349967.44665,
+    "ast_hash": "e581ffd1cf27a64cc632a35f621662f5",
+    "semantic_hash": ""
   },
   "frontend/src/services/eventService.ts": {
     "mtime": 1785322467.855134,
@@ -968,9 +956,9 @@
     "semantic_hash": ""
   },
   "AGENTS.md": {
-    "mtime": 1796261399.7656229,
-    "seen": 1796265123.252935,
-    "ast_hash": "a5fe31907f02cec8af9ee53fc568bb61",
+    "mtime": 1796350238.5702252,
+    "seen": 1796350286.850843,
+    "ast_hash": "9a36d75cb5298f2b0e3f6426c41d7d9d",
     "semantic_hash": ""
   },
   "CLAUDE.md": {
@@ -1190,9 +1178,9 @@
     "semantic_hash": ""
   },
   "docs/business/rules-and-flows.md": {
-    "mtime": 1796267439.1122317,
-    "seen": 1796267497.5958421,
-    "ast_hash": "80b2ff9532d4a610242600fda9e6c821",
+    "mtime": 1796350238.5727448,
+    "seen": 1796350286.850843,
+    "ast_hash": "6217c6f47068506c12951798b363167c",
     "semantic_hash": ""
   },
   "docs/superpowers/plans/2026-12-03-cloudinary-gallery.md": {
@@ -1214,9 +1202,9 @@
     "semantic_hash": ""
   },
   "docs/technical/backend-auth-events.md": {
-    "mtime": 1796262121.484026,
-    "seen": 1796265123.252935,
-    "ast_hash": "dd8c3a8562dccffb612abfe09de9b009",
+    "mtime": 1796350238.5727448,
+    "seen": 1796350286.850843,
+    "ast_hash": "bed5b57ddf7ab83ec46f86bc6d72823e",
     "semantic_hash": ""
   },
   "docs/technical/data-model-api.md": {
@@ -1226,9 +1214,9 @@
     "semantic_hash": ""
   },
   "docs/technical/frontend-and-tree.md": {
-    "mtime": 1796262039.831208,
-    "seen": 1796265123.252935,
-    "ast_hash": "62e46ca8de47797ab63b5e51347afca4",
+    "mtime": 1796350238.5715222,
+    "seen": 1796350286.850843,
+    "ast_hash": "ab6b75552d015bcb9a642f192b74de6c",
     "semantic_hash": ""
   },
   "docs/technical/media-gallery.md": {
@@ -1333,10 +1321,34 @@
     "ast_hash": "dd6c94f0e7c39650b7bc31576bf076ff",
     "semantic_hash": ""
   },
+  "frontend/src/services/api.ts": {
+    "mtime": 1796350096.4998596,
+    "seen": 1796350101.6641693,
+    "ast_hash": "7c08898336d908ca904896afec1cd15c",
+    "semantic_hash": ""
+  },
+  "frontend/src/services/authService.ts": {
+    "mtime": 1796350071.6465003,
+    "seen": 1796350076.4445114,
+    "ast_hash": "99a666042135b09986a4722a70ee4559",
+    "semantic_hash": ""
+  },
   "frontend/src/app/api/auth/[action]/route.ts": {
-    "mtime": 1796293709.1626387,
-    "seen": 1796293714.215238,
-    "ast_hash": "dba2d5750c8d87ea61720ba64dc61ea1",
+    "mtime": 1796350281.4861083,
+    "seen": 1796350286.849748,
+    "ast_hash": "5113bbaa8a8354c1688b3f39c946605a",
+    "semantic_hash": ""
+  },
+  "frontend/src/app/api/backend/[...path]/route.ts": {
+    "mtime": 1796350071.6475074,
+    "seen": 1796350076.4445114,
+    "ast_hash": "947cee7f82aeb6d5f05d02914ff9fe8c",
+    "semantic_hash": ""
+  },
+  "frontend/src/proxy.ts": {
+    "mtime": 1796349960.5021908,
+    "seen": 1796349967.44665,
+    "ast_hash": "c29b062fe7da3690244aba788cae4331",
     "semantic_hash": ""
   },
   "backend/package-lock.json": {

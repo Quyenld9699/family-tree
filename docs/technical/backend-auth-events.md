@@ -22,9 +22,10 @@
 
 - `POST /auth/login` kiểm tra admin tĩnh qua `ADMIN_PASSWORD` hoặc User trong MongoDB qua bcrypt.
 - `POST /auth/login-guest` tìm code `isActive`, so sánh expiry; `role: edit` đổi thành `editor`, mọi giá trị khác thành `guest`.
-- Token ký bằng **`JWT_SECRET_KEY`** với tuổi thọ 7 ngày.
-- Payload có `username`, `sub`, `role`; JWT strategy đưa các giá trị đó vào request user.
-- Frontend giữ token trong cookie JavaScript `token` (7 ngày), sau đó gửi Bearer header. Cookie hiện không được tạo dưới dạng HttpOnly vì frontend cần đọc bằng `js-cookie`.
+- Access token ký bằng **`JWT_SECRET_KEY`** với tuổi thọ 15 phút. Refresh token ngẫu nhiên được hash trong MongoDB, xoay vòng mỗi lần refresh; session tối đa 30 ngày hoặc đến hạn guest code.
+- Payload access JWT có `username`, `sub`, `role`, `sid`; JWT strategy kiểm tra chữ ký/expiry và xác thực `sid` còn hoạt động trong MongoDB cho mỗi request được bảo vệ.
+- Next Route Handler giữ access (`family_tree_access`) và refresh (`family_tree_refresh`) trong cookie HttpOnly. Browser gọi BFF cùng origin `/api/backend/*`; Next gắn Bearer header khi chuyển tiếp request sang NestJS.
+- `src/proxy.ts` chỉ thực hiện optimistic redirect theo hiện diện cookie cho `/persons` và `/gallery`; không thay thế kiểm tra session/role của backend.
 
 ### Guard
 
@@ -41,10 +42,10 @@
 
 ### Ranh giới bảo mật cần hiểu
 
-- `AuthContext` decode JWT để hiển thị UI; đây không thay thế xác thực backend.
-- Frontend chỉ kiểm tra token có tồn tại để chọn API hay static JSON. Token hết hạn sẽ được phát hiện khi backend trả 401.
+- `AuthContext` giữ user/role trong state để hiển thị UI; Proxy chỉ giúp điều hướng sớm. Đây không thay thế xác thực backend.
+- Browser không được đọc token. Các API đi qua BFF; NestJS từ chối token hết hạn, bị thu hồi hoặc sai role. Client refresh cookie và retry request một lần khi gặp 401.
 - `ADMIN_PASSWORD`, `JWT_SECRET_KEY`, credential database/Cloudinary/Telegram không được ghi vào repo docs hoặc log.
-- Do token ở cookie đọc được bởi JavaScript, tránh đưa HTML không tin cậy hoặc mở rộng script third-party nếu không đánh giá XSS.
+- Cookie phiên dùng `HttpOnly`, `Secure` ở production, `SameSite=Lax`, `Path=/`; BFF kiểm tra Origin/Referer ở các request thay đổi dữ liệu để giảm rủi ro CSRF.
 
 ## Tạo và cập nhật auto-event
 

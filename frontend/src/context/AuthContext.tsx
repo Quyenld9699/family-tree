@@ -50,7 +50,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             void authService.logout();
             setUser(null);
             queryClient.clear();
-            toast.info('Phiên đăng nhập đã hết hạn. Đã chuyển về trang công khai.');
+            toast.info('Phiên đăng nhập đã hết hạn.');
             if (pathname !== '/') router.replace('/');
         };
 
@@ -106,11 +106,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             }}
         >
             {loading ? (
-                <div
-                    className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground"
-                    role="status"
-                    aria-live="polite"
-                >
+                <div className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground" role="status" aria-live="polite">
                     <span className="mr-3 size-4 animate-spin rounded-full border-2 border-primary border-r-transparent" />
                     Đang khôi phục phiên đăng nhập…
                 </div>
