@@ -5,6 +5,13 @@ import { baseUrl } from './baseUrl';
 let refreshPromise: Promise<string> | null = null;
 let accessToken: string | null = null;
 
+export class AuthSessionExpiredError extends Error {
+    constructor(message = 'Phiên đăng nhập đã hết hạn.') {
+        super(message);
+        this.name = 'AuthSessionExpiredError';
+    }
+}
+
 export function setAccessToken(token: string | null): void {
     accessToken = token;
 }
@@ -18,7 +25,11 @@ export async function refreshAccessToken(): Promise<string> {
         const refresh = async () => {
             const response = await fetch('/api/auth/refresh', { method: 'POST', credentials: 'same-origin' });
             const payload = (await response.json().catch(() => ({}))) as { access_token?: string; message?: string };
-            if (!response.ok || !payload.access_token) throw new Error(payload.message || 'Session expired.');
+            const hadAccessToken = accessToken !== null;
+            if (response.status === 401 && (payload.message !== 'Refresh session is missing.' || hadAccessToken)) {
+                throw new AuthSessionExpiredError(payload.message);
+            }
+            if (!response.ok || !payload.access_token) throw new Error(payload.message || 'Session refresh failed.');
             setAccessToken(payload.access_token);
             return payload.access_token;
         };
@@ -62,17 +73,18 @@ api.interceptors.response.use(
         const originalRequest = error.config as RetriableRequestConfig | undefined;
         if (error.response?.status === 401 && originalRequest?._authRetried) {
             setAccessToken(null);
-            window.dispatchEvent(new CustomEvent('auth:logout'));
+            window.dispatchEvent(new CustomEvent('auth:expired'));
         } else if (error.response?.status === 401 && originalRequest) {
             originalRequest._authRetried = true;
             try {
                 const token = await refreshAccessToken();
                 originalRequest.headers.set('Authorization', `Bearer ${token}`);
                 return api(originalRequest);
-            } catch {
-                setAccessToken(null);
-                // Dispatch custom event để AuthProvider bắt và redirect
-                window.dispatchEvent(new CustomEvent('auth:logout'));
+            } catch (refreshError) {
+                if (refreshError instanceof AuthSessionExpiredError) {
+                    setAccessToken(null);
+                    window.dispatchEvent(new CustomEvent('auth:expired'));
+                }
             }
         }
         return Promise.reject(error);

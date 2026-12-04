@@ -1,4 +1,4 @@
-import api, { getAccessToken, refreshAccessToken, setAccessToken } from './api';
+import api, { AuthSessionExpiredError, getAccessToken, refreshAccessToken, setAccessToken } from './api';
 import { jwtDecode } from 'jwt-decode';
 
 export interface User {
@@ -50,13 +50,13 @@ class AuthService {
         await postAuthAction<{ success: boolean }>('logout', {}).catch(() => undefined);
     }
 
-    async restoreSession(): Promise<User | null> {
+    async restoreSession(): Promise<{ user: User | null; sessionExpired: boolean }> {
         try {
             await refreshAccessToken();
-            return this.getCurrentUser();
-        } catch {
+            return { user: this.getCurrentUser(), sessionExpired: false };
+        } catch (error) {
             setAccessToken(null);
-            return null;
+            return { user: null, sessionExpired: error instanceof AuthSessionExpiredError };
         }
     }
 

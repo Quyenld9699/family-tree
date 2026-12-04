@@ -1,9 +1,10 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef } from 'react';
 import authService, { User } from '../services/authService';
 import { useRouter, usePathname } from 'next/navigation';
 import { useQueryClient } from '@tanstack/react-query';
+import { toast } from 'react-toastify';
 
 interface AuthContextType {
     user: User | null;
@@ -24,33 +25,37 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const router = useRouter();
     const pathname = usePathname();
     const queryClient = useQueryClient();
+    const handlingExpiredSession = useRef(false);
 
     useEffect(() => {
         let isMounted = true;
-        void authService.restoreSession().then((currentUser) => {
+        void authService.restoreSession().then(({ user: currentUser, sessionExpired }) => {
             if (!isMounted) return;
             setUser(currentUser);
             setLoading(false);
+            if (sessionExpired) {
+                window.setTimeout(() => window.dispatchEvent(new CustomEvent('auth:expired')), 0);
+            }
         });
         return () => {
             isMounted = false;
         };
     }, []);
 
-    // Listen for 401-triggered logout from axios interceptor
+    // Handle expiry only after the refresh token is missing, expired, revoked, or replayed.
     useEffect(() => {
-        const handleAuthLogout = () => {
-            // Chỉ logout nếu không đang ở trang login (tránh redirect loop)
-            if (pathname !== '/login' && pathname !== '/guest-login') {
-                void authService.logout();
-                setUser(null);
-                queryClient.clear();
-                router.push('/login');
-            }
+        const handleAuthExpired = () => {
+            if (handlingExpiredSession.current) return;
+            handlingExpiredSession.current = true;
+            void authService.logout();
+            setUser(null);
+            queryClient.clear();
+            toast.info('Phiên đăng nhập đã hết hạn. Đã chuyển về trang công khai.');
+            if (pathname !== '/') router.replace('/');
         };
 
-        window.addEventListener('auth:logout', handleAuthLogout);
-        return () => window.removeEventListener('auth:logout', handleAuthLogout);
+        window.addEventListener('auth:expired', handleAuthExpired);
+        return () => window.removeEventListener('auth:expired', handleAuthExpired);
     }, [pathname, router, queryClient]);
 
     // Removed automatic redirect to login
@@ -65,6 +70,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const login = async (username: string, password: string) => {
         await authService.login(username, password);
+        handlingExpiredSession.current = false;
         setUser(authService.getCurrentUser());
         // Auth vừa đổi: bỏ cache React Query (đang giữ dữ liệu tĩnh của khách)
         // để các query refetch lại với token → hiển thị dữ liệu thật.
@@ -74,6 +80,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const loginGuest = async (code: string) => {
         await authService.loginGuest(code);
+        handlingExpiredSession.current = false;
         setUser(authService.getCurrentUser());
         queryClient.clear();
         router.push('/');
@@ -98,7 +105,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
                 isEditor: user?.role === 'editor',
             }}
         >
-            {children}
+            {loading ? (
+                <div
+                    className="flex min-h-screen items-center justify-center bg-background text-sm text-muted-foreground"
+                    role="status"
+                    aria-live="polite"
+                >
+                    <span className="mr-3 size-4 animate-spin rounded-full border-2 border-primary border-r-transparent" />
+                    Đang khôi phục phiên đăng nhập…
+                </div>
+            ) : (
+                children
+            )}
         </AuthContext.Provider>
     );
 }

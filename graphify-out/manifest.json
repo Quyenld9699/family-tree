@@ -694,9 +694,9 @@
     "semantic_hash": "068d049d89f9fe4dd8676ce3a84469ee"
   },
   "frontend/src/context/AuthContext.tsx": {
-    "mtime": 1796293600.2999134,
-    "seen": 1796293605.9108157,
-    "ast_hash": "d2a3cf0eecee1aa4889356f2ad6573a7",
+    "mtime": 1796348523.4755135,
+    "seen": 1796348538.0602632,
+    "ast_hash": "837e7839fb2775387dfe0b55d43f594d",
     "semantic_hash": ""
   },
   "frontend/src/data/parent_children.json": {
@@ -745,15 +745,15 @@
     "semantic_hash": "ef53ad13159806e82ec924a29d8433ef"
   },
   "frontend/src/services/api.ts": {
-    "mtime": 1796293804.665052,
-    "seen": 1796293810.7324681,
-    "ast_hash": "4d5f95a6b619380ac3bef7bce994b3e2",
+    "mtime": 1796348556.1927674,
+    "seen": 1796348562.258052,
+    "ast_hash": "d94926f4a8685b14d201f755ebf99ae2",
     "semantic_hash": ""
   },
   "frontend/src/services/authService.ts": {
-    "mtime": 1796293804.6660528,
-    "seen": 1796293810.7324681,
-    "ast_hash": "5efa703639e7ec066a2a263cf5dc23da",
+    "mtime": 1796348523.4745057,
+    "seen": 1796348538.0602632,
+    "ast_hash": "8cbc19502ce39814dd4e70429cfaa5f1",
     "semantic_hash": ""
   },
   "frontend/src/services/baseUrl.ts": {
