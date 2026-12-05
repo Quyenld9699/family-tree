@@ -124,7 +124,7 @@ export default function SearchBar({ onSearch, onClose }: SearchBarProps) {
                         />
                         {loading && (
                             <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
-                                <div className="animate-spin h-4 w-4 border-2 border-t-transparent rounded-full" style={{ borderColor: '#1a3a3a', borderTopColor: 'transparent' }}></div>
+                                <div className="animate-spin h-4 w-4 border-2 border-t-transparent rounded-full" style={{ borderColor: 'var(--primary)', borderTopColor: 'transparent' }}></div>
                             </div>
                         )}
 

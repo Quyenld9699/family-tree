@@ -105,7 +105,7 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
         <Modal isOpen={isOpen} onClose={onClose} title={spouse ? 'Cập nhật quan hệ vợ chồng' : 'Thêm quan hệ vợ chồng'}>
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-foreground mb-1">
                         Chồng <span className="text-red-500">*</span>
                     </label>
                     <Select name="husband" required value={formData.husband || null} onValueChange={(value) => setFormData((prev) => ({ ...prev, husband: value ?? '' }))}>
@@ -121,7 +121,7 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-foreground mb-1">
                         Vợ <span className="text-red-500">*</span>
                     </label>
                     <Select name="wife" required value={formData.wife || null} onValueChange={(value) => setFormData((prev) => ({ ...prev, wife: value ?? '' }))}>
@@ -138,7 +138,7 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
 
                 <div className="grid grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Thứ tự vợ</label>
+                        <label className="block text-sm font-medium text-foreground mb-1">Thứ tự vợ</label>
                         <Input
                             type="number"
                             name="wifeOrder"
@@ -147,11 +147,11 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                             min="1"
                             className="w-full"
                         />
-                        <p className="text-xs text-gray-500 mt-1">Vợ thứ mấy của chồng (1, 2, 3...)</p>
+                        <p className="text-xs text-muted-foreground mt-1">Vợ thứ mấy của chồng (1, 2, 3...)</p>
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Thứ tự chồng</label>
+                        <label className="block text-sm font-medium text-foreground mb-1">Thứ tự chồng</label>
                         <Input
                             type="number"
                             name="husbandOrder"
@@ -160,13 +160,13 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                             min="1"
                             className="w-full"
                         />
-                        <p className="text-xs text-gray-500 mt-1">Chồng thứ mấy của vợ (1, 2, 3...)</p>
+                        <p className="text-xs text-muted-foreground mt-1">Chồng thứ mấy của vợ (1, 2, 3...)</p>
                     </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-4">
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Ngày cưới</label>
+                        <label className="block text-sm font-medium text-foreground mb-1">Ngày cưới</label>
                         <DateInput
                             name="marriageDate"
                             value={formData.marriageDate}
@@ -176,7 +176,7 @@ export default function SpouseForm({ isOpen, onClose, onSuccess, spouse }: Spous
                     </div>
 
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 mb-1">Ngày ly hôn</label>
+                        <label className="block text-sm font-medium text-foreground mb-1">Ngày ly hôn</label>
                         <DateInput
                             name="divorceDate"
                             value={formData.divorceDate}

@@ -190,6 +190,11 @@ function renderSpouseRelationship(
         position: { x: spouseX, y: relationshipY },
         data: {
             id: spouseId,
+            participantIds: [
+                typeof spouse.husband === 'string' ? spouse.husband : spouse.husband._id,
+                typeof spouse.wife === 'string' ? spouse.wife : spouse.wife._id,
+            ].filter((id): id is string => Boolean(id)),
+            childIds: (childrenMap.get(spouseId) || []).map(getChildId).filter((id): id is string => Boolean(id)),
             top: personGender,
             husbandOrder: spouse.husbandOrder || 1,
             wifeOrder: spouse.wifeOrder || 1,
@@ -279,8 +284,7 @@ function renderSpouseRelationship(
                 sourceHandle: 'sb',
                 targetHandle: 'tt',
                 type: 'smoothstep',
-                animated: true,
-                style: DEFAULT_EDGE_STYLE,
+                style: { ...DEFAULT_EDGE_STYLE, strokeDasharray: '5 5' },
             });
         }
     });

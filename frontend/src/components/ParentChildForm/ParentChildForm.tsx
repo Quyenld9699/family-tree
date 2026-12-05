@@ -95,7 +95,7 @@ export default function ParentChildForm({ isOpen, onClose, onSuccess, parentChil
                 {error && <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">{error}</div>}
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-foreground mb-1">
                         Cặp cha mẹ (Spouse Relationship) <span className="text-red-500">*</span>
                     </label>
                     <Select name="parent" required value={formData.parent || null} onValueChange={(value) => setFormData((prev) => ({ ...prev, parent: value ?? '' }))}>
@@ -108,11 +108,11 @@ export default function ParentChildForm({ isOpen, onClose, onSuccess, parentChil
                         ))}
                         </SelectContent>
                     </Select>
-                    <p className="text-xs text-gray-500 mt-1">Chọn quan hệ vợ chồng của cha mẹ</p>
+                    <p className="text-xs text-muted-foreground mt-1">Chọn quan hệ vợ chồng của cha mẹ</p>
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-foreground mb-1">
                         Con <span className="text-red-500">*</span>
                     </label>
                     <Select name="child" required value={formData.child || null} onValueChange={(value) => setFormData((prev) => ({ ...prev, child: value ?? '' }))}>
@@ -130,7 +130,7 @@ export default function ParentChildForm({ isOpen, onClose, onSuccess, parentChil
                 <div>
                     <label className="flex items-center">
                         <Checkbox checked={formData.isAdopted} onCheckedChange={(checked) => setFormData((prev) => ({ ...prev, isAdopted: checked }))} className="mr-2" />
-                        <span className="text-sm font-medium text-gray-700">Con nuôi</span>
+                        <span className="text-sm font-medium text-foreground">Con nuôi</span>
                     </label>
                 </div>
 

@@ -1,5 +1,5 @@
-import { Background, BackgroundVariant, MiniMap, ReactFlow } from '@xyflow/react';
-import { useMemo, memo, useSyncExternalStore } from 'react';
+import { Background, BackgroundVariant, MiniMap, ReactFlow, type Edge, type Node } from '@xyflow/react';
+import { useCallback, useEffect, useMemo, memo, useRef, useSyncExternalStore } from 'react';
 import React from 'react';
 import PersonNode from 'src/components/PersonNode/PersonNode';
 import RelationshipNode from 'src/components/RelationshipNode/RelationshipNode';
@@ -9,6 +9,7 @@ import { ParentChildWithDetails } from 'src/services/parentChildService';
 import { buildGenerations } from 'src/views/utils/generationBuilder';
 import { calculateNodePositions } from 'src/views/utils/positionCalculator';
 import { renderFamilyTree } from 'src/views/utils/nodeRenderer';
+import { createTreeBranchHighlighter, type TreeBranchHighlight } from 'src/views/utils/treeHighlight';
 import { useAuth } from 'src/context/AuthContext';
 import TreePersonFinder from './TreePersonFinder';
 
@@ -19,6 +20,12 @@ const subscribeToDesktopViewport = (onChange: () => void) => {
     return () => mediaQuery.removeEventListener('change', onChange);
 };
 const getIsDesktopViewport = () => window.matchMedia('(min-width: 768px)').matches;
+interface TreeElementMap {
+    nodes: Node[];
+    edges: Edge[];
+    nodeElements: Map<string, HTMLElement>;
+    edgeElements: Map<string, SVGGElement>;
+}
 
 interface FamilyTreeFlowProps {
     persons: Person[];
@@ -54,6 +61,9 @@ const nodeTypes = {
 
 const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, parentChilds, searchRootPersonId, searchGenerations, onPersonNodeClick, onRelationshipNodeClick }) => {
     const { user } = useAuth();
+    const clearHighlightFrame = useRef<number | null>(null);
+    const activeBranch = useRef<TreeBranchHighlight | null>(null);
+    const treeElementMap = useRef<TreeElementMap | null>(null);
     const isDesktopViewport = useSyncExternalStore(subscribeToDesktopViewport, getIsDesktopViewport, () => false);
     const { nodes, edges } = useMemo(() => {
         if (persons.length === 0) {
@@ -110,6 +120,94 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
         return tree;
     }, [persons, spouses, parentChilds, searchRootPersonId, searchGenerations, user]);
 
+    const nodeTypesById = useMemo(() => new Map(nodes.map((node) => [node.id, node.type])), [nodes]);
+    const findTreeElements = useCallback(() => {
+        if (treeElementMap.current?.nodes === nodes && treeElementMap.current.edges === edges) return treeElementMap.current;
+
+        treeElementMap.current?.nodeElements.forEach((element) => element.classList.remove('tree-branch-highlighted', 'tree-branch-dimmed'));
+        treeElementMap.current?.edgeElements.forEach((element) => element.classList.remove('tree-branch-edge-highlighted', 'tree-branch-edge-dimmed'));
+        activeBranch.current = null;
+
+        const flowElement = document.querySelector('.react-flow');
+        if (!flowElement) return null;
+
+        const nodeElements = new Map<string, HTMLElement>();
+        const edgeElements = new Map<string, SVGGElement>();
+        flowElement.querySelectorAll<HTMLElement>('.react-flow__node[data-id]').forEach((element) => {
+            const nodeId = element.dataset.id;
+            const nodeType = nodeId ? nodeTypesById.get(nodeId) : undefined;
+            if (nodeId && (nodeType === 'person' || nodeType === 'relationship')) nodeElements.set(nodeId, element);
+        });
+        flowElement.querySelectorAll<SVGGElement>('.react-flow__edge[data-id]').forEach((element) => {
+            const edgeId = element.dataset.id;
+            if (edgeId) edgeElements.set(edgeId, element);
+        });
+
+        treeElementMap.current = { nodes, edges, nodeElements, edgeElements };
+        return treeElementMap.current;
+    }, [edges, nodeTypesById, nodes]);
+
+    const clearBranchHighlight = useCallback(() => {
+        const elements = findTreeElements();
+        if (!elements) return;
+
+        elements.nodeElements.forEach((element) => element.classList.remove('tree-branch-highlighted', 'tree-branch-dimmed'));
+        elements.edgeElements.forEach((element) => element.classList.remove('tree-branch-edge-highlighted', 'tree-branch-edge-dimmed'));
+        activeBranch.current = null;
+        clearHighlightFrame.current = null;
+    }, [findTreeElements]);
+
+    const branchHighlighter = useMemo(() => createTreeBranchHighlighter(nodes, edges), [edges, nodes]);
+    const handleNodeMouseEnter = useCallback((_event: React.MouseEvent, node: Node) => {
+        if (node.type !== 'person' && node.type !== 'relationship') return;
+
+        if (clearHighlightFrame.current !== null) {
+            cancelAnimationFrame(clearHighlightFrame.current);
+            clearHighlightFrame.current = null;
+        }
+
+        const elements = findTreeElements();
+        if (!elements) return;
+
+        const previous = activeBranch.current;
+        const next = branchHighlighter(node.id);
+        if (!previous) {
+            elements.nodeElements.forEach((element) => element.classList.add('tree-branch-dimmed'));
+            elements.edgeElements.forEach((element) => element.classList.add('tree-branch-edge-dimmed'));
+        }
+
+        for (const id of previous?.nodeIds || []) {
+            if (next.nodeIds.has(id)) continue;
+            elements.nodeElements.get(id)?.classList.remove('tree-branch-highlighted');
+            elements.nodeElements.get(id)?.classList.add('tree-branch-dimmed');
+        }
+        for (const id of next.nodeIds) {
+            if (previous?.nodeIds.has(id)) continue;
+            elements.nodeElements.get(id)?.classList.remove('tree-branch-dimmed');
+            elements.nodeElements.get(id)?.classList.add('tree-branch-highlighted');
+        }
+        for (const id of previous?.edgeIds || []) {
+            if (next.edgeIds.has(id)) continue;
+            elements.edgeElements.get(id)?.classList.remove('tree-branch-edge-highlighted');
+            elements.edgeElements.get(id)?.classList.add('tree-branch-edge-dimmed');
+        }
+        for (const id of next.edgeIds) {
+            if (previous?.edgeIds.has(id)) continue;
+            elements.edgeElements.get(id)?.classList.remove('tree-branch-edge-dimmed');
+            elements.edgeElements.get(id)?.classList.add('tree-branch-edge-highlighted');
+        }
+        activeBranch.current = next;
+    }, [branchHighlighter, findTreeElements]);
+
+    const handleNodeMouseLeave = useCallback(() => {
+        if (clearHighlightFrame.current !== null) cancelAnimationFrame(clearHighlightFrame.current);
+        clearHighlightFrame.current = requestAnimationFrame(clearBranchHighlight);
+    }, [clearBranchHighlight]);
+
+    useEffect(() => () => {
+        if (clearHighlightFrame.current !== null) cancelAnimationFrame(clearHighlightFrame.current);
+    }, []);
+
     const visiblePeople = useMemo(() => {
         const peopleById = new Map<string, { id: string; name: string }>();
         for (const node of nodes) {
@@ -123,7 +221,6 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
     }, [nodes]);
 
     const nodeClickHandlers = useMemo(() => ({ onPersonNodeClick, onRelationshipNodeClick }), [onPersonNodeClick, onRelationshipNodeClick]);
-
     return (
         <NodeClickContext.Provider value={nodeClickHandlers}>
             <style>{`
@@ -136,10 +233,24 @@ const FamilyTreeFlow: React.FC<FamilyTreeFlowProps> = ({ persons, spouses, paren
                     height: 32px !important;
                 }
             `}</style>
-            <ReactFlow nodeTypes={nodeTypes} nodes={nodes} edges={edges} minZoom={0.05} panOnScroll zoomOnPinch>
+            <ReactFlow
+                nodeTypes={nodeTypes}
+                nodes={nodes}
+                edges={edges}
+                onNodeMouseEnter={handleNodeMouseEnter}
+                onNodeMouseLeave={handleNodeMouseLeave}
+                minZoom={0.05}
+                panOnScroll
+                zoomOnPinch
+            >
                 {isDesktopViewport && nodes.length <= MAX_MINIMAP_NODES && <MiniMap />}
                 <TreePersonFinder people={visiblePeople} />
-                <Background variant={BackgroundVariant.Lines} gap={12} size={1} />
+                <Background
+                    variant={BackgroundVariant.Dots}
+                    gap={20}
+                    size={1.25}
+                    color="var(--tree-dot-color)"
+                />
             </ReactFlow>
         </NodeClickContext.Provider>
     );

@@ -14,23 +14,20 @@ interface GioBellIconProps {
 function DaysLabel({ daysUntil }: { daysUntil: number }) {
     if (daysUntil === 0) {
         return (
-            <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-[6px]" style={{ backgroundColor: '#fde8e8', color: '#c0392b' }}>
+            <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-[6px] bg-destructive/10 text-destructive">
                 Hôm nay
             </span>
         );
     }
     if (daysUntil === 1) {
         return (
-            <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-[6px]" style={{ backgroundColor: '#fff3e0', color: '#e67e22' }}>
+            <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-[6px] bg-primary/10 text-primary">
                 Ngày mai
             </span>
         );
     }
     return (
-        <span
-            className="text-[11px] font-medium px-1.5 py-0.5 rounded-[6px]"
-            style={daysUntil <= 7 ? { backgroundColor: '#fff3e0', color: '#e67e22' } : { backgroundColor: '#f3f0e8', color: 'var(--muted-foreground)' }}
-        >
+        <span className={`text-[11px] px-1.5 py-0.5 rounded-[6px] ${daysUntil <= 7 ? 'font-semibold bg-primary/10 text-primary' : 'font-medium bg-muted text-muted-foreground'}`}>
             Còn {daysUntil} ngày
         </span>
     );
@@ -97,12 +94,12 @@ export default function GioBellIcon({ notifications }: GioBellIconProps) {
                     <div className="max-h-[min(60vh,400px)] overflow-y-auto">
                         {count === 0 ? (
                             <div className="px-4 py-8 text-center">
-                                <p className="text-[13px]" style={{ color: '#9a9a9a' }}>
+                                <p className="text-[13px]" style={{ color: 'var(--muted-foreground)' }}>
                                     Không có sự kiện sắp tới
                                 </p>
                             </div>
                         ) : (
-                            <ul className="divide-y" style={{ borderColor: '#f0ebe0' }}>
+                            <ul className="divide-y divide-border">
                                 {notifications.map((n) => (
                                     <li key={n.event._id} className="px-4 py-3 hover:bg-[var(--muted)] transition-colors">
                                         <div className="flex flex-col items-start gap-2 sm:flex-row sm:justify-between">
@@ -114,7 +111,7 @@ export default function GioBellIcon({ notifications }: GioBellIconProps) {
                                                     {typeLabel(n.event.sourceType)}
                                                 </p>
                                                 {n.occurrenceSolar && (
-                                                    <p className="text-[11px] mt-0.5" style={{ color: '#9a9a9a' }}>
+                                                    <p className="text-[11px] mt-0.5" style={{ color: 'var(--muted-foreground)' }}>
                                                         {n.weekdayOfOccurrence ? `${n.weekdayOfOccurrence}, ` : ''}
                                                         {formatDateDdMmYyyy(n.occurrenceSolar)} dương lịch
                                                     </p>

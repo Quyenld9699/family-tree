@@ -38,9 +38,9 @@ const CakeIcon = <CakeSlice className="size-5" aria-hidden="true" />;
 const SparkIcon = <Sparkles className="size-5" aria-hidden="true" />;
 
 const KIND_STYLES: Record<EventKind, KindStyle> = {
-    death: { label: 'Giỗ', bg: 'rgba(232,185,74,0.16)', text: '#946d12', icon: FlameIcon },
-    birth: { label: 'Sinh nhật', bg: 'rgba(255,77,139,0.12)', text: '#c0306a', icon: CakeIcon },
-    manual: { label: 'Lễ / Khác', bg: 'rgba(184,164,237,0.20)', text: '#5b4ba8', icon: SparkIcon },
+    death: { label: 'Giỗ', bg: 'rgba(232,185,74,0.16)', text: 'var(--event-death-foreground)', icon: FlameIcon },
+    birth: { label: 'Sinh nhật', bg: 'rgba(255,77,139,0.12)', text: 'var(--event-birth-foreground)', icon: CakeIcon },
+    manual: { label: 'Lễ / Khác', bg: 'rgba(184,164,237,0.20)', text: 'var(--event-manual-foreground)', icon: SparkIcon },
 };
 
 function startOfDay(d: Date): Date {
@@ -57,11 +57,9 @@ function getWeekdayLabel(d: Date): string {
 }
 
 function daysUntilLabel(days: number): { text: string; bg: string; color: string } {
-    if (days <= 0) return { text: 'Hôm nay', bg: '#fde8e8', color: '#c0392b' };
-    if (days === 1) return { text: 'Ngày mai', bg: '#fff3e0', color: '#e67e22' };
-    if (days <= 7) return { text: `Còn ${days} ngày`, bg: '#fff3e0', color: '#e67e22' };
-    if (days <= 30) return { text: `Còn ${days} ngày`, bg: '#f3f0e8', color: '#8a7a4a' };
-    return { text: `Còn ${days} ngày`, bg: '#f3f0e8', color: '#9a9a9a' };
+    if (days <= 0) return { text: 'Hôm nay', bg: 'color-mix(in oklch, var(--destructive) 14%, transparent)', color: 'var(--destructive)' };
+    if (days <= 7) return { text: days === 1 ? 'Ngày mai' : `Còn ${days} ngày`, bg: 'color-mix(in oklch, var(--primary) 14%, transparent)', color: 'var(--primary)' };
+    return { text: `Còn ${days} ngày`, bg: 'var(--muted)', color: 'var(--muted-foreground)' };
 }
 
 export default function EventsView() {
@@ -296,17 +294,17 @@ function EventCard({
             {/* Content */}
             <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                    <p className="truncate text-[15px] font-semibold" style={{ color: '#0a0a0a', letterSpacing: '-0.2px' }}>
+                    <p className="truncate text-[15px] font-semibold text-foreground" style={{ letterSpacing: '-0.2px' }}>
                         {event.title}
                     </p>
                     {!event.isActive && (
-                        <span className="flex-shrink-0 rounded-[6px] px-1.5 py-0.5 text-[10px] font-semibold" style={{ backgroundColor: '#eceae4', color: '#9a9a9a' }}>
+                        <span className="flex-shrink-0 rounded-[6px] bg-muted px-1.5 py-0.5 text-[10px] font-semibold text-muted-foreground">
                             Tắt
                         </span>
                     )}
                 </div>
 
-                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px]" style={{ color: '#6a6a6a' }}>
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] text-muted-foreground">
                     <span className="rounded-[6px] px-1.5 py-0.5 font-medium" style={{ backgroundColor: style.bg, color: style.text }}>
                         {style.label}
                     </span>
@@ -315,7 +313,7 @@ function EventCard({
                         {event.isLeapMonth ? ' nhuận' : ''} {event.calendar === 'lunar' ? 'ÂL' : 'DL'}
                     </span>
                     {occ && (
-                        <span style={{ color: '#9a9a9a' }}>
+                        <span>
                             · sắp tới {getWeekdayLabel(occ)}, {formatSolar(occ)}
                         </span>
                     )}

@@ -3,9 +3,10 @@ import './globals.css';
 import '@xyflow/react/dist/style.css';
 import { AuthProvider } from '../context/AuthContext';
 import Providers from '../components/Providers';
+import ThemeProvider from '../components/ThemeProvider';
+import ThemeAwareToastContainer from '../components/ThemeAwareToastContainer';
 import WorkspaceShell from '../components/WorkspaceShell/WorkspaceShell';
 import { KEYWORD, SITE_DESCRIPTION, SITE_TITLE, SITE_URL, THUMBNAIL } from 'src/constants/metadata';
-import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 export const viewport: Viewport = {
@@ -74,7 +75,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="vi">
+        <html lang="vi" suppressHydrationWarning>
             <head>
                 <link rel="preconnect" href="https://fonts.googleapis.com" />
                 <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -84,23 +85,14 @@ export default function RootLayout({
                 />
             </head>
             <body className="antialiased">
-                <Providers>
-                    <AuthProvider>
-                        <WorkspaceShell>{children}</WorkspaceShell>
-                        <ToastContainer
-                            position="top-right"
-                            autoClose={3000}
-                            hideProgressBar={false}
-                            newestOnTop={false}
-                            closeOnClick
-                            rtl={false}
-                            pauseOnFocusLoss
-                            draggable
-                            pauseOnHover
-                            theme="light"
-                        />
-                    </AuthProvider>
-                </Providers>
+                <ThemeProvider>
+                    <Providers>
+                        <AuthProvider>
+                            <WorkspaceShell>{children}</WorkspaceShell>
+                            <ThemeAwareToastContainer />
+                        </AuthProvider>
+                    </Providers>
+                </ThemeProvider>
             </body>
         </html>
     );

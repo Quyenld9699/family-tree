@@ -153,7 +153,7 @@ export default function AddChildModal({ isOpen, onClose, onSuccess, spouseId }: 
         <Modal isOpen={isOpen} onClose={onClose} title="Thêm con cái">
             <form onSubmit={handleSubmit} className="space-y-4">
                 {error && (
-                    <div className="clay-card-inner text-[13px]" style={{ color: '#ef4444', backgroundColor: '#fee2e2', borderColor: '#fecaca' }}>
+                    <div className="clay-card-inner text-[13px]" style={{ color: 'var(--destructive)', backgroundColor: '#fee2e2', borderColor: '#fecaca' }}>
                         {error}
                     </div>
                 )}
@@ -171,7 +171,7 @@ export default function AddChildModal({ isOpen, onClose, onSuccess, spouseId }: 
                     </div>
                     <div className="flex-1">
                         <label className="clay-label">
-                            Chọn con <span style={{ color: '#ef4444' }}>*</span>
+                            Chọn con <span style={{ color: 'var(--destructive)' }}>*</span>
                         </label>
                         <div ref={wrapperRef} className="relative">
                             <Input
@@ -230,7 +230,7 @@ export default function AddChildModal({ isOpen, onClose, onSuccess, spouseId }: 
                         </span>
                     </div>
                 )}
-                <p className="text-[11px]" style={{ color: '#9a9a9a' }}>
+                <p className="text-[11px]" style={{ color: 'var(--muted-foreground)' }}>
                     Nếu chưa có người trong danh sách, hãy thêm người mới trước
                 </p>
 

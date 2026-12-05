@@ -157,7 +157,7 @@ export default function RelationshipDetailModal({ isOpen, onClose, spouse }: Rel
                                     <DateInput value={formData.divorceDate} onChange={(value) => setFormData({ ...formData, divorceDate: value })} className="w-full" />
                                 </div>
                             </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3" style={{ borderTop: '1px solid #e5e5e5' }}>
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-3" style={{ borderTop: '1px solid var(--border)' }}>
                                 <div>
                                     <label className="clay-label">Thứ tự vợ của {husbandName}</label>
                                     <Input
@@ -192,27 +192,27 @@ export default function RelationshipDetailModal({ isOpen, onClose, spouse }: Rel
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             <div className="space-y-2">
                                 <label className="clay-label mb-1">Ngày cưới</label>
-                                <div className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
+                                <div className="text-[13px] font-medium" style={{ color: 'var(--foreground)' }}>
                                     {formatDateDdMmYyyy(spouse.marriageDate) || '—'}
                                 </div>
                             </div>
                             <div className="space-y-2">
                                 <label className="clay-label mb-1">Ngày ly hôn</label>
-                                <div className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
+                                <div className="text-[13px] font-medium" style={{ color: 'var(--foreground)' }}>
                                     {formatDateDdMmYyyy(spouse.divorceDate) || '—'}
                                 </div>
                             </div>
                             <div className="space-y-2 border-t border-border pt-3 md:col-span-2">
-                                <p className="text-[13px]" style={{ color: '#3a3a3a' }}>
+                                <p className="text-[13px]" style={{ color: 'var(--foreground)' }}>
                                     <span className="font-semibold">{wifeName}</span> là vợ thứ{' '}
-                                    <span className="font-bold" style={{ color: '#1a3a3a' }}>
+                                    <span className="font-bold" style={{ color: 'var(--person-male-color)' }}>
                                         {spouse.wifeOrder || 1}
                                     </span>{' '}
                                     của {husbandName}
                                 </p>
-                                <p className="text-[13px] mt-1" style={{ color: '#3a3a3a' }}>
+                                <p className="text-[13px] mt-1" style={{ color: 'var(--foreground)' }}>
                                     <span className="font-semibold">{husbandName}</span> là chồng thứ{' '}
-                                    <span className="font-bold" style={{ color: '#1a3a3a' }}>
+                                    <span className="font-bold" style={{ color: 'var(--person-male-color)' }}>
                                         {spouse.husbandOrder || 1}
                                     </span>{' '}
                                     của {wifeName}

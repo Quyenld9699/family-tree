@@ -102,7 +102,7 @@ export default function PersonForm({ isOpen, onClose, onSuccess, person }: Perso
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
                     <label className="clay-label">
-                        Họ và tên <span style={{ color: '#ef4444' }}>*</span>
+                        Họ và tên <span style={{ color: 'var(--destructive)' }}>*</span>
                     </label>
                     <Input type="text" name="name" value={formData.name} onChange={handleChange} required />
                 </div>
@@ -110,7 +110,7 @@ export default function PersonForm({ isOpen, onClose, onSuccess, person }: Perso
                 <div className="grid grid-cols-2 gap-4">
                     <div>
                         <label className="clay-label">
-                            Giới tính <span style={{ color: '#ef4444' }}>*</span>
+                            Giới tính <span style={{ color: 'var(--destructive)' }}>*</span>
                         </label>
                         <Select
                             name="gender"
@@ -154,7 +154,7 @@ export default function PersonForm({ isOpen, onClose, onSuccess, person }: Perso
 
                 <div className="flex items-center gap-2">
                     <Checkbox id="pf-isDead" checked={formData.isDead} onCheckedChange={(checked) => setFormData((prev) => ({ ...prev, isDead: checked }))} />
-                    <label htmlFor="pf-isDead" className="text-[13px]" style={{ color: '#3a3a3a' }}>
+                    <label htmlFor="pf-isDead" className="text-[13px]" style={{ color: 'var(--foreground)' }}>
                         Đã mất
                     </label>
                 </div>

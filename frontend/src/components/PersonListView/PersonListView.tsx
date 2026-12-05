@@ -59,7 +59,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
             <div className="flex flex-shrink-0 items-center gap-3 border-b border-border bg-background px-4 py-3">
                 {/* Search */}
                 <div className="relative flex-1 max-w-sm">
-                    <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-gray-400" aria-hidden="true" />
+                    <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
                     <Input
                         type="text"
                         value={search}
@@ -70,11 +70,11 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                 </div>
 
                 {/* Results count */}
-                <span className="text-sm text-gray-500 whitespace-nowrap">{filtered.length} người</span>
+                <span className="text-sm text-muted-foreground whitespace-nowrap">{filtered.length} người</span>
 
                 {/* Page size */}
                 <div className="flex items-center gap-1.5 ml-auto">
-                    <span className="text-sm text-gray-500 whitespace-nowrap">Hiển thị</span>
+                    <span className="text-sm text-muted-foreground whitespace-nowrap">Hiển thị</span>
                     <Select value={String(pageSize)} onValueChange={(value) => { if (value !== null) handlePageSizeChange(value); }}>
                         <SelectTrigger aria-label="Số thành viên mỗi trang" className="h-8 w-20"><SelectValue /></SelectTrigger>
                         <SelectContent>
@@ -85,14 +85,14 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                         ))}
                         </SelectContent>
                     </Select>
-                    <span className="text-sm text-gray-500">/trang</span>
+                    <span className="text-sm text-muted-foreground">/trang</span>
                 </div>
             </div>
 
             {/* List */}
             <div className="flex-1 overflow-y-auto">
                 {paginated.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center h-full text-gray-400 gap-2">
+                    <div className="flex flex-col items-center justify-center h-full text-muted-foreground gap-2">
                         <UsersRound className="size-12" strokeWidth={1.5} aria-hidden="true" />
                         <span>Không tìm thấy kết quả</span>
                     </div>
@@ -108,7 +108,7 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                             return (
                                 <li key={person._id ?? idx} className="flex items-center gap-4 px-4 py-2 hover:bg-blue-50 cursor-pointer transition-colors" onClick={() => onPersonClick?.(person)}>
                                     {/* Row number */}
-                                    <span className="text-xs text-gray-400 w-6 text-right flex-shrink-0">{rowNum}</span>
+                                    <span className="text-xs text-muted-foreground w-6 text-right flex-shrink-0">{rowNum}</span>
 
                                     {/* Avatar */}
                                     <div className={`flex-shrink-0 w-10 h-10 rounded-full border-2 ${genderColor} overflow-hidden`}>
@@ -116,13 +116,13 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
                                     </div>
 
                                     {/* Name */}
-                                    <span className={`flex-1 font-medium text-sm ${isDeceased ? 'text-gray-500' : 'text-gray-800'}`}>{person.name}</span>
+                                    <span className={`flex-1 font-medium text-sm ${isDeceased ? 'text-muted-foreground' : 'text-foreground'}`}>{person.name}</span>
 
                                     {/* Birth year */}
-                                    <span className="text-sm text-gray-500 w-28 text-center flex-shrink-0">
+                                    <span className="text-sm text-muted-foreground w-28 text-center flex-shrink-0">
                                         {birthDate !== '—' ? (
                                             <span className="flex items-center gap-1 justify-center">
-                                                <CalendarDays className="size-3.5 text-gray-400" aria-hidden="true" />
+                                                <CalendarDays className="size-3.5 text-muted-foreground" aria-hidden="true" />
                                                 {birthDate}
                                             </span>
                                         ) : (
@@ -143,9 +143,9 @@ export default function PersonListView({ persons, onPersonClick }: PersonListVie
 
             {/* Pagination */}
             <div className="flex flex-shrink-0 items-center justify-between border-t border-border bg-background px-4 py-3">
-                <span className="text-sm text-gray-500">
+                <span className="text-sm text-muted-foreground">
                     Trang {currentPage} / {totalPages}
-                    <span className="ml-2 text-gray-400">
+                    <span className="ml-2 text-muted-foreground">
                         ({(currentPage - 1) * pageSize + 1}–{Math.min(currentPage * pageSize, filtered.length)} / {filtered.length})
                     </span>
                 </span>

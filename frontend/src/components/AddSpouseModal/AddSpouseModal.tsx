@@ -196,7 +196,7 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                     </div>
                     <div className="flex-1">
                         <label className="clay-label">
-                            Chọn {spouseLabel} <span style={{ color: '#ef4444' }}>*</span>
+                            Chọn {spouseLabel} <span style={{ color: 'var(--destructive)' }}>*</span>
                         </label>
                         <div ref={wrapperRef} className="relative">
                             <Input
@@ -259,7 +259,7 @@ export default function AddSpouseModal({ isOpen, onClose, onSuccess, person }: A
                 {/* Order + Dates */}
                 <div>
                     <label className="clay-label">
-                        Thứ tự {spouseLabel} <span style={{ color: '#ef4444' }}>*</span>
+                        Thứ tự {spouseLabel} <span style={{ color: 'var(--destructive)' }}>*</span>
                     </label>
                     <Input type="number" value={order} onChange={(e) => setOrder(parseInt(e.target.value) || 1)} min="1" required />
                     {existingSpouses.length > 0 && (

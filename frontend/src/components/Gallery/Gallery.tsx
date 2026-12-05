@@ -121,7 +121,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                             <div className="mb-2 flex size-12 items-center justify-center rounded-full bg-secondary text-secondary-foreground transition-colors group-hover:bg-primary/10 group-hover:text-primary">
                                 <Plus className="size-6 text-muted-foreground group-hover:text-primary" aria-hidden="true" />
                             </div>
-                            <span className="text-sm text-gray-500 font-medium group-hover:text-blue-600">Thêm ảnh</span>
+                            <span className="text-sm text-muted-foreground font-medium group-hover:text-primary">Thêm ảnh</span>
                         </div>
                     )}
 
@@ -164,17 +164,17 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                         <form onSubmit={handleUploadSubmit}>
                             <div className="space-y-4">
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Chọn ảnh</label>
+                                    <label className="block text-sm font-medium text-foreground mb-1">Chọn ảnh</label>
                                     <input
                                         type="file"
                                         ref={fileInputRef}
                                         accept="image/*"
-                                        className="w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                                        className="w-full text-sm text-muted-foreground file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-primary/10 file:text-primary hover:file:bg-primary/15"
                                         required
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Mô tả</label>
+                                    <label className="block text-sm font-medium text-foreground mb-1">Mô tả</label>
                                     <Input
                                         type="text"
                                         value={description}
@@ -184,13 +184,13 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-sm font-medium text-gray-700 mb-1">Ngày sự kiện</label>
+                                    <label className="block text-sm font-medium text-foreground mb-1">Ngày sự kiện</label>
                                     <DateInput value={eventDate} onChange={setEventDate} className="w-full border rounded px-3 py-2 text-sm" />
                                 </div>
                                 {personId && (
                                     <div className="flex items-center">
                                         <Checkbox id="modalSetAsAvatar" checked={setAsAvatar} onCheckedChange={setSetAsAvatar} className="mr-2" />
-                                        <label htmlFor="modalSetAsAvatar" className="text-sm text-gray-700">
+                                        <label htmlFor="modalSetAsAvatar" className="text-sm text-foreground">
                                             Đặt làm ảnh đại diện
                                         </label>
                                     </div>
@@ -223,7 +223,7 @@ export default function Gallery({ personId, spouseId, onAvatarUpdate }: GalleryP
                         <img src={selectedImage.url} alt={selectedImage.description} className="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl" />
                         <div className="mt-4 text-white text-center">
                             <p className="text-lg font-medium">{selectedImage.description}</p>
-                            <p className="text-sm text-gray-400">{formatDateDdMmYyyy(selectedImage.eventDate)}</p>
+                            <p className="text-sm text-muted-foreground">{formatDateDdMmYyyy(selectedImage.eventDate)}</p>
                         </div>
                         <Button variant="secondary" size="icon-lg" className="absolute right-0 top-[-40px]" onClick={() => setSelectedImage(null)} aria-label="Đóng ảnh">
                             <X className="size-8" aria-hidden="true" />

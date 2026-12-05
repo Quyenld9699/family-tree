@@ -26,7 +26,11 @@ const RelationshipNode = memo(function RelationshipNode(props: RelationshipNodeP
 
     return (
         <div
-            style={{ width: CONTAINER_SIZE, height: CONTAINER_SIZE, position: 'relative' }}
+            style={{
+                width: CONTAINER_SIZE,
+                height: CONTAINER_SIZE,
+                position: 'relative',
+            }}
             onClick={() => props.onClick && props.onClick(props.data)}
             className="cursor-pointer hover:scale-105 transition-transform"
         >
@@ -36,7 +40,7 @@ const RelationshipNode = memo(function RelationshipNode(props: RelationshipNodeP
 
             {/* Diamond — Clay theme: cream fill, split border teal/pink */}
             <div
-                className="absolute"
+                className="tree-relationship-diamond absolute"
                 style={{
                     width: DIAMOND_SIZE,
                     height: DIAMOND_SIZE,

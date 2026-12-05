@@ -335,7 +335,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     src={avatarSrc}
                                     alt={person.name}
                                     className={`w-20 h-20 md:w-36 md:h-36 rounded-full object-cover cursor-pointer group-hover:opacity-90 transition-all ${person.isDead ? 'grayscale opacity-80' : ''}`}
-                                    style={{ border: `3px solid ${person.gender === Gender.MALE ? '#1a3a3a' : '#ff4d8b'}` }}
+                                    style={{ border: `3px solid ${person.gender === Gender.MALE ? 'var(--person-male-color)' : '#ff4d8b'}` }}
                                     onClick={handleAvatarClick}
                                     onError={(event) => {
                                         const image = event.currentTarget;
@@ -363,8 +363,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
 
                             {/* Status Badge */}
                             <div
-                                className="px-3 py-1 rounded-full text-[11px] font-semibold tracking-wide"
-                                style={person.isDead ? { backgroundColor: '#f3f0e8', color: '#6a6a6a' } : { backgroundColor: '#dcfce7', color: '#16a34a' }}
+                                className={`rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide ${person.isDead ? 'bg-muted text-muted-foreground' : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'}`}
                             >
                                 {person.isDead ? 'Đã mất' : 'Còn sống'}
                             </div>
@@ -376,13 +375,13 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="col-span-2">
                                         <label className="clay-label">
-                                            Họ và tên <span style={{ color: '#ef4444' }}>*</span>
+                                            Họ và tên <span style={{ color: 'var(--destructive)' }}>*</span>
                                         </label>
                                         <Input type="text" value={editForm.name || ''} onChange={(e) => setEditForm({ ...editForm, name: e.target.value })} required />
                                     </div>
                                     <div>
                                         <label className="clay-label">
-                                            Giới tính <span style={{ color: '#ef4444' }}>*</span>
+                                            Giới tính <span style={{ color: 'var(--destructive)' }}>*</span>
                                         </label>
                                         <Select value={String(editForm.gender ?? Gender.MALE)} onValueChange={(value) => setEditForm((prev) => ({ ...prev, gender: Number(value) as 0 | 1 }))}>
                                             <SelectTrigger aria-label="Giới tính" className="w-full">
@@ -396,7 +395,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     </div>
                                     <div>
                                         <label className="clay-label">
-                                            CCCD <span style={{ color: '#ef4444' }}>*</span>
+                                            CCCD <span style={{ color: 'var(--destructive)' }}>*</span>
                                         </label>
                                         <Input type="text" value={editForm.cccd || ''} onChange={(e) => setEditForm({ ...editForm, cccd: e.target.value })} required />
                                     </div>
@@ -423,7 +422,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                             onCheckedChange={(checked) => setEditForm((prev) => ({ ...prev, isDead: checked }))}
                                             className="rounded"
                                         />
-                                        <label htmlFor="isDead" className="text-[13px]" style={{ color: '#3a3a3a' }}>
+                                        <label htmlFor="isDead" className="text-[13px]" style={{ color: 'var(--foreground)' }}>
                                             Đã mất
                                         </label>
                                     </div>
@@ -440,10 +439,10 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                 <div className="space-y-4">
                                     {/* Name & Basic Info */}
                                     <div>
-                                        <h2 className="text-[20px] font-semibold mb-1" style={{ color: '#0a0a0a', letterSpacing: '-0.4px' }}>
+                                        <h2 className="text-[20px] font-semibold mb-1" style={{ color: 'var(--foreground)', letterSpacing: '-0.4px' }}>
                                             {person.name}
                                         </h2>
-                                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]" style={{ color: '#6a6a6a' }}>
+                                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px]" style={{ color: 'var(--muted-foreground)' }}>
                                             <span className="mr-3 flex items-center">
                                                 {person.gender === Gender.MALE ? (
                                                     <CirclePlus className="mr-1 size-4 text-blue-500" aria-hidden="true" />
@@ -462,38 +461,38 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     </div>
 
                                     {/* Details Grid */}
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3" style={{ borderTop: '1px solid #e5e5e5' }}>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3" style={{ borderTop: '1px solid var(--border)' }}>
                                         <div className="space-y-2">
                                             <p className="clay-label mb-1">Ngày sinh</p>
-                                            <p className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
+                                            <p className="text-[13px] font-medium" style={{ color: 'var(--foreground)' }}>
                                                 {formatDateDdMmYyyy(person.birth) || '—'}
                                             </p>
                                         </div>
                                         <div className="space-y-2">
                                             <p className="clay-label mb-1">Ngày mất</p>
-                                            <div className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
+                                            <div className="text-[13px] font-medium" style={{ color: 'var(--foreground)' }}>
                                                 {person.death ? (
                                                     <div className="space-y-0.5">
                                                         <div>{formatDateDdMmYyyy(person.death)}</div>
                                                         {deathLunarDate && (
-                                                            <div className="text-[12px] font-normal" style={{ color: '#c0392b' }}>
+                                                            <div className="text-[12px] font-normal" style={{ color: 'var(--destructive)' }}>
                                                                 {deathLunarDate}
                                                             </div>
                                                         )}
                                                         {ageAtDeath !== null && (
-                                                            <div className="text-[12px] font-normal" style={{ color: '#6a6a6a' }}>
+                                                            <div className="text-[12px] font-normal" style={{ color: 'var(--muted-foreground)' }}>
                                                                 Hưởng thọ: {ageAtDeath} tuổi
                                                             </div>
                                                         )}
                                                     </div>
                                                 ) : (
-                                                    <span style={{ color: '#9a9a9a' }}>—</span>
+                                                    <span style={{ color: 'var(--muted-foreground)' }}>—</span>
                                                 )}
                                             </div>
                                         </div>
                                         <div className="space-y-2 border-t border-border pt-3 sm:col-span-2">
                                             <p className="clay-label mb-1">Địa chỉ</p>
-                                            <p className="text-[13px]" style={{ color: '#0a0a0a' }}>
+                                            <p className="text-[13px]" style={{ color: 'var(--foreground)' }}>
                                                 {person.address || '—'}
                                             </p>
                                         </div>
@@ -503,7 +502,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     {person.desc && (
                                         <div className="border-t border-border pt-3">
                                             <p className="clay-label mb-1">Tiểu sử / Mô tả</p>
-                                            <p className="text-[13px] leading-relaxed" style={{ color: '#3a3a3a' }}>
+                                            <p className="text-[13px] leading-relaxed" style={{ color: 'var(--foreground)' }}>
                                                 {person.desc}
                                             </p>
                                         </div>
@@ -517,7 +516,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                 {/* Parents Info */}
                 {loadingParents ? (
                     <div className="flex items-center gap-2 py-3 text-[13px] text-muted-foreground">
-                        <div className="animate-spin rounded-full h-4 w-4 border-2 border-t-transparent" style={{ borderColor: '#1a3a3a', borderTopColor: 'transparent' }} />
+                        <div className="animate-spin rounded-full h-4 w-4 border-2 border-t-transparent" style={{ borderColor: 'var(--primary)', borderTopColor: 'transparent' }} />
                         Đang tải thông tin cha mẹ...
                     </div>
                 ) : parents.length > 0 ? (
@@ -532,10 +531,10 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                     <div key={index} className="space-y-1 border-l-2 border-primary/30 pl-3">
                                         {father && (
                                             <div className="flex items-center gap-2 mb-1">
-                                                <span className="text-[11px] font-semibold uppercase tracking-wide w-8" style={{ color: '#1a3a3a' }}>
+                                                <span className="text-[11px] font-semibold uppercase tracking-wide w-8" style={{ color: 'var(--person-male-color)' }}>
                                                     Cha
                                                 </span>
-                                                <span className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
+                                                <span className="text-[13px] font-medium" style={{ color: 'var(--foreground)' }}>
                                                     {father.name}
                                                 </span>
                                             </div>
@@ -545,7 +544,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                                 <span className="text-[11px] font-semibold uppercase tracking-wide w-8" style={{ color: '#ff4d8b' }}>
                                                     Mẹ
                                                 </span>
-                                                <span className="text-[13px] font-medium" style={{ color: '#0a0a0a' }}>
+                                                <span className="text-[13px] font-medium" style={{ color: 'var(--foreground)' }}>
                                                     {mother.name}
                                                 </span>
                                             </div>
@@ -562,7 +561,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                     <div className="flex justify-between items-center mb-4">
                         <h3 className="clay-section-title mb-0">
                             Vợ / Chồng{' '}
-                            <span className="text-[13px] font-normal" style={{ color: '#6a6a6a' }}>
+                            <span className="text-[13px] font-normal" style={{ color: 'var(--muted-foreground)' }}>
                                 ({spouses.length})
                             </span>
                         </h3>
@@ -574,12 +573,12 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                     </div>
 
                     {loadingSpouses ? (
-                        <div className="flex items-center gap-2 py-3 text-[13px]" style={{ color: '#6a6a6a' }}>
-                            <div className="animate-spin rounded-full h-4 w-4 border-2 border-t-transparent" style={{ borderColor: '#1a3a3a', borderTopColor: 'transparent' }} />
+                        <div className="flex items-center gap-2 py-3 text-[13px]" style={{ color: 'var(--muted-foreground)' }}>
+                            <div className="animate-spin rounded-full h-4 w-4 border-2 border-t-transparent" style={{ borderColor: 'var(--primary)', borderTopColor: 'transparent' }} />
                             Đang tải...
                         </div>
                     ) : spouses.length === 0 ? (
-                        <p className="text-[13px]" style={{ color: '#9a9a9a' }}>
+                        <p className="text-[13px]" style={{ color: 'var(--muted-foreground)' }}>
                             Chưa có thông tin vợ/chồng
                         </p>
                     ) : (
@@ -588,16 +587,16 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                 <div key={spouse._id} className="border-t border-border pt-3 first:border-0 first:pt-0">
                                     <div className="flex justify-between items-start mb-2">
                                         <div>
-                                            <p className="text-[14px] font-semibold" style={{ color: '#0a0a0a' }}>
+                                            <p className="text-[14px] font-semibold" style={{ color: 'var(--foreground)' }}>
                                                 {getSpouseName(spouse)}
                                             </p>
                                             {spouse.marriageDate && (
-                                                <p className="text-[11px] mt-0.5" style={{ color: '#6a6a6a' }}>
+                                                <p className="text-[11px] mt-0.5" style={{ color: 'var(--muted-foreground)' }}>
                                                     Cưới: {formatDateDdMmYyyy(spouse.marriageDate)}
                                                 </p>
                                             )}
                                             {spouse.divorceDate && (
-                                                <p className="text-[11px]" style={{ color: '#ef4444' }}>
+                                                <p className="text-[11px]" style={{ color: 'var(--destructive)' }}>
                                                     Ly hôn: {formatDateDdMmYyyy(spouse.divorceDate)}
                                                 </p>
                                             )}
@@ -616,7 +615,7 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
 
                                     {spouse._id && children[spouse._id]?.length > 0 && (
                                             <div className="mt-2 border-t border-border pt-2">
-                                                <p className="text-[10px] font-semibold uppercase tracking-wider mb-1.5" style={{ color: '#6a6a6a' }}>
+                                                <p className="text-[10px] font-semibold uppercase tracking-wider mb-1.5" style={{ color: 'var(--muted-foreground)' }}>
                                                     Con cái
                                                 </p>
                                                 <div className="space-y-0.5">
@@ -624,14 +623,14 @@ export default function PersonDetailModal({ isOpen, onClose, person, onAddSpouse
                                                         <div
                                                             key={child._id}
                                                             className="text-[13px] flex justify-between items-center group rounded-[8px] px-2 py-1 -mx-1 transition-colors"
-                                                            style={{ color: '#3a3a3a' }}
+                                                            style={{ color: 'var(--foreground)' }}
                                                             onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--muted)')}
                                                             onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = '')}
                                                         >
                                                             <span>
                                                                 · {typeof child.child !== 'string' && child.child?.name}
                                                                 {child.isAdopted && (
-                                                                    <span className="text-[10px] ml-1" style={{ color: '#6a6a6a' }}>
+                                                                    <span className="text-[10px] ml-1" style={{ color: 'var(--muted-foreground)' }}>
                                                                         (nuôi)
                                                                     </span>
                                                                 )}

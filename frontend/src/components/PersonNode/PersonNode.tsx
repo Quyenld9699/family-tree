@@ -57,7 +57,7 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
 
     return (
         <div
-            className="relative rounded-[12px] border-2 p-2 text-center transition-all duration-150 hover:scale-[1.03]"
+            className="relative rounded-[12px] border-2 p-2 text-center transition-[box-shadow,opacity,transform] duration-200 hover:scale-[1.03]"
             style={{
                 minWidth: PersonNodeWidth,
                 maxWidth: PersonNodeWidth,
@@ -65,6 +65,7 @@ const PersonNode = memo(function PersonNode(props: PersonNodeProps) {
                 backgroundColor: 'var(--card)',
                 borderColor: male ? MALE_COLOR : '#ff4d8b',
                 boxShadow: male ? '0 0 0 1px rgba(96,165,250,0.12)' : '0 0 0 1px rgba(255,77,139,0.08)',
+                transition: 'box-shadow 180ms ease, transform 150ms ease',
             }}
             onClick={handleClick}
         >

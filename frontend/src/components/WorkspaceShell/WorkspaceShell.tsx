@@ -8,6 +8,7 @@ import { CalendarDays, Images, KeyRound, LogIn, TreeDeciduous, UsersRound } from
 import { useAuth } from 'src/context/AuthContext';
 import UserMenu from 'src/components/UserMenu/UserMenu';
 import GioBellIcon from 'src/components/GioBellIcon/GioBellIcon';
+import ThemeToggle from 'src/components/ThemeToggle/ThemeToggle';
 import { useEventNotifications } from 'src/hooks/useEvents';
 import {
     Sidebar,
@@ -141,6 +142,7 @@ export default function WorkspaceShell({ children }: { children: React.ReactNode
                             <div className="pointer-events-auto inline-flex shrink-0 items-center gap-0.5 rounded-xl border border-border/80 bg-card/90 p-1 shadow-md backdrop-blur-sm">
                                 <GioBellIcon notifications={notifications} />
                                 {headerSlots?.trailing}
+                                <ThemeToggle />
                                 {user ? (
                                     <UserMenu user={user} onLogout={logout} />
                                 ) : (

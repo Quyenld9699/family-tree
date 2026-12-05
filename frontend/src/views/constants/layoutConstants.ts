@@ -18,11 +18,11 @@ export const GENERATION_BOX_STYLE = {
     borderRadius: '16px',
 };
 
-// Edge styling — Clay theme: soft ink stroke
+// Edge color follows the active theme so tree connections stay visible in dark mode.
 export const EDGE_STYLE = {
     strokeWidth: 1.5,
-    stroke: '#3a3a3a',
-    opacity: 0.5,
+    stroke: 'var(--tree-edge-color)',
+    opacity: 0.65,
 };
 
 // Node styles

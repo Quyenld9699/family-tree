@@ -4,6 +4,42 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.react-flow__node.tree-branch-highlighted {
+    z-index: 10 !important;
+    transition: opacity 160ms ease;
+}
+
+.react-flow__node-person.tree-branch-highlighted > div {
+    box-shadow:
+        0 0 0 2px color-mix(in oklch, var(--primary) 48%, transparent),
+        0 0 16px color-mix(in oklch, var(--primary) 42%, transparent) !important;
+    transition: box-shadow 160ms ease;
+}
+
+.react-flow__node-relationship.tree-branch-highlighted .tree-relationship-diamond {
+    box-shadow:
+        0 0 0 2px color-mix(in oklch, var(--primary) 48%, transparent),
+        0 0 16px color-mix(in oklch, var(--primary) 42%, transparent) !important;
+    transition: box-shadow 160ms ease;
+}
+
+.react-flow__node.tree-branch-dimmed {
+    opacity: 0.2 !important;
+    transition: opacity 160ms ease;
+}
+
+.react-flow__edge.tree-branch-edge-highlighted .react-flow__edge-path {
+    stroke: var(--primary) !important;
+    stroke-width: 3px !important;
+    opacity: 1 !important;
+    transition: stroke 160ms ease, stroke-width 160ms ease, opacity 160ms ease;
+}
+
+.react-flow__edge.tree-branch-edge-dimmed .react-flow__edge-path {
+    opacity: 0.1 !important;
+    transition: opacity 160ms ease;
+}
+
 :root {
     --background: oklch(0.98 0 0);
     --foreground: oklch(0.24 0 0);
@@ -46,6 +82,8 @@
     --shadow-2xl: 0 1px 3px 0 oklch(0 0 0 / 25%);
 
     --canvas: var(--background);
+    --tree-dot-color: oklch(0.84 0 0);
+    --tree-edge-color: oklch(0.58 0 0);
     --surface-card: var(--card);
     --surface-soft: var(--background);
     --surface-strong: var(--secondary);
@@ -53,6 +91,10 @@
     --ink: var(--foreground);
     --body: var(--foreground);
     --brand-pink: #ff4d8b;
+    --person-male-color: #60a5fa;
+    --event-death-foreground: #946d12;
+    --event-birth-foreground: #c0306a;
+    --event-manual-foreground: #5b4ba8;
     --brand-teal: #1a3a3a;
     --brand-ochre: #e8b94a;
     --brand-lavender: #b8a4ed;
@@ -95,6 +137,11 @@
     --sidebar-border: oklch(0.27 0.01 286.03);
     --sidebar-ring: oklch(0.87 0.01 286.29);
     --canvas: var(--background);
+    --event-death-foreground: #f2c057;
+    --event-birth-foreground: #ff75a8;
+    --event-manual-foreground: #b8a4ed;
+    --tree-dot-color: oklch(0.34 0 0);
+    --tree-edge-color: oklch(0.72 0 0);
     --surface-card: var(--card);
     --surface-soft: var(--background);
     --surface-strong: var(--secondary);

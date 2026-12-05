@@ -38,7 +38,7 @@ export default function GuestLoginPage() {
                 {isSubmitting && (
                     <div className="absolute inset-0 flex items-center justify-center rounded-[24px] bg-background/80 backdrop-blur-sm">
                         <div className="flex flex-col items-center gap-2">
-                            <div className="animate-spin rounded-full h-8 w-8 border-2 border-t-transparent" style={{ borderColor: '#1a3a3a', borderTopColor: 'transparent' }} />
+                            <div className="animate-spin rounded-full h-8 w-8 border-2 border-t-transparent" style={{ borderColor: 'var(--primary)', borderTopColor: 'transparent' }} />
                             <p className="text-[13px] font-medium" style={{ color: 'var(--foreground)' }}>Đang kiểm tra mã...</p>
                         </div>
                     </div>
@@ -51,7 +51,7 @@ export default function GuestLoginPage() {
                     Nhập mã được cấp bởi quản trị viên
                 </p>
                 {error && (
-                    <div className="p-3 rounded-[10px] mb-4 text-[13px]" style={{ backgroundColor: '#fee2e2', color: '#ef4444' }}>
+                    <div className="p-3 rounded-[10px] mb-4 text-[13px]" style={{ backgroundColor: '#fee2e2', color: 'var(--destructive)' }}>
                         {error}
                     </div>
                 )}
@@ -90,10 +90,10 @@ export default function GuestLoginPage() {
                 <p className="font-semibold mb-1" style={{ color: 'var(--foreground)' }}>Thông tin tác giả:</p>
                 <p>Họ tên: Lê Đình Quyền</p>
                 <p>
-                    Gmail: <a href="mailto:quyenld9699@gmail.com" style={{ color: '#1a3a3a' }}>quyenld9699@gmail.com</a>
+                    Gmail: <a href="mailto:quyenld9699@gmail.com" style={{ color: 'var(--primary)' }}>quyenld9699@gmail.com</a>
                 </p>
                 <p>
-                    SĐT: <a href="tel:0941158376" style={{ color: '#1a3a3a' }}>0941158376</a>
+                    SĐT: <a href="tel:0941158376" style={{ color: 'var(--primary)' }}>0941158376</a>
                 </p>
             </div>
         </div>

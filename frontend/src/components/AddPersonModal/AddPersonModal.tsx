@@ -74,7 +74,7 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
         <Modal isOpen={isOpen} onClose={handleClose} title="Thêm người mới">
             <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-foreground mb-1">
                         CCCD <span className="text-red-500">*</span>
                     </label>
                     <Input
@@ -88,7 +88,7 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">
+                    <label className="block text-sm font-medium text-foreground mb-1">
                         Họ và tên <span className="text-red-500">*</span>
                     </label>
                     <Input
@@ -101,7 +101,7 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Avatar URL</label>
+                    <label className="block text-sm font-medium text-foreground mb-1">Avatar URL</label>
                     <Input
                         type="text"
                         value={formData.avatar || ''}
@@ -112,7 +112,7 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Giới tính</label>
+                    <label className="block text-sm font-medium text-foreground mb-1">Giới tính</label>
                     <Select value={String(formData.gender)} onValueChange={(value) => setFormData({ ...formData, gender: Number(value) as 0 | 1 })}>
                         <SelectTrigger aria-label="Giới tính" className="w-full">
                             <SelectValue>{formData.gender === Gender.MALE ? 'Nam' : 'Nữ'}</SelectValue>
@@ -125,7 +125,7 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Ngày sinh</label>
+                    <label className="block text-sm font-medium text-foreground mb-1">Ngày sinh</label>
                     <DateInput
                         value={formData.birth ? new Date(formData.birth).toISOString().split('T')[0] : ''}
                         onChange={(value) => setFormData({ ...formData, birth: value ? new Date(value) : undefined })}
@@ -134,7 +134,7 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Ngày mất</label>
+                    <label className="block text-sm font-medium text-foreground mb-1">Ngày mất</label>
                     <DateInput
                         value={formData.death ? new Date(formData.death).toISOString().split('T')[0] : ''}
                         onChange={(value) => setFormData({ ...formData, death: value ? new Date(value) : undefined })}
@@ -148,13 +148,13 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                         checked={formData.isDead}
                         onCheckedChange={(checked) => setFormData({ ...formData, isDead: checked })}
                     />
-                    <label htmlFor="isDead" className="ml-2 block text-sm text-gray-700">
+                    <label htmlFor="isDead" className="ml-2 block text-sm text-foreground">
                         Đã mất
                     </label>
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Địa chỉ</label>
+                    <label className="block text-sm font-medium text-foreground mb-1">Địa chỉ</label>
                     <Input
                         type="text"
                         value={formData.address || ''}
@@ -164,7 +164,7 @@ export default function AddPersonModal({ isOpen, onClose, onSuccess }: AddPerson
                 </div>
 
                 <div>
-                    <label className="block text-sm font-medium text-gray-700 mb-1">Mô tả</label>
+                    <label className="block text-sm font-medium text-foreground mb-1">Mô tả</label>
                     <Textarea
                         value={formData.desc || ''}
                         onChange={(e) => setFormData({ ...formData, desc: e.target.value })}
