@@ -2,9 +2,12 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Panel, useReactFlow } from '@xyflow/react';
-import { Maximize, Minus, Plus, Search, UsersRound } from 'lucide-react';
+import { Camera, LoaderCircle, Maximize, Minus, Plus, Search, UsersRound } from 'lucide-react';
 import { Button } from 'src/components/ui/button';
 import { Input } from 'src/components/ui/input';
+import { Tooltip, TooltipContent, TooltipTrigger } from 'src/components/ui/tooltip';
+import { exportTreeAsImage, type TreeImageFormat } from 'src/utils/treeImageExport';
+import { toast } from 'react-toastify';
 
 interface TreePersonOption {
     id: string;
@@ -25,8 +28,10 @@ function normalizeSearch(value: string) {
 }
 
 export default function TreePersonFinder({ people }: TreePersonFinderProps) {
-    const { fitView, zoomIn, zoomOut } = useReactFlow();
+    const { fitView, getNodes, zoomIn, zoomOut } = useReactFlow();
     const [isOpen, setIsOpen] = useState(false);
+    const [isExportMenuOpen, setIsExportMenuOpen] = useState(false);
+    const [isExporting, setIsExporting] = useState(false);
     const [search, setSearch] = useState('');
     const containerRef = useRef<HTMLDivElement>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
@@ -49,7 +54,10 @@ export default function TreePersonFinder({ people }: TreePersonFinderProps) {
             if (containerRef.current && !containerRef.current.contains(event.target as Node)) setIsOpen(false);
         };
         const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') setIsOpen(false);
+            if (event.key === 'Escape') {
+                setIsOpen(false);
+                setIsExportMenuOpen(false);
+            }
         };
 
         document.addEventListener('pointerdown', handlePointerDown);
@@ -60,15 +68,59 @@ export default function TreePersonFinder({ people }: TreePersonFinderProps) {
         };
     }, [isOpen]);
 
+    useEffect(() => {
+        if (!isExportMenuOpen) return;
+
+        const handlePointerDown = (event: PointerEvent) => {
+            if (containerRef.current && !containerRef.current.contains(event.target as Node)) setIsExportMenuOpen(false);
+        };
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setIsExportMenuOpen(false);
+        };
+        document.addEventListener('pointerdown', handlePointerDown);
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.removeEventListener('pointerdown', handlePointerDown);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
+    }, [isExportMenuOpen]);
+
     const handleSelect = (personId: string) => {
         void fitView({ nodes: [{ id: personId }], padding: 0.6, duration: 350, maxZoom: 1.2 });
         setIsOpen(false);
         setSearch('');
     };
 
+    const handleExport = async (format: TreeImageFormat) => {
+        setIsExportMenuOpen(false);
+        setIsExporting(true);
+        try {
+            const actualFormat = await exportTreeAsImage(getNodes(), format);
+            if (format === 'webp' && actualFormat !== 'webp') {
+                toast.info('Trình duyệt không hỗ trợ WebP, đã tải ảnh PNG thay thế.');
+            } else {
+                toast.success(`Đã tải cây gia phả dạng ${actualFormat.toUpperCase()}.`);
+            }
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : 'Không thể chụp ảnh cây gia phả.');
+        } finally {
+            setIsExporting(false);
+        }
+    };
+
     return (
         <Panel position="bottom-left" className="!pointer-events-auto !z-20 !mb-5 !ml-5">
             <div ref={containerRef} className="relative">
+                {isExportMenuOpen && (
+                    <div role="menu" aria-label="Chọn định dạng ảnh" className="absolute bottom-0 left-full z-50 ml-2 min-w-32 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-lg">
+                        <Button type="button" role="menuitem" variant="ghost" className="h-9 w-full cursor-pointer justify-start text-sm" onClick={() => void handleExport('png')}>
+                            Tải ảnh PNG
+                        </Button>
+                        <Button type="button" role="menuitem" variant="ghost" className="h-9 w-full cursor-pointer justify-start text-sm" onClick={() => void handleExport('webp')}>
+                            Tải ảnh WebP
+                        </Button>
+                    </div>
+                )}
                 {isOpen && (
                     <div
                         role="dialog"
@@ -135,6 +187,25 @@ export default function TreePersonFinder({ people }: TreePersonFinderProps) {
                     <Button type="button" variant="ghost" size="icon" className="size-9 cursor-pointer rounded-lg" onClick={() => void fitView({ duration: 250 })} aria-label="Căn vừa toàn bộ cây gia phả" title="Căn vừa màn hình">
                         <Maximize className="size-4" aria-hidden="true" />
                     </Button>
+                    <div className="my-1 h-px w-6 bg-border" aria-hidden="true" />
+                    <Tooltip>
+                        <TooltipTrigger render={
+                            <Button
+                                type="button"
+                                variant={isExportMenuOpen ? 'secondary' : 'ghost'}
+                                size="icon"
+                                className="size-9 cursor-pointer rounded-lg"
+                                onClick={() => setIsExportMenuOpen((open) => !open)}
+                                aria-label="Chụp ảnh cây gia phả"
+                                aria-haspopup="menu"
+                                aria-expanded={isExportMenuOpen}
+                                disabled={isExporting || people.length === 0}
+                            >
+                                {isExporting ? <LoaderCircle className="size-4 animate-spin" aria-hidden="true" /> : <Camera className="size-4" aria-hidden="true" />}
+                            </Button>
+                        } />
+                        <TooltipContent side="right">{isExporting ? 'Đang tạo ảnh...' : 'Chụp ảnh toàn bộ cây gia phả'}</TooltipContent>
+                    </Tooltip>
                 </div>
             </div>
         </Panel>

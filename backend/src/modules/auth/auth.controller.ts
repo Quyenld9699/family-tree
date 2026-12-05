@@ -12,8 +12,8 @@ export class AuthController {
     constructor(private authService: AuthService) {}
 
     @Post('login')
-    async login(@Body() loginDto: LoginDto) {
-        return this.authService.login(loginDto);
+    async login(@Body() loginDto: LoginDto, @Req() request: ExpressRequest) {
+        return this.authService.login(loginDto, request.ip || request.socket.remoteAddress || 'unknown');
     }
 
     @Post('login-guest')

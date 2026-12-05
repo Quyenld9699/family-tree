@@ -1,109 +1,99 @@
-# UI Showcase
-![UI Showcase](./github/Example-UI.png)
+# Gia phả dòng họ
 
-# Hướng dẫn Triển khai (Deployment Guide)
+> Một nơi để lưu giữ câu chuyện gia đình, nhìn thấy các thế hệ kết nối với nhau và cùng gìn giữ những ngày quan trọng của dòng họ.
 
-Tài liệu này liệt kê các cấu hình cần thiết để triển khai ứng dụng Family Tree lên server.
+**Không chỉ là một sơ đồ cây.** Ứng dụng giúp gia đình tạo hồ sơ thành viên, nối các mối quan hệ, xem gia phả theo cách trực quan, lưu ảnh và nhắc những dịp đáng nhớ — từ sinh nhật đến ngày giỗ.
 
-## 1. Backend (NestJS)
+[**Mở bản dùng thử**](https://dong-ho-le-dinh.vercel.app/) · [Xem mã nguồn](https://github.com/Quyenld9699/family-tree) · [Tài liệu dự án](docs/README.md)
 
-### Cấu hình Environment Variables
+Bạn có thể mở bản dùng thử để khám phá cây gia phả minh họa mà không cần đăng nhập. Dữ liệu trên bản demo là dữ liệu mẫu, không phải hồ sơ riêng của gia đình bạn.
 
-Tạo file `.env` trong thư mục `backend/` dựa trên file `.env.example`.
+![Cây gia phả nhiều thế hệ](.github/Example-UI.png)
 
-| Biến                          | Mô tả                                      | Ví dụ                                                               |
-| ----------------------------- | ------------------------------------------ | ------------------------------------------------------------------- |
-| `PORT`                        | Port mà backend sẽ chạy                    | `9999`                                                              |
-| `MONGODB_URI`                 | Chuỗi kết nối MongoDB                      | `mongodb://root:123456@localhost:27017/familytree?authSource=admin` |
-| `JWT_SECRET_KEY`              | Khóa bí mật để mã hóa token                | `chuoi_ngau_nhien_bao_mat`                                          |
-| `JWT_ACCESS_TOKEN_EXPIRES_IN` | Thời gian hết hạn token                    | `7d`                                                                |
-| `CLOUDINARY_CLOUD_NAME`       | Tên Cloudinary (lưu ảnh)                   | `my-cloud-name`                                                     |
-| `CLOUDINARY_API_KEY`          | API Key Cloudinary                         | `123456789`                                                         |
-| `CLOUDINARY_API_SECRET`       | API Secret Cloudinary                      | `abcdef123456`                                                      |
-| `ADMIN_PASSWORD`              | Mật khẩu cho tài khoản Admin (user: admin) | `MatKhauAdminSieuManh`                                              |
-| `TELEGRAM_BOT_TOKEN`          | Token bot Telegram (lấy qua @BotFather)    | `123456:ABC-DEF...`                                                 |
-| `TELEGRAM_CHAT_ID`            | Chat ID của group nhận thông báo sự kiện   | `-1001234567890`                                                   |
-| `CRON_SECRET`                 | Chuỗi bí mật bảo vệ endpoint cron          | `chuoi_bi_mat_cron_ngau_nhien`                                      |
+## Ứng dụng giúp gia đình làm gì?
 
-> Ba biến `TELEGRAM_*` và `CRON_SECRET` chỉ cần khi dùng tính năng **Hệ thống Sự kiện & Thông báo Telegram** (xem mục 5). Thiếu các biến Telegram thì backend vẫn chạy bình thường, chỉ bỏ qua việc gửi tin nhắn.
+### Nhìn thấy các thế hệ cùng một nơi
 
-### Lưu ý khi Deploy
+Thay vì ghép thông tin từ nhiều cuốn sổ, tin nhắn và trí nhớ của từng người, gia đình có thể xem các thế hệ trên một cây chung. Cây tự sắp xếp thành từng thế hệ, thể hiện quan hệ hôn phối và con cái, đồng thời giữ các nhánh gia đình dễ theo dõi.
 
--   Nếu dùng Docker Compose cho cả App và DB, `MONGODB_URI` nên trỏ tới tên service (ví dụ: `mongodb://root:123456@mongodb:27017/...`).
--   `CORS` hiện tại đang để `origin: '*'`. Trong môi trường production, nên đổi lại thành domain của frontend để bảo mật hơn (sửa trong `backend/src/main.ts`).
+- Phóng to, thu nhỏ và di chuyển trên cây lớn.
+- Tìm một thành viên theo tên, chọn người đó để đưa cây tới đúng vị trí.
+- Rê chuột lên thành viên hoặc quan hệ để làm nổi bật nhánh con cháu liên quan.
+- Chọn một người làm điểm bắt đầu và thu gọn cây còn số thế hệ cần xem.
+- Mở hồ sơ ngay trên cây để xem thông tin và các mối quan hệ của người đó.
+- Chụp toàn bộ cây thành ảnh PNG hoặc WebP để lưu trữ, chia sẻ hoặc in.
 
-## 2. Frontend (Next.js)
+### Lưu hồ sơ và câu chuyện của từng thành viên
 
-### Cấu hình Environment Variables
+Mỗi thành viên có thể có hồ sơ riêng gồm tên, mã định danh, giới tính, ngày sinh, ngày mất, địa chỉ, mô tả và ảnh đại diện. Hồ sơ thể hiện cả thông tin cá nhân lẫn các mối quan hệ trong gia đình.
 
-Tạo file `.env.local` (hoặc set biến môi trường trên server) trong thư mục `frontend/`.
+- Ghi nhận nhiều mối quan hệ vợ/chồng cho một người và thứ tự hôn phối.
+- Gắn con với đúng cặp cha mẹ; có thể đánh dấu quan hệ con nuôi.
+- Mở danh sách thành viên để tìm kiếm, xem ngày sinh, tình trạng và mã định danh.
+- Chỉnh sửa hồ sơ, quan hệ và ảnh theo quyền được cấp.
 
-| Biến                  | Mô tả                     | Ví dụ                                                               |
-| --------------------- | ------------------------- | ------------------------------------------------------------------- |
-| `NEXT_PUBLIC_API_URL` | Đường dẫn tới API Backend | `http://your-domain.com/api/v1` hoặc `http://IP-Server:9999/api/v1` |
+### Ghi nhớ sinh nhật, ngày giỗ và sự kiện gia đình
 
-### Lưu ý khi Build
+Ngày quan trọng không còn phải phụ thuộc vào một người nhớ lịch. Sinh nhật được lấy từ hồ sơ thành viên; ngày giỗ được tính theo âm lịch từ ngày mất. Gia đình cũng có thể tạo các sự kiện riêng như ngày họp họ, lễ mừng thọ hoặc một dịp kỷ niệm.
 
--   Frontend cần biết `NEXT_PUBLIC_API_URL` **tại thời điểm build** (nếu là Static Site Generation) hoặc Runtime (nếu là Client-side fetching).
--   Trong dự án này, chúng ta dùng Client-side fetching (`axios` trong `src/services`), nên biến này sẽ được trình duyệt đọc. Đảm bảo URL này public (người dùng truy cập được).
+- Xem các sự kiện sắp tới và lọc theo nhóm.
+- Bật hoặc tắt nhắc cho từng sự kiện mà không cần xóa sự kiện.
+- Nhận nhắc trên chuông thông báo trong ứng dụng.
+- Tùy chọn gửi bản tin nhắc lịch hằng ngày vào nhóm Telegram.
+- Khi thông tin ngày sinh hoặc ngày mất thay đổi, sự kiện liên quan được đồng bộ từ hồ sơ.
 
-## 3. Các bước Deploy cơ bản
+### Lưu ảnh và quản lý thư viện
 
-1. **Database**: Chạy MongoDB (có thể dùng Docker Compose trong `backend/docker-compose.yml`).
-2. **Backend**:
-    - `cd backend`
-    - `npm install`
-    - `npm run build`
-    - `npm run start:prod`
-3. **Frontend**:
-    - `cd frontend`
-    - `npm install`
-    - Cập nhật `.env.local` với IP/Domain của Backend.
-    - `npm run build`
-    - `npm start` (chạy Next.js server) hoặc export ra static file nếu cần.
+Ảnh có thể gắn với hồ sơ thành viên hoặc mối quan hệ, dùng làm ảnh đại diện và xem lại trong thư viện. Ảnh được lưu trên Cloudinary, còn thông tin liên kết được quản lý trong ứng dụng.
 
-## 4. Docker (Tùy chọn)
+- Xem thư viện theo dạng lưới hoặc danh sách, tìm, lọc và phân trang.
+- Xem ảnh nào đang liên kết với hồ sơ nào.
+- Theo dõi dung lượng ảnh của website và mức sử dụng Cloudinary.
+- Tối ưu ảnh sang WebP, thay đổi kích thước; nếu bản mới nhẹ hơn, ứng dụng cập nhật liên kết rồi dọn ảnh cũ.
+- Xóa ảnh không còn cần thiết và gỡ các liên kết ảnh tương ứng.
 
-Nếu bạn muốn đóng gói cả ứng dụng, bạn có thể viết thêm `Dockerfile` cho Backend và Frontend.
+### Phân quyền phù hợp với cách gia đình cùng sử dụng
 
-## 5. Hệ thống Sự kiện (Event System) & Thông báo Telegram
+Không phải ai cũng cần quyền chỉnh sửa. Người quản lý có thể cấp mã truy cập có thời hạn để người thân vào xem hoặc cộng tác cập nhật dữ liệu.
 
-Tính năng quản lý các sự kiện lặp lại hằng năm của dòng họ: **giỗ**, **sinh nhật**, và **lễ/sự kiện tùy chỉnh**.
+| Vai trò | Có thể làm gì? |
+|---|---|
+| Khách | Khám phá cây minh họa trên trang công khai. |
+| Người xem | Xem dữ liệu gia đình thật bằng mã truy cập được cấp. |
+| Người biên tập | Cập nhật hồ sơ, quan hệ, ảnh và sự kiện theo quyền. |
+| Quản trị viên | Quản lý người dùng, mã truy cập, thư viện ảnh và đồng bộ sự kiện. |
 
-### Tính năng
+Giao diện có chế độ sáng/tối, hỗ trợ nhiều kích thước màn hình và dùng tiếng Việt với ngày hiển thị theo dạng `dd/mm/yyyy`.
 
--   **Bảng `events` (MongoDB)** — collection mới, không ảnh hưởng dữ liệu `Person/Spouse/ParentChild` cũ.
--   **Tự động đồng bộ từ Person**: khi thêm/sửa **ngày mất** → tự tạo/cập nhật event **Giỗ** (theo **âm lịch**); khi thêm/sửa **ngày sinh** → event **Sinh nhật** (theo **dương lịch**). Xóa người → xóa các event tự động liên quan.
--   **Sự kiện thủ công**: admin/editor có thể thêm lễ gia đình, giỗ của người không có trong gia phả… và **chọn âm hoặc dương lịch**.
--   **Trang `/events`** (chỉ người đã đăng nhập): danh sách sắp xếp theo ngày gần nhất, lọc theo loại, thêm/xóa, bật/tắt thông báo từng sự kiện, và nút **"Tính lại giỗ & sinh nhật"** (admin) để sinh/đồng bộ lại auto-event cho toàn bộ thành viên hiện có.
--   **Chuông thông báo** trên TopBar đọc trực tiếp từ bảng event.
--   **5 mốc nhắc** dùng chung cho cả chuông và Telegram: trước **1 tháng**, trước **1 tuần**, **đầu tuần** chứa sự kiện, **đầu tháng** chứa sự kiện, và **đúng ngày**.
--   **Bot Telegram**: mỗi sáng gửi 1 digest gộp các sự kiện tới mốc nhắc (tự tách tin nếu quá dài).
+## Bắt đầu khám phá
 
-### Cài đặt Bot Telegram
+1. Mở [bản dùng thử trực tuyến](https://dong-ho-le-dinh.vercel.app/).
+2. Thử di chuyển trên cây, phóng to/thu nhỏ, tìm một thành viên và mở hồ sơ.
+3. Dùng chức năng chụp cây để tải ảnh về máy.
 
-1. Nhắn **@BotFather** trên Telegram → `/newbot` → lấy `TELEGRAM_BOT_TOKEN`.
-2. Thêm bot vào group dòng họ, lấy `TELEGRAM_CHAT_ID` của group (ví dụ qua `@RawDataBot` hoặc API `getUpdates`).
-3. Đặt `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `CRON_SECRET` vào biến môi trường backend (mục 1).
+Muốn quản lý dữ liệu gia đình thật? Hãy triển khai ứng dụng của riêng bạn và kết nối cơ sở dữ liệu, Cloudinary cùng các thông tin cấu hình tương ứng. Hướng dẫn cài đặt, build, biến môi trường và deploy nằm trong [tài liệu vận hành](docs/technical/operations-deployment.md).
 
-### Vercel Cron (gửi thông báo hằng ngày)
+## Dành cho cộng đồng IT
 
--   `backend/vercel.json` đã khai báo cron gọi `GET /api/v1/event/cron/daily-notify` lúc `0 0 * * *` (00:00 UTC ≈ **7h sáng giờ VN**).
--   Vercel tự gắn header `Authorization: Bearer <CRON_SECRET>` khi gọi; endpoint từ chối nếu sai secret. Endpoint này **không** yêu cầu đăng nhập JWT.
--   **Vercel Hobby (free)**: cron chạy tối đa **1 lần/ngày** — đủ cho 1 lần gửi digest mỗi sáng.
+Đây là dự án full-stack có thể tự triển khai và mở rộng:
 
-### Lần đầu chạy với dữ liệu cũ
+- **Frontend:** Next.js App Router, React, TypeScript, Tailwind CSS, shadcn/ui và React Flow.
+- **Backend:** NestJS, REST API, MongoDB và Mongoose.
+- **Ảnh:** Cloudinary.
+- **Triển khai hiện tại:** frontend và backend trên Vercel; MongoDB lưu dữ liệu nghiệp vụ.
 
-Người đã có sẵn (ngày sinh/mất) chưa có event. Sau khi deploy, đăng nhập **admin** → vào `/events` → bấm **"Tính lại giỗ & sinh nhật"** một lần để sinh toàn bộ auto-event (hoặc gọi `POST /api/v1/event/sync-all`).
+Mã nguồn được tổ chức thành hai project trong cùng workspace: [`frontend/`](frontend/) và [`backend/`](backend/). Bắt đầu đọc dự án ở [bản đồ tài liệu](docs/README.md); tài liệu này dẫn tới phần nghiệp vụ, mô hình dữ liệu, thuật toán cây, xác thực, gallery và hướng dẫn vận hành.
 
-### Các API chính (`/api/v1/event`)
+## Cùng cải thiện dự án
 
-| Method & Path                | Quyền             | Mô tả                                            |
-| ---------------------------- | ----------------- | ------------------------------------------------ |
-| `GET /event`                 | JWT (mọi role)    | Danh sách event, sort theo ngày sắp tới          |
-| `GET /event/notifications`   | JWT               | Event đang tới mốc nhắc hôm nay (cho chuông FE)   |
-| `POST /event`                | admin, editor     | Tạo sự kiện thủ công                              |
-| `PATCH /event/:id`           | admin, editor     | Sửa (auto-event chỉ cho sửa `desc`/`isActive`)   |
-| `DELETE /event/:id`          | admin, editor     | Xóa sự kiện                                       |
-| `POST /event/sync-all`       | admin             | Tính lại auto-event từ persons + dọn orphan      |
-| `GET /event/cron/daily-notify` | CRON_SECRET     | Vercel Cron gọi → gửi digest Telegram            |
+Bạn có thể giúp dự án tốt hơn bằng cách báo lỗi, đề xuất tính năng, cải thiện tài liệu hoặc gửi pull request. Khi chia sẻ dữ liệu gia đình thật, hãy chỉ dùng cơ sở dữ liệu và tài khoản dịch vụ do bạn kiểm soát; bản demo công khai chỉ dùng dữ liệu minh họa.
+
+## English
+
+**Family Tree** is a family-history app for bringing generations, relationships, photos, and important dates together. Explore an interactive family tree, manage member profiles and family connections, keep track of birthdays and lunar memorial days, organize photos, and share a full-tree image. A public demo is available at [dong-ho-le-dinh.vercel.app](https://dong-ho-le-dinh.vercel.app/); it uses sample data. The app is built with Next.js, NestJS, MongoDB, React Flow, and Cloudinary.
+
+---
+
+<div align="center">
+  <sub>Gìn giữ ký ức gia đình, kết nối các thế hệ.</sub>
+</div>

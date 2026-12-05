@@ -20,6 +20,11 @@ import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypt
 import { GuestLoginAttempt, GuestLoginAttemptDocument } from './schemas/guest-login-attempt.schema.js';
 import { AuthSession, AuthSessionDocument } from './schemas/auth-session.schema.js';
 
+const LOGIN_FAILURE_LIMIT = 5;
+const LOGIN_FAILURE_WINDOW_MS = 5 * 60 * 1000;
+const LOGIN_BLOCK_DURATION_MS = 5 * 60 * 1000;
+const LOGIN_ATTEMPT_TTL_MS = 10 * 60 * 1000;
+
 @Injectable()
 export class AuthService {
     constructor(
@@ -27,7 +32,7 @@ export class AuthService {
         private jwtService: JwtService,
         private configService: ConfigService,
         @InjectModel(GuestCode.name) private guestCodeModel: Model<GuestCodeDocument>,
-        @InjectModel(GuestLoginAttempt.name) private guestLoginAttemptModel: Model<GuestLoginAttemptDocument>,
+        @InjectModel(GuestLoginAttempt.name) private loginAttemptModel: Model<GuestLoginAttemptDocument>,
         @InjectModel(AuthSession.name) private authSessionModel: Model<AuthSessionDocument>,
     ) {}
 
@@ -51,31 +56,36 @@ export class AuthService {
         return null;
     }
 
-    async login(loginDto: LoginDto) {
+    async login(loginDto: LoginDto, ipAddress: string) {
+        const ipHash = this.getIpHash(ipAddress, 'password-login');
+        await this.assertLoginAllowed(ipHash);
+
         const user = await this.validateUser(loginDto.username, loginDto.password);
         if (!user) {
+            await this.recordLoginFailure(ipHash);
             throw new UnauthorizedException('Invalid credentials');
         }
+        await this.loginAttemptModel.deleteOne({ _id: ipHash }).exec();
         const tokens = await this.createSessionTokens(String(user._id), user.name, user.role);
         return { ...tokens, user };
     }
 
     async loginGuest(code: string, ipAddress: string) {
-        const ipHash = this.getIpHash(ipAddress);
-        await this.assertGuestLoginAllowed(ipHash);
+        const ipHash = this.getIpHash(ipAddress, 'guest-login');
+        await this.assertLoginAllowed(ipHash);
 
         const guestCode = await this.guestCodeModel.findOne({ code, isActive: true });
         if (!guestCode) {
-            await this.recordGuestLoginFailure(ipHash);
+            await this.recordLoginFailure(ipHash);
             throw new UnauthorizedException('Invalid or expired code');
         }
 
         if (new Date() > guestCode.expiredAt) {
-            await this.recordGuestLoginFailure(ipHash);
+            await this.recordLoginFailure(ipHash);
             throw new UnauthorizedException('Invalid or expired code');
         }
 
-        await this.guestLoginAttemptModel.deleteOne({ _id: ipHash }).exec();
+        await this.loginAttemptModel.deleteOne({ _id: ipHash }).exec();
 
         // Determine role based on guest code configuration
         const role = guestCode.role === 'edit' ? UserRoles.EDITOR : UserRoles.GUEST;
@@ -208,25 +218,26 @@ export class AuthService {
         return newCode.save();
     }
 
-    private getIpHash(ipAddress: string): string {
+    private getIpHash(ipAddress: string, purpose: 'password-login' | 'guest-login'): string {
         const secret = this.configService.get<string>('JWT_SECRET_KEY');
         if (!secret) throw new Error('JWT_SECRET_KEY is not configured in environment variables');
-        return createHmac('sha256', secret).update(ipAddress).digest('hex');
+        const key = purpose === 'guest-login' ? ipAddress : `${purpose}:${ipAddress}`;
+        return createHmac('sha256', secret).update(key).digest('hex');
     }
 
-    private async assertGuestLoginAllowed(ipHash: string): Promise<void> {
-        const attempt = await this.guestLoginAttemptModel.findById(ipHash).select({ blockedUntil: 1 }).lean().exec();
+    private async assertLoginAllowed(ipHash: string): Promise<void> {
+        const attempt = await this.loginAttemptModel.findById(ipHash).select({ blockedUntil: 1 }).lean().exec();
         if (attempt?.blockedUntil && attempt.blockedUntil.getTime() > Date.now()) {
-            throw new HttpException('Too many invalid guest code attempts. Try again in 5 minutes.', HttpStatus.TOO_MANY_REQUESTS);
+            throw new HttpException('Too many failed login attempts. Try again in 5 minutes.', HttpStatus.TOO_MANY_REQUESTS);
         }
     }
 
-    private async recordGuestLoginFailure(ipHash: string): Promise<void> {
+    private async recordLoginFailure(ipHash: string): Promise<void> {
         const now = new Date();
-        const windowStartCutoff = new Date(now.getTime() - 5 * 60 * 1000);
-        const blockedUntil = new Date(now.getTime() + 5 * 60 * 1000);
+        const windowStartCutoff = new Date(now.getTime() - LOGIN_FAILURE_WINDOW_MS);
+        const blockedUntil = new Date(now.getTime() + LOGIN_BLOCK_DURATION_MS);
 
-        await this.guestLoginAttemptModel.findOneAndUpdate(
+        await this.loginAttemptModel.findOneAndUpdate(
             { _id: ipHash },
             [
                 {
@@ -259,8 +270,8 @@ export class AuthService {
                 },
                 {
                     $set: {
-                        blockedUntil: { $cond: [{ $gte: ['$failedAttempts', 5] }, blockedUntil, null] },
-                        expiresAt: new Date(now.getTime() + 10 * 60 * 1000),
+                        blockedUntil: { $cond: [{ $gte: ['$failedAttempts', LOGIN_FAILURE_LIMIT] }, blockedUntil, null] },
+                        expiresAt: new Date(now.getTime() + LOGIN_ATTEMPT_TTL_MS),
                     },
                 },
             ],
